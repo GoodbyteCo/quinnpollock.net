@@ -5,10 +5,10 @@ import SocialLinks from './SocialLinks.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import Arrow from '../icons/arrow.svg';
 import Rays from '../icons/rays.svg';
-import Globe from '../icons/globe.svg';
 import Loop from '../icons/loop.svg';
 
 const pages = [
+  ['/', 'Home'],
   ['/projects/', 'Projects'],
   ['/ideas/', 'Ideas'],
   ['/#lately', 'Lately'],
@@ -23,15 +23,6 @@ function active(url: string) {
 
 <header>
   <MenuRail />
-  <div class="mast wrap">
-    <a class="domain" href="/"><Globe class="globe" /> quinnpollock.net</a>
-    <nav aria-label="Main">
-      {pages.map(([url, name]) => (
-        <a href={url} aria-current={active(url)}>{name}<Loop class="loop" /></a>
-      ))}
-    </nav>
-    <ThemeToggle />
-  </div>
 </header>
 
 <dialog id="menu" aria-label="Menu">
@@ -42,8 +33,14 @@ function active(url: string) {
       <ThemeToggle />
     </div>
     <nav aria-label="On this site">
-      {[['/', 'Home'], ...pages].map(([url, name]) => (
-        <a href={url} aria-current={active(url)}><span>{name}</span><Arrow class="arrow" /></a>
+      {pages.map(([url, name]) => (
+        <a href={url} aria-current={active(url)}>
+          <span>{name}</span>
+          <span class="mark">
+            <Arrow class="arrow" />
+            <Loop class="loop" preserveAspectRatio="none" />
+          </span>
+        </a>
       ))}
     </nav>
     <RandomPost />
@@ -73,55 +70,6 @@ function active(url: string) {
 </script>
 
 <style>
-  .mast {
-    container: mast / inline-size;
-    height: clamp(4.7rem, 6.4vw, 6.2rem);
-    display: flex;
-    align-items: center;
-    gap: clamp(1.8rem, 3.8vw, 4rem);
-    font-size: 0.98rem;
-    border-bottom: var(--rule);
-  }
-
-  .domain,
-  .mast nav,
-  .mast nav a {
-    display: flex;
-    align-items: center;
-  }
-
-  .domain {
-    gap: 0.72rem;
-    margin-right: auto;
-    letter-spacing: -0.025em;
-  }
-
-  .globe { width: 1.7rem; }
-
-  .domain:hover { color: var(--accent); }
-
-  .mast nav { gap: clamp(2rem, 3.8vw, 4rem); }
-
-  .mast a { min-height: 44px; }
-
-  .mast nav a { position: relative; }
-
-  .loop {
-    height: 3.1em;
-    width: calc(100% + 2.4em);
-    position: absolute;
-    left: -1.15em;
-    top: 50%;
-    transform: translateY(-50%) rotate(-6deg);
-    color: var(--cherry);
-    pointer-events: none;
-    stroke-dasharray: 344;
-    stroke-dashoffset: 344;
-    transition: stroke-dashoffset 0.4s;
-  }
-
-  .mast a:is(:hover, :focus-visible, [aria-current]) .loop { stroke-dashoffset: 0; }
-
   .handwrite {
     font: 600 clamp(1.8rem, 3vw, 2.6rem)/1 var(--note);
     width: fit-content;
@@ -187,26 +135,39 @@ function active(url: string) {
 
   .panel nav a:last-child { border-bottom: var(--rule); }
 
+  .mark {
+    position: relative;
+    margin-right: 0.15em;
+  }
+
+  .loop {
+    position: absolute;
+    width: 1.06em;
+    height: 1.08em;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    color: var(--cherry);
+    pointer-events: none;
+    stroke-dasharray: 1.1;
+    stroke-dashoffset: 1.1;
+    transition: stroke-dashoffset 0.35s;
+  }
+
+  nav a:is(:hover, :focus-visible) .loop,
+  nav:not(:has(a:hover, a:focus-visible)) a[aria-current] .loop {
+    stroke-dashoffset: 0;
+  }
+
   .panel nav a .arrow {
     width: 0.56em;
     height: 0.56em;
     rotate: -32deg;
   }
 
-  .panel nav a:hover .arrow { transform: translateX(0.12em); }
-
-  .panel nav a:hover,
-  .panel nav a[aria-current] { color: var(--accent); }
-
-  @media (max-width: 61rem) {
-    .mast { gap: 1.6rem; }
-    .mast nav { gap: 1.8rem; }
-    .domain,
-    .mast nav { font-size: 0.89rem; }
-  }
+  .panel nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--accent); }
 
   @media (width < 50rem) {
-    .mast { display: none; }
     dialog {
       width: 100%;
       border-right: none;
@@ -246,10 +207,6 @@ function active(url: string) {
     @media (width < 50rem) {
       dialog { --closed: inset(0 0 calc(100% - var(--bar-size)) 0); }
     }
-  }
-
-  @container mast (width < 39rem) {
-    .mast nav { display: none; }
   }
 
   @container panel (width < 15rem) {

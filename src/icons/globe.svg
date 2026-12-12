@@ -1,7 +1,0 @@
-<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-  <g transform="rotate(-18 18 18)" stroke-width="1.9">
-    <circle cx="18" cy="18" r="16"/>
-    <ellipse cx="18" cy="18" rx="7.8" ry="16"/>
-    <path d="M18 2v32M2 18h32M5 9q13 6 26 0M5 27q13-6 26 0"/>
-  </g>
-</svg>
