@@ -1,77 +1,58 @@
-const isDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
-const isLightMode = window.matchMedia("(prefers-color-scheme: light)").matches;
-const isNotSpecified = window.matchMedia("(prefers-color-scheme: no-preference)").matches;
-const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified;
-let menu;
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const supportsDarkMode = CSS.supports("backdrop-filter: invert(1)") ||
+    CSS.supports("-webkit-backdrop-filter: invert(1)");
+const themeColor = document.querySelector("meta[name=theme-color]");
 
-function darkMode(btn, meta) {
-    btn.innerHTML = "dark mode: on";
-    document.body.className = "dark-mode";
-    meta.setAttribute("content" ,"#000000");	
+function setDarkMode(enabled) {
+    document.body.classList.toggle("dark-mode", enabled);
+    themeColor.content = enabled ? "#000000" : "#ffffff";
+    const button = document.getElementById("dark-mode-btn");
+    if (button) button.textContent = enabled ? "dark mode: on" : "dark mode: off";
 }
 
-function lightMode(btn, meta) {
-    btn.innerHTML = "dark mode: off";
-    document.body.className = "";
-    meta.setAttribute("content" ,"#ffffff");
+function changeMode(event) {
+    event.stopPropagation(); // Keep the navigation open while switching themes.
+    const enabled = !document.body.classList.contains("dark-mode");
+    setDarkMode(enabled);
+    try {
+        localStorage.setItem("dark-mode", enabled ? "1" : "0");
+    } catch {
+        // The toggle still works when the browser disables storage.
+    }
 }
 
-function defaultMode() {
-    if(!(CSS.supports("backdrop-filter: invert(1)") || CSS.supports("-webkit-backdrop-filter: invert(1)"))) {
-        console.log("firefox")
-        var btn = document.getElementById("dark-mode-btn");
-        btn.innerHTML = "" 
-    } else {
-		if(((localStorage.getItem("dark-mode") === null) && (isDarkMode)) || (localStorage.getItem("dark-mode") == 1)) {
-            var metaThemeColor = document.querySelector("meta[name=theme-color]");
-            var btn = document.getElementById("dark-mode-btn");
-            darkMode(btn, metaThemeColor);
+let startDark = systemDark.matches;
+let firstPage = false;
+try {
+    const saved = localStorage.getItem("dark-mode");
+    if (saved !== null) startDark = saved === "1";
+    firstPage = !sessionStorage.getItem("theme-initialized");
+    sessionStorage.setItem("theme-initialized", "1");
+} catch {
+    firstPage = false;
+}
+
+// On subsequent pages the overlay starts in its final position.
+if (supportsDarkMode && !firstPage) setDarkMode(startDark);
+
+window.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("dark-mode-btn");
+    if (supportsDarkMode) {
+        if (firstPage && startDark) {
+            // Establish the starting position for the one entrance wipe per tab.
+            document.getElementById("dark-mode").getBoundingClientRect();
         }
-    }
-}
-
-window.matchMedia("(prefers-color-scheme: dark)").addListener(e => {
-    var metaThemeColor = document.querySelector("meta[name=theme-color]");
-    var btn = document.getElementById("dark-mode-btn");
-    
-    e.matches && darkMode(btn, metaThemeColor)
-});
-
-window.matchMedia("(prefers-color-scheme: light)").addListener(e => {
-    var metaThemeColor = document.querySelector("meta[name=theme-color]");
-    var btn = document.getElementById("dark-mode-btn"); 
-    e.matches && lightMode(btn, metaThemeColor);
-});
-
-function changeMode() {
-    var metaThemeColor = document.querySelector("meta[name=theme-color]");
-    document.getElementById("nav").classList.toggle("closed");
-    var btn = document.getElementById("dark-mode-btn");
-    
-    if(btn.innerHTML == "dark mode: off") {
-        darkMode(btn, metaThemeColor);
-		localStorage.setItem("dark-mode", 1);
+        setDarkMode(startDark);
+        button.addEventListener("click", changeMode);
+        const followSystem = event => setDarkMode(event.matches);
+        if (systemDark.addEventListener) systemDark.addEventListener("change", followSystem);
+        else systemDark.addListener(followSystem);
     } else {
-        lightMode(btn, metaThemeColor);
-		localStorage.setItem("dark-mode", 0);
+        button.hidden = true;
     }
-}
 
-window.addEventListener('DOMContentLoaded', (event) => {
-    defaultMode();
-    menu = document.getElementById("menu-btn");
-
+    const menu = document.getElementById("menu-btn");
+    menu.addEventListener("keyup", event => {
+        if (event.key === "Enter") menu.click();
+    });
 });
-
-window.addEventListener("keyup", (event) => {
-    if (event.keyCode == 13) {
-        console.log("button")
-        console.log(document.activeElement)
-        console.log(menu)
-        if (document.activeElement == menu) {
-            menu.click()
-
-        }
-    }
-
-})

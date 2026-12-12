@@ -48,7 +48,6 @@ const schema = {
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png" />
     <link rel="me" href="https://social.audiovalentine.com/@holopollock" />
-    <script is:inline src="/assets/js/script.js"></script>
     <meta property="og:title" content={title} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={siteTitle} />
@@ -66,6 +65,8 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
   <body>
+    <!-- Restore the theme before the overlay and photos can paint. -->
+    <script is:inline src="/assets/js/script.js"></script>
     <div id="dark-mode"></div>
     <div id="background"></div>
     <Sidebar />
