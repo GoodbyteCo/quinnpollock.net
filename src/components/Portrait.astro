@@ -23,10 +23,10 @@ import Star from '../icons/star.svg';
     </a>
   </div>
   <Sparks class="sparks" />
-  <button class="swap" type="button" title="Swap the sticker" aria-label="Swap the sticker">
-    <Flower class="sticker" />
-    <Cat class="sticker" />
-    <Star class="sticker" />
+  <button class="swap" disabled type="button" title="Swap the sticker" aria-label="Swap the sticker">
+    <Flower class="sticker" data-name="Smiling flower" />
+    <Cat class="sticker" data-name="Purple cat" />
+    <Star class="sticker" data-name="Pink star" />
   </button>
   <span class="sr-only" role="status"></span>
   <Rays class="rays" />
@@ -34,13 +34,12 @@ import Star from '../icons/star.svg';
 
 <script>
   const swap = document.querySelector<HTMLButtonElement>('.swap')!;
-  const names = ['Smiling flower', 'Purple cat', 'Pink star'];
-  let index = 0;
+  swap.disabled = false;
   swap.addEventListener('click', () => {
-    swap.append(swap.firstElementChild!);
-    index = (index + 1) % names.length;
-    swap.nextElementSibling!.textContent = names[index] + ' sticker';
     swap.classList.add('changed');
+    swap.append(swap.firstElementChild!);
+    const name = swap.firstElementChild!.getAttribute('data-name');
+    swap.nextElementSibling!.textContent = name + ' sticker';
   });
 </script>
 
@@ -191,6 +190,8 @@ import Star from '../icons/star.svg';
     transition: transform 0.32s cubic-bezier(0.18, 0.8, 0.22, 1.45);
     border-radius: 46%;
   }
+
+  .swap:disabled { pointer-events: none; }
 
   .swap:hover,
   .swap:focus-visible { transform: rotate(9deg) scale(1.07); }

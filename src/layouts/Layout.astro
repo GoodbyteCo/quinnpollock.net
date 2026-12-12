@@ -39,7 +39,27 @@ const schema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="theme-color" content="#fbf7eb" />
-    <script is:inline src="/assets/js/script.js"></script>
+    <script is:inline>
+      // The switch hasn't been parsed yet. Avoid a light flash on later pages.
+      {
+        const root = document.documentElement;
+        let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        let first = false;
+        try {
+          const saved = localStorage.getItem('dark-mode');
+          if (saved !== null) {
+            dark = saved === '1';
+            root.dataset.manual = '';
+          }
+          first = !sessionStorage.getItem('theme-initialized');
+          sessionStorage.setItem('theme-initialized', '1');
+        } catch {}
+        if (dark) {
+          const reveal = first && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          root.dataset.theme = reveal ? 'reveal' : 'dark';
+        }
+      }
+    </script>
     <title>{title} | {siteTitle}</title>
     <meta name="author" content={author ?? 'Jack Guinane, Quinn Pollock'} />
     <meta name="description" content={description} />

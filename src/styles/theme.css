@@ -9,9 +9,11 @@
   --lilac: #d7cffb;
   --line: #8e897c;
   --logo-filter: none;
+  --grain-opacity: 0.1;
+  --grain-blend: multiply;
 }
 
-:root.dark-mode {
+:root[data-theme="dark"], :root:has(#dark-mode:checked) {
   color-scheme: dark;
   --paper: #211f23;
   --ink: #fff7e8;
@@ -21,6 +23,8 @@
   --lilac: #39334c;
   --line: #aaa09b;
   --logo-filter: invert(1) hue-rotate(180deg);
+  --grain-opacity: 0.045;
+  --grain-blend: screen;
 }
 
 ::selection {
@@ -35,14 +39,9 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.1;
-  mix-blend-mode: multiply;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
   background-image: url('../icons/grain.svg');
-}
-
-.dark-mode body::before {
-  opacity: 0.045;
-  mix-blend-mode: screen;
 }
 
 @media (prefers-reduced-motion: no-preference) {

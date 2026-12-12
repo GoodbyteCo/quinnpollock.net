@@ -8,11 +8,11 @@ import Curl from '../icons/arrow-curl.svg';
   <div class="wrap shelf">
     <h2 id="lately-title">Lately<Curl class="curl" /></h2>
     <a class="activity" id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
-      <div class="cover movie" hidden></div>
+      <div class="cover movie"></div>
       <div>
         <span class="micro">Watched</span>
         <h3 id="film-name">My Letterboxd</h3>
-        <p id="film-meta" hidden></p>
+        <p id="film-meta"></p>
         <span id="film-rating" role="img" hidden>
           <svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
             <g id="stars">
@@ -27,13 +27,16 @@ import Curl from '../icons/arrow-curl.svg';
       </div>
     </a>
     <a class="activity" id="recent-song" href="https://www.last.fm/user/holopollock">
-      <div class="cover music" hidden></div>
+      <div class="cover music"></div>
       <div>
         <span class="micro">
-          <svg id="is-playing" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
-          </svg>
-          <span id="song-status">Listened to</span>
+          <span id="playing" hidden>
+            <svg id="is-playing" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
+            </svg>
+            Playing now
+          </span>
+          <span>Listened to</span>
         </span>
         <h3 id="song-name">My Last.fm</h3>
         <p id="artist-name"></p>
@@ -63,15 +66,10 @@ import Curl from '../icons/arrow-curl.svg';
   function artwork(link: HTMLAnchorElement, src: string) {
     const cover = link.querySelector<HTMLElement>('.cover')!;
     if (src && cover.querySelector('img')?.src === src) return;
-    cover.hidden = true;
-    cover.replaceChildren();
-    if (!src) return;
+    if (!src) return cover.replaceChildren();
     const image = new Image();
     image.alt = ''; // The title is already part of the link.
-    cover.append(image);
-    image.addEventListener('load', () => {
-      if (image.isConnected) cover.hidden = false;
-    });
+    cover.replaceChildren(image);
     image.addEventListener('error', () => image.remove());
     image.src = src;
   }
@@ -83,8 +81,7 @@ import Curl from '../icons/arrow-curl.svg';
     song.href = data.url;
     song.querySelector('#song-name')!.textContent = data.name;
     song.querySelector('#artist-name')!.textContent = data.artist;
-    song.classList.toggle('playing', data.isPlaying);
-    song.querySelector('#song-status')!.textContent = data.isPlaying ? 'Playing now' : 'Listened to';
+    song.querySelector<HTMLElement>('#playing')!.hidden = !data.isPlaying;
     artwork(song, data.albumArt);
   }
 
@@ -97,9 +94,7 @@ import Curl from '../icons/arrow-curl.svg';
     const match = data.title.match(/^(.+), (\d{4})(?: - (★{1,5}|★{0,4}½))?$/);
     const [, title, year, stars] = match ?? [];
     film.querySelector('#film-name')!.textContent = title || data.title;
-    const meta = film.querySelector<HTMLElement>('#film-meta')!;
-    meta.textContent = year || 'Letterboxd';
-    meta.hidden = false;
+    film.querySelector('#film-meta')!.textContent = year || 'Letterboxd';
 
     if (stars) {
       const score = stars.length - (stars.endsWith('½') ? 0.5 : 0);
@@ -338,6 +333,8 @@ import Curl from '../icons/arrow-curl.svg';
     }
   }
 
+  .cover:empty, #film-meta:empty, #playing:not([hidden]) + span { display: none; }
+
   #film-meta { margin-bottom: 0.35rem; }
 
   #film-rating svg {
@@ -350,17 +347,12 @@ import Curl from '../icons/arrow-curl.svg';
   #film-rating use { clip-path: inset(0 calc(100% - var(--fill)) 0 0); }
 
   #is-playing {
-    display: none;
-    flex: none;
+    display: inline-block;
+    vertical-align: middle;
     width: 1.25rem;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-width: 3;
-  }
-
-  .playing #is-playing {
-    display: inline-block;
-    vertical-align: middle;
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -15,7 +15,8 @@ const { close = false } = Astro.props;
   aria-label={close ? 'Close menu' : 'Open menu'}
   aria-haspopup={close ? undefined : 'dialog'}
   aria-controls={close ? undefined : 'menu'}
-  aria-expanded={close ? undefined : 'false'}
+  commandfor="menu"
+  command={close ? 'close' : 'show-modal'}
 >
   <img class="sphere" src="/assets/images/logo.png" alt="" width="42" height="42" />
   <span class="mobileTitle">quinnpollock.net</span>

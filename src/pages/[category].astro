@@ -22,16 +22,21 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
       {category === 'projects' ? <Cassette /> : <Pencil />}
       <h1>{title}<span>.</span></h1>
     </div>
-    <div class="tools" hidden>
-      <label>
+    <div class="tools">
+      <search hidden>
         <svg viewBox="0 0 28 28" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8.3" /><path d="m17 17 8 8" />
         </svg>
-        <input type="search" placeholder={`Search ${category}`} aria-label={`Search ${category}`} />
+        <input id="filter" type="search" placeholder={`Search ${category}`} aria-label={`Search ${category}`} />
+      </search>
+      <label class="order switch">
+        <input type="checkbox" role="switch" aria-label="Oldest first" autocomplete="off" />
+        <span class="newest">Newest first</span>
+        <span class="oldest">Oldest first</span>
+        <Arrow class="arrow" />
       </label>
-      <button class="order" type="button"><span>Newest first</span><Arrow class="arrow" /></button>
     </div>
-    <div class="results" role="status"></div>
+    <output for="filter"></output>
     <PostList category={category} />
     <div class="closing">
       <a class="go" href={`/${other}/`}>See {other} <Arrow class="arrow" /></a>
@@ -43,28 +48,28 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
 <script>
   const list = document.querySelector<HTMLUListElement>('.posts')!;
   const rows = Array.from(list.querySelectorAll('li'));
-  const input = document.querySelector<HTMLInputElement>('.tools input')!;
-  const result = document.querySelector('.results')!;
-  const sort = document.querySelector<HTMLButtonElement>('.order')!;
-  document.querySelector<HTMLElement>('.tools')!.hidden = false;
+  const input = document.querySelector<HTMLInputElement>('#filter')!;
+  const result = document.querySelector('output')!;
+  document.querySelector('search')!.hidden = false;
 
   function filter() {
     const query = input.value.trim().toLowerCase();
+    let count = 0;
     for (const row of rows) {
       row.hidden = !row.textContent.toLowerCase().includes(query);
+      if (!row.hidden) count++;
     }
-    const count = rows.filter(row => !row.hidden).length;
-    result.textContent = !query ? '' : count === 0 ? 'No matches. Try another word.'
+    result.value = !query ? '' : count === 0 ? 'No matches. Try another word.'
       : count === 1 ? '1 match' : count + ' matches';
   }
 
   input.addEventListener('input', filter);
   window.addEventListener('pageshow', filter);
-  sort.addEventListener('click', () => {
-    const oldest = sort.classList.toggle('old');
-    sort.querySelector('span')!.textContent = oldest ? 'Oldest first' : 'Newest first';
-    list.append(...rows.reverse());
-  });
+
+  // If CSS can't keep the tab order in sync, move the rows themselves.
+  if (!CSS.supports('reading-flow: flex-visual')) {
+    document.querySelector('.order')!.addEventListener('change', () => list.append(...rows.reverse()));
+  }
 </script>
 
 <style>
@@ -94,14 +99,14 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
     gap: 1.25rem;
   }
 
-  .tools label,
-  .tools button {
+  search,
+  .order {
     display: flex;
     align-items: center;
     gap: 0.85rem;
   }
 
-  .tools label {
+  search {
     background: color-mix(in srgb, var(--lilac) 50%, transparent);
     border-radius: 3em;
     border: var(--rule);
@@ -109,7 +114,7 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
     width: min(24rem, 60%);
   }
 
-  .tools label:focus-within {
+  search:focus-within {
     outline: 3px solid var(--accent);
     outline-offset: 4px;
   }
@@ -119,27 +124,45 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
     flex: none;
   }
 
-  .tools input {
+  search input {
     width: 100%;
     min-width: 0;
     height: 2.8rem;
     padding: 0;
   }
 
-  .tools input:focus { outline: none; }
+  search input:focus { outline: none; }
 
-  .tools input::placeholder {
+  search input::placeholder {
     color: var(--ink);
     opacity: 0.8;
   }
 
-  .order svg { rotate: 90deg; }
+  .order {
+    min-height: 44px;
+    margin-left: auto;
+  }
 
-  .old svg { rotate: -90deg; }
+  .order svg { rotate: 90deg; }
+  .order input:checked ~ svg { rotate: -90deg; }
+  .order input:checked ~ .newest,
+  .order input:not(:checked) ~ .oldest { display: none; }
+
+  @supports (reading-flow: flex-visual) {
+    .tools:has(.order input:checked) ~ :global(.archive) {
+      display: flex;
+      flex-direction: column-reverse;
+      reading-flow: flex-visual;
+    }
+  }
+
+  @supports not (reading-flow: flex-visual) {
+    search[hidden] + .order { display: none; }
+  }
 
   .order:hover { color: var(--accent); }
 
-  .results:not(:empty) { margin: 1.5rem 0; }
+  output:not(:empty) { display: block; margin: 1.5rem 0; }
 
   @media (width < 50rem) {
     .archive-heading h1 { font-size: clamp(2.8rem, 12vw, 5rem); }
@@ -148,12 +171,12 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
       font-size: 0.88rem;
       gap: 0.65rem;
     }
-    .tools label {
+    search {
       width: 55%;
       padding: 0 0.85rem;
       gap: 0.5rem;
     }
-    .tools button { gap: 0.35rem; }
+    .order { gap: 0.35rem; }
     .archive-heading svg { width: clamp(4.5rem, 15vw, 6rem); }
   }
 
@@ -164,11 +187,11 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
       gap: 0.4rem;
       flex-wrap: wrap;
     }
-    .tools label {
+    search {
       width: 54%;
       padding: 0 0.65rem;
     }
-    .tools input { height: 2.5rem; }
+    search input { height: 2.5rem; }
     .tools svg { width: 1rem; }
   }
 
@@ -176,6 +199,6 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
     .archive-heading { gap: 0.5rem; }
     .archive-heading svg { width: 2.8rem; }
     .archive-heading h1 { font-size: 2rem; }
-    .tools label { width: 100%; }
+    search { width: 100%; }
   }
 </style>

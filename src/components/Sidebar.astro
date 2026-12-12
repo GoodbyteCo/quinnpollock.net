@@ -11,7 +11,8 @@ const pages = [
   ['/', 'Home'],
   ['/projects/', 'Projects'],
   ['/ideas/', 'Ideas'],
-  ['/#lately', 'Lately'],
+  // Following an in-page fragment alone leaves a modal open without scripting.
+  [Astro.url.pathname === '/' ? '/index.html#lately' : '/#lately', 'Lately'],
 ];
 
 const current = Astro.url.pathname;
@@ -25,7 +26,7 @@ function active(url: string) {
   <MenuRail />
 </header>
 
-<dialog id="menu" aria-label="Menu">
+<dialog id="menu" aria-label="Menu" closedby="any">
   <MenuRail close />
   <div class="panel">
     <div class="menuTop">
@@ -50,22 +51,23 @@ function active(url: string) {
 
 <script>
   const menu = document.querySelector<HTMLDialogElement>('#menu')!;
-  const button = document.querySelector<HTMLButtonElement>('#menu-btn')!;
-  button.addEventListener('click', () => {
-    menu.showModal();
-    button.setAttribute('aria-expanded', 'true');
-    menu.querySelector('.panel')!.scrollTop = 0;
+
+  // Older browsers need help with dialog commands.
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    document.querySelector('#menu-btn')!.addEventListener('click', () => menu.showModal());
+    document.querySelector('#close-menu')!.addEventListener('click', () => menu.close());
+  }
+
+  menu.addEventListener('toggle', () => {
+    if (menu.open) menu.querySelector('.panel')!.scrollTop = 0;
   });
-  document.querySelector('#close-menu')!.addEventListener('click', () => menu.close());
+
+  // Close before navigating so Back restores the page and Lately can take focus.
+  menu.querySelector('a[href="/index.html#lately"]')?.setAttribute('href', '/#lately');
   menu.addEventListener('click', event => {
-    // Close before following a link, including the on-page Lately anchor.
-    const outside = event.target === menu && event.clientX > menu.getBoundingClientRect().right;
-    if (outside || (event.target instanceof Element && event.target.closest('a'))) menu.close();
-  });
-  menu.addEventListener('close', () => {
-    if (menu.open) return;
-    button.setAttribute('aria-expanded', 'false');
-    if (document.activeElement === document.body) button.focus({ preventScroll: true });
+    const backdrop = !('closedBy' in HTMLDialogElement.prototype)
+      && event.target === menu && event.clientX > menu.getBoundingClientRect().right;
+    if (backdrop || (event.target instanceof Element && event.target.closest('a'))) menu.close();
   });
 </script>
 

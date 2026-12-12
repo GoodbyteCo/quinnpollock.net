@@ -7,17 +7,18 @@ const choices = (await getPosts())
   .filter(url => url !== Astro.url.pathname);
 ---
 
-<button type="button" class="lucky" data-posts={JSON.stringify(choices)} hidden>
-  <Dice class="dice" /> Surprise me
-</button>
+{choices.length > 0 && (
+  <a class="lucky" href={choices[Math.floor(Math.random() * choices.length)]} data-posts={choices.join(' ')}>
+    <Dice class="dice" /> Surprise me
+  </a>
+)}
 
 <script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>('.lucky')) {
-    const choices: string[] = JSON.parse(button.dataset.posts!);
-    if (!choices.length) continue;
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      location.assign(choices[Math.floor(Math.random() * choices.length)]);
+  // Astro picks a working link at build time. Reroll on activation, keeping normal link behavior.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.lucky')) {
+    const posts = link.dataset.posts!.split(' ');
+    link.addEventListener('click', () => {
+      link.href = posts[Math.floor(Math.random() * posts.length)];
     });
   }
 </script>
