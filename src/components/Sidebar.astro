@@ -196,23 +196,28 @@ function active(url: string) {
 
   :global(html:has(dialog[open])) { overflow: hidden; }
 
+  header, dialog, dialog::backdrop { --menu-duration: 0.33s; }
+
   @media (prefers-reduced-motion: no-preference) {
     dialog {
       --closed: inset(0 calc(100% - var(--sidebar-width)) 0 0);
       clip-path: var(--closed);
       transition:
-        display 0.33s allow-discrete,
-        overlay 0.33s allow-discrete,
-        clip-path 0.33s cubic-bezier(0.18, 0.8, 0.23, 1);
+        display var(--menu-duration) allow-discrete,
+        overlay var(--menu-duration) allow-discrete,
+        clip-path var(--menu-duration) ease-in-out;
     }
-    dialog[open] { clip-path: inset(0); }
+    dialog[open] {
+      clip-path: inset(0);
+      transition-timing-function: cubic-bezier(0.18, 0.8, 0.23, 1);
+    }
     dialog:not([open]),
     dialog:not([open])::backdrop { pointer-events: none; }
     dialog::backdrop {
       transition:
-        display 0.33s allow-discrete,
-        overlay 0.33s allow-discrete,
-        opacity 0.33s;
+        display var(--menu-duration) allow-discrete,
+        overlay var(--menu-duration) allow-discrete,
+        opacity var(--menu-duration);
       opacity: 0;
     }
     dialog[open]::backdrop { opacity: 1; }
