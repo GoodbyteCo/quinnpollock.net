@@ -1,23 +1,23 @@
 ---
 date: 2022-12-10
-title: My Pronouns are She/They
+title: My Pronouns are She/Her
 author: Quinn Pollock
-short: My Pronouns and how to use this
-description: My Pronouns and how to use this
+short: How to use my pronouns
+description: I use she/her pronouns. Here are a few examples of how to use them.
 ---
 
-Some People find this a bit confusing. Basically it means that I use two sets of pronouns. Here is a little example of how to use my pronouns. {.text}
+I use she/her pronouns. Here’s a little example of how to use them. {.text}
 
 ----
 
 **She** went to the coffee shop.
 
-I went with **them**.
+I went with **her**.
 
-**They** brought **her** own computer.
+**She** brought **her** own computer.
 
 At least I think it was **hers**.
 
-**They** bought **themself** a coffee and a pastry.
+**She** bought **herself** a coffee and a pastry.
 
 ----
