@@ -36,7 +36,8 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <script is:inline src="/assets/js/script.js"></script>
     <title>{title} | {siteTitle}</title>
     <meta name="author" content={author ?? 'Jack Guinane, Quinn Pollock'} />
     <meta name="description" content={description} />
@@ -66,12 +67,11 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
   <body>
-    <!-- Restore the theme before the overlay and photos can paint. -->
-    <script is:inline src="/assets/js/script.js"></script>
-    <div id="dark-mode"></div>
-    <div id="background"></div>
+    <a class="skip" href="#main">Skip to content</a>
     <Sidebar />
-    <slot />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <script is:inline data-goatcounter="https://quinnp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>

@@ -7,7 +7,7 @@ description: A quick review of the Baron Fig Slimline backpack
 image: /assets/images/baronFigCard.jpeg
 ---
 
-The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron Fig as part of a Kickstarter in early 2018. However, it has been since updated you use better zipper and have a more waterproof outer casing. This 2.0 version was the backpack that I used as my primary backpack for a little over a year[^stole]. {.text}
+The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron Fig as part of a Kickstarter in early 2018. Baron Fig has since updated it with a better zipper and a more waterproof outer casing. This 2.0 version was the backpack that I used as my primary backpack for a little over a year[^stole]. {.text}
 
 <div class="image-grid-3">
 <figure class="blogimage grid-image">
@@ -16,7 +16,7 @@ The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron F
     <source srcset="/assets/images/IMG_3289.jp2" type="image/jp2">
     <img src="/assets/images/IMG_3289.jpg" alt="Baron Fig Front View" style="width:100%; height: auto;">
   </picture>
-  <figcaption>Baron Fig Front View</figcaption>
+  <figcaption>Front view</figcaption>
 </figure>
 <figure class="blogimage grid-image">
   <picture>
@@ -24,7 +24,7 @@ The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron F
     <source srcset="/assets/images/IMG_3287.jp2" type="image/jp2">
     <img src="/assets/images/IMG_3287.jpg" alt="Baron Fig Bag Side View" style="width:100%; height: auto;">
   </picture>
-  <figcaption>Baron Fig Bag Side View</figcaption>
+  <figcaption>Side view</figcaption>
 </figure>
 <figure class="blogimage grid-image">
   <picture>
@@ -32,7 +32,7 @@ The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron F
     <source srcset="/assets/images/IMG_3282.jp2" type="image/jp2">
     <img src="/assets/images/IMG_3282.jpg" alt="Baron Fig Bag Back View" style="width:100%; height: auto;">
   </picture>
-  <figcaption>Baron Fig Bag Back View</figcaption>
+  <figcaption>Back view</figcaption>
 </figure>
 </div>
 

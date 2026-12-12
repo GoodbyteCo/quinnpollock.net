@@ -1,133 +1,127 @@
-<ul class="list-posts">
+<ul role="list">
   <li>
-    <strong>I Just Watched: </strong> <a id="recent-film"><span id="film-name">Loading...</span></a>
-  </li>
-  <li>
-    <strong>What I'm Listening to: </strong> <a id="recent-song">
-      <div id="is-playing">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" aria-labelledby="now-playing-img" role="img">
-          <title id="now-playing-img"> Song Currently Playing </title>
-          <line x1="115" y1="125"
-            x2="115" y2="375">
-            <animate attributeName="y1" values="125;320;200;250;125" begin="0.5s" dur="1.5s"
-              repeatCount="indefinite" />
-          </line>
-          <line x1="230" y1="125"
-            x2="230" y2="375">
-            <animate attributeName="y1" values="125;310;240;140;315;125" begin="0.3s" dur="1.6s"
-              repeatCount="indefinite" />
-          </line>
-          <line x1="350" y1="125"
-            x2="350" y2="375">
-            <animate attributeName="y1" values="125;360;210;140;230;125" begin="0.7s" dur="1.1s"
-              repeatCount="indefinite" />
-          </line>
-        </svg>
-      </div>
-      <div id="song-artist"><span id="song-name">Loading...</span><span id="artist-name"></span></div>
+    <h3>I just watched</h3>
+    <a id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
+      <span id="film-name">My Letterboxd</span>
     </a>
   </li>
   <li>
-    <strong>What I Just Read:</strong> <a href="https://www.littlepuss.net/shop/p/meanwhile-elsewhere"
-      rel="_nofollow">Meanwhile Elsewhere</a>
+    <h3>What I’m listening to</h3>
+    <a id="recent-song" href="https://www.last.fm/user/holopollock">
+      <svg id="is-playing" viewBox="0 0 20 20" role="img" aria-label="Playing now">
+        <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
+      </svg>
+      <span class="track"><span id="song-name">My Last.fm</span><em id="artist-name"></em></span>
+    </a>
   </li>
   <li>
-    <strong>What I'm Thinking:</strong> Yoo I'm Trans and a Girl but also not a girl here to vibe
+    <h3>I just read</h3>
+    <a href="https://www.littlepuss.net/shop/p/meanwhile-elsewhere" rel="nofollow">Meanwhile Elsewhere</a>
+  </li>
+  <li>
+    <h3>What I’m thinking</h3>
+    <p>Yoo I'm Trans and a Girl but also not a girl here to vibe</p>
   </li>
 </ul>
 
-<script is:inline>
-  function getSongListeningTo() {
-    fetch("/.netlify/functions/lastFm").then(response => response.json()).then((lastFMData) => {
-      const song = document.querySelector("#recent-song")
-      const name = document.getElementById("song-name")
-      const artist = document.getElementById('artist-name')
-      const isPlaying = document.getElementById('is-playing')
-      const link = lastFMData.url
-      song.href = link
-      const image = document.createElement('img')
-      image.src = lastFMData.albumArt
-      image.alt = `Album: ${lastFMData.album} - ${lastFMData.name}: ${lastFMData.artist}`
-      song.querySelector('img')?.remove()
-      if (lastFMData.isPlaying) {
-        isPlaying.style.display = 'block'
-      } else {
-        isPlaying.style.display = 'none'
-      }
-      song.appendChild(image)
-      image.height = "80"
-      image.width = "80"
-      name.textContent = lastFMData.name
-      artist.textContent = lastFMData.artist
-    }).catch((reject) => {
-      const song = document.querySelector("#recent-song")
-      song.href = "https://www.last.fm/user/holopollock"
-      song.innerHTML = "My Last FM"
-    })
+<script>
+  // The fallback links remain usable if the services are unavailable.
+  async function activity(endpoint: string) {
+    const response = await fetch('/.netlify/functions/' + endpoint);
+    if (!response.ok) throw new Error(response.statusText);
+    return response.json();
   }
-  window.addEventListener('DOMContentLoaded', (event) => {
-    fetch("/.netlify/functions/currentFilm").then(response => response.json()).then((data) => {
-      const film = document.getElementById("recent-film")
-      const filmName = document.getElementById("film-name")
-      const link = data.link.split('https://letterboxd.com')
-      const filmImage = document.createElement('img')
-      filmImage.src = data.image
-      filmImage.alt = data.title.split(',')[0]
-      filmImage.height = "100"
-      filmImage.width = "67"
-      film.appendChild(filmImage)
-      film.href = `https://letterboxd.com${link[0]}/holopollock${link[1]}`
-      filmName.textContent = data.title.split(',')[0]
-    }).catch((reject) => {
-      const film = document.getElementById("recent-film")
-      film.href = "https://letterboxd.com/holopollock/films/diary/"
-      film.innerHTML = "My Letterboxd"
-    })
-    getSongListeningTo()
-    setInterval(getSongListeningTo, 300000)
-  })
+
+  function artwork(link: HTMLAnchorElement, src: string) {
+    if (!src || link.querySelector('img')?.src === src) return;
+    const image = new Image();
+    image.alt = ''; // The title is already part of the link.
+    image.addEventListener('error', () => image.remove());
+    image.src = src;
+    link.querySelector('img')?.remove();
+    link.prepend(image);
+  }
+
+  async function updateSong() {
+    const data = await activity('lastFm');
+    const song = document.querySelector<HTMLAnchorElement>('#recent-song')!;
+    if (!data.url || !data.name) return;
+    song.href = data.url;
+    song.querySelector('#song-name')!.textContent = data.name;
+    song.querySelector('#artist-name')!.textContent = data.artist;
+    song.classList.toggle('playing', data.isPlaying);
+    artwork(song, data.albumArt);
+  }
+
+  async function updateFilm() {
+    const data = await activity('currentFilm');
+    const film = document.querySelector<HTMLAnchorElement>('#recent-film')!;
+    if (!data.link || !data.title) return;
+    film.href = data.link.replace('https://letterboxd.com/', 'https://letterboxd.com/holopollock/');
+    film.querySelector('#film-name')!.textContent = data.title.split(',')[0];
+    artwork(film, data.image);
+  }
+
+  updateFilm().catch(() => {});
+  updateSong().catch(() => {});
+  setInterval(() => updateSong().catch(() => {}), 300000);
 </script>
 
 <style>
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem clamp(1.875rem, 5vw, 4.125rem);
+    font-size: 1.0625rem;
+  }
+
+  @media (min-width: 70rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  li {
+    border-top: 1px solid var(--line);
+    padding-block: 1rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h3 { margin-bottom: 0.75rem; }
+
   #recent-film, #recent-song {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: start;
+    display: inline-flex;
     align-items: center;
-    margin: 0.4em 0;
-    gap: 1em;
+    gap: 1rem;
   }
 
-  /* The activity requests insert these images after Astro renders the page. */
-  #recent-film :global(img) {
-    width: 67px;
-    height: 100px;
-  }
-
-  #recent-song :global(img) {
-    width: 80px;
-    height: 80px;
-  }
-
-  #song-artist {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45em;
-    justify-content: center;
-  }
-
-  #artist-name {
-    font-style: italic;
-  }
+  #recent-film :global(img) { width: 4.1875rem; }
+  #recent-song :global(img) { width: 5rem; }
+  .track { display: grid; gap: 0.25rem; min-width: 0; }
 
   #is-playing {
     display: none;
-    width: 15px;
+    flex: none;
+    width: 1.25rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 3;
   }
 
-  line {
-    stroke-linecap: round;
-    stroke: #d00;
-    stroke-width: 50px;
+  .playing #is-playing { display: block; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      transform-origin: center;
+      animation: pulse 0.75s ease-in-out infinite alternate;
+    }
+
+    path:nth-child(2) { animation-delay: -0.5s; }
+    path:nth-child(3) { animation-delay: -0.25s; }
+
+    @keyframes pulse {
+      to { transform: scaleY(0.4); }
+    }
   }
 </style>

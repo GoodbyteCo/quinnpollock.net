@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 import { formatDate, getPosts, type Category } from '../lib/posts';
 
 interface Props {
@@ -8,13 +9,105 @@ interface Props {
 
 const { category, limit } = Astro.props;
 const posts = await getPosts(category);
+const archive = limit === undefined;
+const Heading = archive ? 'h2' : 'h3';
 ---
 
-<ul class="list-posts">
+<ul class:list={['posts', { archive }]} role="list">
   {posts.slice(0, limit).map(({ id, data }) => (
     <li>
-      <a href={`/${id}/`} set:html={data.title} />: <Fragment set:html={data.short} /> — {formatDate(data.date)}
+      <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+      <div>
+        <Heading><a href={`/${id}/`} set:html={data.title} /></Heading>
+        <p set:html={data.short} />
+      </div>
+      {archive && <Arrow />}
     </li>
   ))}
-  {limit && <li><a href={`/${category}`}>See More...</a></li>}
 </ul>
+
+<style>
+  .posts {
+    container: posts / inline-size;
+    overflow-wrap: anywhere;
+    padding: 0;
+    list-style: none;
+  }
+
+  .archive { border-top: 1px solid var(--muted); }
+
+  li {
+    position: relative;
+    display: grid;
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  time {
+    color: var(--muted);
+    font: 0.875rem/1.4 var(--mono);
+    white-space: nowrap;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.16em;
+  }
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover a, a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  h2, h3 {
+    font-size: 1.5625rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  p {
+    font-size: 1.0625rem;
+    color: var(--muted);
+    line-height: 1.43;
+    margin-top: 0.3125rem;
+    text-wrap: pretty;
+  }
+
+  .archive li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .archive time { grid-column: 1 / -1; }
+  .archive a { text-decoration: none; }
+  .archive :global(svg) { align-self: center; }
+
+  @container posts (min-width: 25rem) {
+    .posts:not(.archive) li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .posts:not(.archive) time {
+      grid-area: 1 / 2;
+    }
+  }
+
+  @container posts (min-width: 34rem) {
+    .archive li {
+      grid-template-columns: 6.75rem minmax(0, 1fr) auto;
+      column-gap: 2.25rem;
+    }
+
+    .archive time { grid-column: auto; }
+    .archive h2 { font-size: 1.75rem; }
+  }
+</style>

@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/article.css';
 import '../styles/markdown.css';
 import '../styles/podcast.css';
-import { getPosts } from '../lib/posts';
+import { categories, formatDate, getPosts, type Category } from '../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -13,43 +13,36 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const category = post.id.split('/')[0] as Category;
 ---
 
 <Layout {...post.data}>
   {post.data.standalone ? <Content /> : (
-    <>
-      <div id="idea-container">
-        <article class="ideas">
-          <h1 set:html={post.data.title} />
-          <div><Content /></div>
-        </article>
+    <article class="post">
+      <div class="eyebrow">
+        <a href={`/${category}/`}>{categories[category]}</a>
+        <span aria-hidden="true">/</span>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
       </div>
-      <footer id="article-footer">
-        Subscribe via <a href="/rss">RSS</a>
-      </footer>
-    </>
+      <h1 set:html={post.data.title} />
+      <div class="prose"><Content /></div>
+      <footer>Subscribe via <a href="/rss/">RSS</a></footer>
+    </article>
   )}
 </Layout>
 
 <style>
-  #idea-container {
-    min-height: calc(75vh - 15px);
+  .eyebrow {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.875rem;
   }
 
-  #article-footer {
-    width: calc(100% - 140px);
-    height: 50px;
-    margin: auto auto 2em;
-    padding-top: 20px;
-    text-align: center;
-    transform: translateX(var(--content-offset));
-  }
+  .eyebrow a { color: inherit; }
 
-  @media screen and (max-width: 719px) {
-    #article-footer {
-      width: 90%;
-      padding: 0 20px;
-      transform: none;
-    }
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    font: 1rem/1.5 var(--mono);
   }
 </style>

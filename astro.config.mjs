@@ -22,11 +22,14 @@ const footnotes = {
         ctx.removeChildAt(node, 0); // Default heading
       } else if (props.dataFootnoteRef) {
         ctx.setProperty(ctx.parent(node), 'id', legacyId(props.id));
+        ctx.setProperty(ctx.parent(node), 'tabIndex', -1);
         ctx.setField(node, 'properties', {
           href: legacyId(props.href), className: ['footnote'], rel: ['footnote'], role: 'doc-noteref',
+          ariaLabel: `Read footnote ${node.children[0].value}`,
         });
       } else if (props.id?.startsWith('user-content-fn-')) {
         ctx.setProperty(node, 'id', legacyId(props.id));
+        ctx.setProperty(node, 'tabIndex', -1);
       } else if ('dataFootnoteBackref' in props) {
         ctx.setProperty(node, 'href', legacyId(props.href));
         ctx.setProperty(node, 'className', ['reversefootnote']);

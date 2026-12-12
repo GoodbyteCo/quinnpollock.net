@@ -1,54 +1,50 @@
-/* The wipe covers the viewport, including the fixed navigation. */
-#background, #dark-mode {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+:root {
+  color-scheme: light;
+  --paper: #f8f7f2;
+  --ink: #181715;
+  --muted: #534f49;
+  --accent: #b0231a;
+  --line: #c9c7be;
+  --logo-filter: none;
 }
 
-#dark-mode {
-  pointer-events: none;
+:root.dark-mode {
+  color-scheme: dark;
+  --paper: #151514;
+  --ink: #faf8ef;
+  --muted: #c3c1b9;
+  --accent: #ff9184;
+  --line: #494943;
+  --logo-filter: invert(1) hue-rotate(180deg);
 }
 
-#background {
-  z-index: -99;
-  background: var(--page-background);
+::selection {
+  background: var(--accent);
+  color: var(--paper);
 }
 
-@supports (backdrop-filter: invert(1) hue-rotate(180deg)) or (-webkit-backdrop-filter: invert(1) hue-rotate(180deg)) {
-  :root {
-    --theme-filter: invert(1) hue-rotate(180deg);
-    --theme-transition: 0.6s ease;
+/* Reveal the new palette over the old one, without filtering the photos. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
-  body.dark-mode {
-    background: #0f0f0f;
+  .dark-mode::view-transition-new(root) {
+    animation: wipe-in 0.6s ease;
   }
 
-  #dark-mode {
-    z-index: 9999;
-    -webkit-backdrop-filter: var(--theme-filter);
-    backdrop-filter: var(--theme-filter);
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform var(--theme-transition);
+  :root:not(.dark-mode)::view-transition-new(root) {
+    animation: wipe-out 0.6s ease;
   }
 
-  .dark-mode #dark-mode {
-    transform: scaleX(1);
+  @keyframes wipe-in {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
 
-  /* Counteract the overlay on photos, including Markdown and live artwork. */
-  img {
-    transition: filter var(--theme-transition);
-  }
-
-  .dark-mode img {
-    filter: var(--theme-filter);
-  }
-
-  .dark-mode #logo, .dark-mode .allow-dark img {
-    filter: none;
+  @keyframes wipe-out {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0); }
   }
 }
