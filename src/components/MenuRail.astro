@@ -1,0 +1,163 @@
+---
+interface Props {
+  close?: boolean;
+}
+const { close = false } = Astro.props;
+---
+
+<div class="rail">
+  <div class="brand">
+    <img src="/assets/images/logo.png" alt="" width="42" height="42" />
+    <span>Quinn Pollock</span>
+  </div>
+  <button
+    type="button"
+    id={close ? 'close-menu' : 'menu-btn'}
+    autofocus={close}
+    aria-label={close ? 'Close menu' : undefined}
+    aria-haspopup={close ? undefined : 'dialog'}
+    aria-controls={close ? undefined : 'menu'}
+    aria-expanded={close ? undefined : 'false'}
+  >
+    <span class="label">{close ? 'Close' : 'Menu'}</span>
+    <span class="lines" aria-hidden="true"></span>
+  </button>
+</div>
+
+<style>
+  .rail, .brand, button {
+    display: flex;
+    align-items: center;
+  }
+
+  .rail {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    container: bar / inline-size;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding-inline-start: clamp(1.125rem, 6vw, 1.5rem);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    gap: 0.75rem;
+    font: clamp(1.125rem, 5.4vw, 1.3125rem)/1.2 var(--heading-font);
+    letter-spacing: -0.02em;
+  }
+
+  img {
+    width: 2.25rem;
+    filter: var(--logo-filter);
+  }
+
+  button {
+    justify-content: flex-end;
+    gap: 0.875rem;
+    width: 8rem;
+    height: 100%;
+    padding-inline-end: clamp(1.125rem, 6vw, 1.5rem);
+    outline-offset: -0.5rem;
+  }
+
+  button:is(:hover, :focus-visible) { color: var(--accent); }
+
+  /* Both bars have the same hit area, including when text is enlarged. */
+  @container bar (width < 18.5rem) {
+    .brand span { display: none; }
+    button { gap: 0.5rem; }
+  }
+
+  .lines, .lines::before, .lines::after {
+    display: block;
+    border-top: 2px solid;
+  }
+
+  .lines {
+    --stack: -180deg;
+    --arrow: 90deg;
+    position: relative;
+    flex: none;
+    width: 1.75rem;
+    transform: rotate(var(--stack));
+  }
+
+  .lines::before, .lines::after {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    content: "";
+    width: 100%;
+    transform-origin: left;
+    transform: translateY(var(--gap));
+  }
+
+  .lines::before { --gap: -0.5rem; --angle: -27deg; }
+  .lines::after { --gap: 0.5rem; --angle: 27deg; }
+
+  :global(dialog[open]) .lines {
+    transform: rotate(var(--arrow));
+  }
+
+  :global(dialog[open]) .lines::before, :global(dialog[open]) .lines::after {
+    transform: translateY(0) rotate(var(--angle)) scaleX(0.76);
+  }
+
+  @media (min-width: 50rem) {
+    .rail {
+      flex-direction: column;
+      width: var(--sidebar-width);
+      height: 100dvh;
+      padding: 2rem 0 0;
+      border-bottom: none;
+    }
+
+    img { width: 2.625rem; }
+    .brand span { display: none; }
+
+    /* The whole rail is one button, with its label and icon near the bottom. */
+    button {
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      width: 100%;
+      gap: 1.25rem;
+      padding: 0 0 4.75rem;
+      border-right: 1px solid;
+    }
+
+    :global(dialog) button { border-right-color: transparent; }
+
+    /* Keep edge taps on the rail when touch browsers adjust the target near the viewport bottom. */
+    @media (any-pointer: coarse) {
+      button::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1rem;
+        height: 2rem;
+      }
+    }
+
+    .label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .lines { --stack: 180deg; --arrow: 0deg; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lines, .lines::before, .lines::after {
+      transition: transform 0.36s ease;
+    }
+
+    @starting-style {
+      :global(dialog[open]) .lines { transform: rotate(var(--stack)); }
+      :global(dialog[open]) .lines::before, :global(dialog[open]) .lines::after {
+        transform: translateY(var(--gap));
+      }
+    }
+  }
+</style>

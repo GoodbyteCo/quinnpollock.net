@@ -3,41 +3,29 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/article.css';
 ---
 
-<Layout title="Rss">
-<article id="rss">
+<Layout title="RSS">
+  <article>
     <h1>RSS</h1>
-    <h3>Syndicated Feeds</h3>
-    <div>
-        <p>
-            Subscribe to the the RSS feed — Its available in two forms
-        </p>
-        <ul>
-            <li>
-                RSS: <a href="/feed.xml">https://quinnpollock.net/feed.xml</a>
-            </li>
-            <li>
-                JSON: <a href="/feed.json">https://quinnpollock.net/feed.json</a>
-            </li>
-        </ul>
-    </div>
-</article>
+    <p>Subscribe to the site in your feed reader using either format.</p>
+    <ul>
+      <li><h2>Atom</h2><a href="/feed.xml">https://quinnpollock.net/feed.xml</a></li>
+      <li><h2>JSON Feed</h2><a href="/feed.json">https://quinnpollock.net/feed.json</a></li>
+    </ul>
+  </article>
 </Layout>
 
 <style>
-  h3, p {
-    text-transform: none;
-  }
-
-  p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    letter-spacing: 0;
-  }
-
   ul {
-    padding-left: 0;
-    font-size: 1.2rem;
+    padding: 0;
+    margin-top: 2rem;
     list-style: none;
-    text-align: center;
   }
+
+  li {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 { font-size: 1.625rem; }
+  a { font: 1rem/1.5 var(--mono); }
 </style>

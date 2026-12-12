@@ -2,18 +2,43 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="404">
-<div id="notfound">
-    <h1>404</h1>
-    <p><strong>Page not found :(</strong></p>
-    <p>The requested page could not be found.</p>
-    <a href="/">Go Home</a>
-</div>
+<Layout title="404 · Page not found">
+  <div class="error">
+    <h1>4<span>0</span>4</h1>
+    <h2>Page not found</h2>
+    <p>The page you’re looking for may have moved.</p>
+    <a href="/">Go home <span aria-hidden="true">→</span></a>
+    <a href="/ideas/">Browse ideas <span aria-hidden="true">→</span></a>
+  </div>
 </Layout>
 
 <style>
-  #notfound {
-    padding: 12rem;
+  .error {
+    padding: 12vh var(--gutter) 2rem;
     text-align: center;
+  }
+
+  h1 {
+    font-size: min(30vw, 8.5rem);
+    letter-spacing: -0.05em;
+    margin-bottom: 1.125rem;
+  }
+
+  h1 span { color: var(--accent); }
+  h2 { font-size: 2.25rem; }
+
+  p {
+    font-size: 1.125rem;
+    max-width: 18rem;
+    margin: 1.125rem auto 2.1875rem;
+    text-wrap: balance;
+  }
+
+  a {
+    display: block;
+    padding: 0.625rem;
+    font: 1rem/1.6 var(--mono);
+    width: fit-content;
+    margin: 0.75rem auto;
   }
 </style>

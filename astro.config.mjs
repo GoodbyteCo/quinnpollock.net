@@ -3,7 +3,9 @@ import { satteri } from '@astrojs/markdown-satteri';
 
 // Keep published footnote links (#fn:1 and #fnref:1) and the original endnote layout.
 const footnotes = {
-  name: 'footnotes',
+  // Astro hashes plugin names but not visitor functions when caching rendered posts.
+  // Bump this version when the generated footnote markup changes.
+  name: 'footnotes-v2',
   text(node, ctx) {
     if (!node.value.endsWith(' ')) return;
     const next = ctx.parent(node).children[ctx.indexOf(node) + 1];
@@ -22,11 +24,14 @@ const footnotes = {
         ctx.removeChildAt(node, 0); // Default heading
       } else if (props.dataFootnoteRef) {
         ctx.setProperty(ctx.parent(node), 'id', legacyId(props.id));
+        ctx.setProperty(ctx.parent(node), 'tabIndex', -1);
         ctx.setField(node, 'properties', {
           href: legacyId(props.href), className: ['footnote'], rel: ['footnote'], role: 'doc-noteref',
+          ariaLabel: `Read footnote ${node.children[0].value}`,
         });
       } else if (props.id?.startsWith('user-content-fn-')) {
         ctx.setProperty(node, 'id', legacyId(props.id));
+        ctx.setProperty(node, 'tabIndex', -1);
       } else if ('dataFootnoteBackref' in props) {
         ctx.setProperty(node, 'href', legacyId(props.href));
         ctx.setProperty(node, 'className', ['reversefootnote']);

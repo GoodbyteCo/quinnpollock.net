@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PostList from '../components/PostList.astro';
-import '../styles/article.css';
 import { categories, type Category } from '../lib/posts';
 
 export function getStaticPaths() {
@@ -9,12 +8,28 @@ export function getStaticPaths() {
 }
 
 const category = Astro.params.category as Category;
-// Both archive pages historically share the same browser tab title.
+const title = categories[category];
 ---
 
-<Layout title="Ideas">
-  <article class="ideas">
-    <h1>{categories[category]}</h1>
+<Layout title={title}>
+  <section>
+    <h1>{title}<span>.</span></h1>
     <PostList category={category} />
-  </article>
+  </section>
 </Layout>
+
+<style>
+  section {
+    width: min(calc(100% - 2 * var(--gutter)), 47.5rem);
+    margin: clamp(1.8125rem, 5vw, 3.25rem) auto;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 4.25rem);
+    overflow-wrap: anywhere;
+    line-height: 1.06;
+    margin-bottom: 1.75rem;
+  }
+
+  span { color: var(--accent); }
+</style>

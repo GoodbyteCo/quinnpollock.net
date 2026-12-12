@@ -1,76 +1,114 @@
 @import "./fonts.css";
 
 :root {
-  --page-background: #f0f0f0;
-  --text-color: #000;
-  --heading-font: "title", serif;
-  --sidebar-width: 120px;
-  --content-offset: calc(var(--sidebar-width) / 2);
+  --heading-font: "title", Georgia, serif;
+  --mono: "text", monospace;
+  --reading-font: Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.125rem, 6vw, 1.5rem);
+  --header-height: 4.5rem;
+  --sidebar-width: 0px;
+  scroll-padding-block-start: calc(var(--header-height) + 1rem);
+  font: 100%/1.5 Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-html {
-  font-family: "text", monospace;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--text-color);
-  letter-spacing: 0.04rem;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "kern" 1;
-  font-kerning: normal;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: var(--page-background);
+  padding-block-start: var(--header-height);
+  padding-inline-start: var(--sidebar-width);
 }
 
-::selection {
-  background: #f00;
-  color: var(--text-color);
+@media (min-width: 50rem) {
+  :root {
+    --gutter: clamp(2.25rem, 4.5vw, 3.75rem);
+    --header-height: 0px;
+    --sidebar-width: 5.75rem;
+  }
+}
+
+h1, h2, h3, p, figure, ul, ol {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font: 2.5rem/1.1 var(--heading-font);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
-  color: #d00;
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
 }
 
-h1, h3 {
-  margin: 0;
-  font-family: var(--heading-font);
-  font-weight: normal;
-  letter-spacing: 0;
+a:hover {
+  text-decoration-thickness: 0.14em;
 }
 
-h1 {
-  font-size: 3.85rem;
-  line-height: 1.6;
+button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-height: 2.75rem;
 }
 
-h3 {
-  font-size: 1.7rem;
-  line-height: 1.8;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: fixed;
+  z-index: 10;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.eyebrow, button {
+  font: 0.875rem/1.4 var(--mono);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-h6 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: normal;
-  text-transform: uppercase;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--muted);
 }
 
-/* Titles and summaries can contain markup from Markdown frontmatter. */
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.875rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Inline formatting in Markdown titles and summaries. */
 .strike {
   text-decoration: line-through;
-}
-
-.list-posts li {
-  margin-bottom: 1em;
-}
-
-@media screen and (max-width: 719px) {
-  body {
-    padding-top: 40px;
-  }
 }

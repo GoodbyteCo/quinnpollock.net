@@ -8,12 +8,15 @@ export async function getPosts(category?: Category) {
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+const displayDate = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 export function formatDate(date: Date) {
-  const months = ['Jan.', 'Feb.', 'Mar.', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
-  const day = date.getUTCDate();
-  const ordinal = new Intl.PluralRules('en', { type: 'ordinal' }).select(day);
-  const suffix = ordinal === 'one' ? 'st' : ordinal === 'two' ? 'nd' : ordinal === 'few' ? 'rd' : 'th';
-  return `${months[date.getUTCMonth()]} ${day}${suffix}, ${date.getUTCFullYear()}`;
+  return displayDate.format(date);
 }
 
 // Titles and summaries can contain inline formatting, e.g. the Limetown review.

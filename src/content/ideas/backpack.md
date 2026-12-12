@@ -8,7 +8,7 @@ description: Thoughts and concerns on the current trend of backpack designs, and
 
 I have very specific requirements for a backpack and I can't find a bag conforms to all of them.
 
-#### Backpack Requirements
+## Backpack Requirements
 
 - Holds a 15-inch computer
 - Holds a standard book nicely
@@ -21,7 +21,7 @@ I have very specific requirements for a backpack and I can't find a bag conforms
 - Ideally Two bottle holders, but one is OK
 - Not Tacti-cool
 
-#### Backpacks Tried
+## Backpacks Tried
 
 - [Baron Fig Venture Slimline Backpack](/ideas/slimline-backpack-review/)
 - OnePlus Travel Backpack

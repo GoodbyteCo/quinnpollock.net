@@ -1,58 +1,53 @@
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-const supportsDarkMode = CSS.supports("backdrop-filter: invert(1)") ||
-    CSS.supports("-webkit-backdrop-filter: invert(1)");
+// Restore the saved palette before first paint on subsequent pages.
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const themeColor = document.querySelector("meta[name=theme-color]");
+const root = document.documentElement;
 
-function setDarkMode(enabled) {
-    document.body.classList.toggle("dark-mode", enabled);
-    themeColor.content = enabled ? "#000000" : "#ffffff";
+function setDarkMode(enabled, animate = false) {
+  const apply = () => {
+    root.classList.toggle("dark-mode", enabled);
+    themeColor.content = enabled ? "#151514" : "#f8f7f2";
     const button = document.getElementById("dark-mode-btn");
-    if (button) button.textContent = enabled ? "dark mode: on" : "dark mode: off";
-}
-
-function changeMode(event) {
-    event.stopPropagation(); // Keep the navigation open while switching themes.
-    const enabled = !document.body.classList.contains("dark-mode");
-    setDarkMode(enabled);
-    try {
-        localStorage.setItem("dark-mode", enabled ? "1" : "0");
-    } catch {
-        // The toggle still works when the browser disables storage.
+    if (button) {
+      button.setAttribute("aria-checked", String(enabled));
+      button.querySelector("span").textContent = enabled ? "On" : "Off";
     }
+  };
+  if (animate && !reducedMotion.matches && document.startViewTransition) {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
 }
 
-let startDark = systemDark.matches;
+let saved = null;
 let firstPage = false;
 try {
-    const saved = localStorage.getItem("dark-mode");
-    if (saved !== null) startDark = saved === "1";
-    firstPage = !sessionStorage.getItem("theme-initialized");
-    sessionStorage.setItem("theme-initialized", "1");
+  saved = localStorage.getItem("dark-mode");
+  firstPage = !sessionStorage.getItem("theme-initialized");
+  sessionStorage.setItem("theme-initialized", "1");
 } catch {
-    firstPage = false;
+  // Use the system palette when storage is unavailable.
 }
 
-// On subsequent pages the overlay starts in its final position.
-if (supportsDarkMode && !firstPage) setDarkMode(startDark);
+const startDark = saved === null ? systemDark.matches : saved === "1";
+const entrance = firstPage && startDark && !reducedMotion.matches && document.startViewTransition;
+if (!entrance) setDarkMode(startDark);
 
-window.addEventListener("DOMContentLoaded", () => {
-    const button = document.getElementById("dark-mode-btn");
-    if (supportsDarkMode) {
-        if (firstPage && startDark) {
-            // Establish the starting position for the one entrance wipe per tab.
-            document.getElementById("dark-mode").getBoundingClientRect();
-        }
-        setDarkMode(startDark);
-        button.addEventListener("click", changeMode);
-        const followSystem = event => setDarkMode(event.matches);
-        if (systemDark.addEventListener) systemDark.addEventListener("change", followSystem);
-        else systemDark.addListener(followSystem);
-    } else {
-        button.hidden = true;
+document.addEventListener("DOMContentLoaded", () => {
+  setDarkMode(startDark, entrance);
+  document.getElementById("dark-mode-btn").addEventListener("click", () => {
+    const enabled = !root.classList.contains("dark-mode");
+    setDarkMode(enabled, true);
+    saved = enabled ? "1" : "0";
+    try {
+      localStorage.setItem("dark-mode", saved);
+    } catch {
+      // The switch still works on this page.
     }
-
-    const menu = document.getElementById("menu-btn");
-    menu.addEventListener("keyup", event => {
-        if (event.key === "Enter") menu.click();
-    });
+  });
+  systemDark.addEventListener("change", event => {
+    if (saved === null) setDarkMode(event.matches);
+  });
 });
