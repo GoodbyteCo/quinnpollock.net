@@ -1,9 +1,14 @@
-
 .DS_Store
+.vscode/
+node_modules/
+.astro/
+dist/
+functions/
+.netlify/
+.env
+.env.*
+
+# Legacy local builds
 _site/
 Gemfile.lock
 .jekyll-cache/
-.vscode/
-
-# Local Netlify folder
-.netlify

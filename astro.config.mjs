@@ -1,0 +1,45 @@
+import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
+
+// Keep published footnote links (#fn:1 and #fnref:1) and the original endnote layout.
+const footnotes = {
+  name: 'footnotes',
+  text(node, ctx) {
+    if (!node.value.endsWith(' ')) return;
+    const next = ctx.parent(node).children[ctx.indexOf(node) + 1];
+    if (next?.properties?.dataFootnoteBackref !== undefined) {
+      ctx.setField(node, 'value', node.value.slice(0, -1) + '\u00a0');
+    }
+  },
+  element: {
+    filter: ['section', 'li', 'a'],
+    visit(node, ctx) {
+      const props = node.properties;
+      const legacyId = id => id.replace('user-content-fnref-', 'fnref:').replace('user-content-fn-', 'fn:');
+      if (props.dataFootnotes) {
+        ctx.setField(node, 'tagName', 'div');
+        ctx.setProperty(node, 'role', 'doc-endnotes');
+        ctx.removeChildAt(node, 0); // Default heading
+      } else if (props.dataFootnoteRef) {
+        ctx.setProperty(ctx.parent(node), 'id', legacyId(props.id));
+        ctx.setField(node, 'properties', {
+          href: legacyId(props.href), className: ['footnote'], rel: ['footnote'], role: 'doc-noteref',
+        });
+      } else if (props.id?.startsWith('user-content-fn-')) {
+        ctx.setProperty(node, 'id', legacyId(props.id));
+      } else if ('dataFootnoteBackref' in props) {
+        ctx.setProperty(node, 'href', legacyId(props.href));
+        ctx.setProperty(node, 'className', ['reversefootnote']);
+        ctx.setProperty(node, 'role', 'doc-backlink');
+      }
+    },
+  },
+};
+
+export default defineConfig({
+  site: 'https://quinnpollock.net',
+  devToolbar: { enabled: false },
+  markdown: {
+    processor: satteri({ features: { attributes: true }, hastPlugins: [footnotes] }),
+  },
+});

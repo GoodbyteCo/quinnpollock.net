@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostList from '../components/PostList.astro';
+import { categories, type Category } from '../lib/posts';
+
+export function getStaticPaths() {
+  return Object.keys(categories).map(category => ({ params: { category } }));
+}
+
+const category = Astro.params.category as Category;
+// Both archive pages historically share the same browser tab title.
+---
+
+<Layout title="Ideas">
+  <article class="ideas">
+    <h1>{categories[category]}</h1>
+    <PostList category={category} />
+  </article>
+</Layout>

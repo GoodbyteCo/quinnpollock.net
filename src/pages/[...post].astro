@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { getPosts } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map(post => ({ params: { post: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout {...post.data}>
+  {post.data.standalone ? <Content /> : (
+    <>
+      <div id="idea-container">
+        <article class="ideas">
+          <h1 set:html={post.data.title} />
+          <div><Content /></div>
+        </article>
+      </div>
+      <footer id="article-footer">
+        Subscribe via <a href="/rss">RSS</a>
+      </footer>
+    </>
+  )}
+</Layout>
