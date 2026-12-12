@@ -1,6 +1,9 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import '../styles/article.css';
+import '../styles/markdown.css';
+import '../styles/podcast.css';
 import { getPosts } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -27,3 +30,26 @@ const { Content } = await render(post);
     </>
   )}
 </Layout>
+
+<style>
+  #idea-container {
+    min-height: calc(75vh - 15px);
+  }
+
+  #article-footer {
+    width: calc(100% - 140px);
+    height: 50px;
+    margin: auto auto 2em;
+    padding-top: 20px;
+    text-align: center;
+    transform: translateX(var(--content-offset));
+  }
+
+  @media screen and (max-width: 719px) {
+    #article-footer {
+      width: 90%;
+      padding: 0 20px;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+@import "./fonts.css";
+
+:root {
+  --page-background: #f0f0f0;
+  --text-color: #000;
+  --heading-font: "title", serif;
+  --sidebar-width: 120px;
+  --content-offset: calc(var(--sidebar-width) / 2);
+}
+
+html {
+  font-family: "text", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-color);
+  letter-spacing: 0.04rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1;
+  font-kerning: normal;
+}
+
+body {
+  margin: 0;
+  background: var(--page-background);
+}
+
+::selection {
+  background: #f00;
+  color: var(--text-color);
+}
+
+a {
+  color: #d00;
+}
+
+h1, h3 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 3.85rem;
+  line-height: 1.6;
+}
+
+h3 {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+h6 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+/* Titles and summaries can contain markup from Markdown frontmatter. */
+.strike {
+  text-decoration: line-through;
+}
+
+.list-posts li {
+  margin-bottom: 1em;
+}
+
+@media screen and (max-width: 719px) {
+  body {
+    padding-top: 40px;
+  }
+}

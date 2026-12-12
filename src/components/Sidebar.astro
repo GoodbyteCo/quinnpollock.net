@@ -22,3 +22,226 @@
         </div>
     </div>
 </nav>
+
+<style>
+  nav {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 999;
+    box-sizing: border-box;
+    width: 400px;
+    height: 100vh;
+    padding: 40px;
+    overflow: scroll;
+    background: var(--page-background);
+    border-right: 1px solid var(--text-color);
+    transition: all 0.4s ease-out;
+  }
+
+  nav.closed {
+    width: var(--sidebar-width);
+    transition-timing-function: ease;
+  }
+
+  header {
+    position: relative;
+    margin: 0 0 80px;
+  }
+
+  #logo, .wordmark, a, #dark-mode-btn, #menu-text {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  #logo {
+    width: 40px;
+    line-height: 0;
+  }
+
+  .wordmark {
+    position: absolute;
+    display: block;
+    top: 21px;
+    left: 65px;
+    text-transform: uppercase;
+    transition: all 0.3s ease-out;
+  }
+
+  .wordmark:first-of-type {
+    top: 5px;
+  }
+
+  .closed .wordmark {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-30px);
+    transition: all 0.2s ease-in;
+  }
+
+  .closed .wordmark:first-of-type {
+    transform: translateX(-20px);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0 0 0 65px;
+    padding: 0;
+    opacity: 0.9;
+  }
+
+  ul, #dark-mode-btn {
+    transition: all 0.25s ease-out 0.15s;
+  }
+
+  .closed ul, .closed #dark-mode-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.15s ease;
+  }
+
+  a {
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+    text-transform: capitalize;
+    white-space: nowrap;
+    font-family: var(--heading-font);
+    font-size: 3.4rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  ul:hover a {
+    opacity: 0.4;
+  }
+
+  ul a:hover {
+    opacity: 1;
+  }
+
+  ul:focus-within a {
+    opacity: 0.4;
+  }
+
+  ul a:focus-within {
+    opacity: 1;
+  }
+
+  #dark-mode-btn {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    margin: 30px 0 0 65px;
+    white-space: nowrap;
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #menu-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 190px;
+  }
+
+  #menu-text {
+    display: block;
+    line-height: 40px;
+    text-transform: uppercase;
+    transform: rotate(-90deg);
+  }
+
+  #menu-stack {
+    position: absolute;
+    bottom: 45px;
+    left: 45px;
+  }
+
+  #menu-stack, #menu-stack div {
+    transition: transform 0.4s ease;
+  }
+
+  #menu-stack div {
+    width: 30px;
+    height: 1px;
+    background: var(--text-color);
+  }
+
+  #menu-stack div + div {
+    margin-top: 10px;
+  }
+
+  nav:not(.closed) #top-menu {
+    transform: rotate(-25deg) translateY(3px) translateX(-8px) scaleX(0.8);
+  }
+
+  nav:not(.closed) #bot-menu {
+    transform: rotate(25deg) translateY(-3px) translateX(-8px) scaleX(0.8);
+  }
+
+  .closed #menu-stack {
+    transform: rotate(180deg);
+  }
+
+  @media screen and (max-width: 719px) {
+    nav {
+      width: 100%;
+      max-height: 615px;
+      border-right: none;
+      border-bottom: 1px solid var(--text-color);
+      padding: 20px;
+    }
+
+    nav.closed {
+      max-height: 80px;
+      width: 100%;
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    ul {
+      text-align: right;
+      margin: 0 20px 0 0;
+    }
+
+    a {
+      display: inline;
+    }
+
+    #dark-mode-btn {
+      margin: 40px 20px 0 0;
+      display: block;
+      float: right;
+    }
+
+    #menu-btn {
+      inset: 0 0 auto auto;
+      height: 80px;
+      width: 140px;
+    }
+
+    #menu-text {
+      line-height: 80px;
+      float: left;
+      transform: none;
+    }
+
+    #menu-stack {
+      inset: 28px 40px auto auto;
+      transform: rotate(90deg);
+    }
+
+    .closed #menu-stack {
+      transform: rotate(-180deg);
+    }
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
+import '../styles/global.css';
+import '../styles/theme.css';
 import { plainText } from '../lib/posts';
 import { siteTitle, description as siteDescription } from '../lib/site';
 
@@ -41,7 +43,6 @@ const schema = {
     <link rel="canonical" href={url} />
     <link rel="alternate" type="application/atom+xml" title={siteTitle} href="/feed.xml" />
     <link rel="alternate" type="application/json" title={siteTitle} href="/feed.json" />
-    <link href="/assets/css/style.css" rel="stylesheet" />
     <link rel="icon" href="/assets/images/logo.png" type="image/png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple_touch_logo.png" />
     <link id="favicon" rel="shortcut icon" type="image/png" href="/assets/images/favicon.png" />
