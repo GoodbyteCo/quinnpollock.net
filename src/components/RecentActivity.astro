@@ -1,9 +1,14 @@
+---
+import book from '../data/book.json';
+import cover from '../data/book.jpg';
+---
+
 <ul role="list">
   <li>
     <h3>I just watched</h3>
     <a id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
       <span class="details">
-        <span id="film-name">My Letterboxd</span>
+        <span class="title" id="film-name">My Letterboxd</span>
         <span id="film-meta" hidden></span>
         <span id="film-rating" role="img" hidden>
           <svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
@@ -25,12 +30,18 @@
       <svg id="is-playing" viewBox="0 0 20 20" role="img" aria-label="Playing now">
         <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
       </svg>
-      <span class="details"><span id="song-name">My Last.fm</span><em id="artist-name"></em></span>
+      <span class="details"><span class="title" id="song-name">My Last.fm</span><em id="artist-name"></em></span>
     </a>
   </li>
   <li>
     <h3>I just read</h3>
-    <a href="https://www.littlepuss.net/shop/p/meanwhile-elsewhere" rel="nofollow">Meanwhile Elsewhere</a>
+    <a id="recent-book" href={book.url} rel="nofollow">
+      <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" />
+      <span class="details">
+        <span class="title">{book.title}</span>
+        <em>{book.credit}</em>
+      </span>
+    </a>
   </li>
   <li>
     <h3>What I’m thinking</h3>
@@ -118,7 +129,7 @@
 
   h3 { margin-bottom: 0.75rem; }
 
-  #recent-film, #recent-song {
+  a {
     display: inline-flex;
     vertical-align: top;
     align-items: center;
@@ -126,7 +137,8 @@
     text-decoration: none;
   }
 
-  #recent-film :global(img), #recent-song :global(img) {
+  a :global(img) {
+    width: auto;
     height: min(6.25rem, 25vw);
   }
 
@@ -137,7 +149,7 @@
     text-decoration-thickness: inherit;
   }
 
-  #film-name, #song-name {
+  .title {
     font-size: clamp(1rem, 4vw, 1.0625rem);
     line-height: 1.35;
     text-wrap: balance;
@@ -145,8 +157,9 @@
     text-decoration-thickness: inherit;
   }
 
-  #film-meta, #artist-name { color: var(--muted); }
+  #film-meta, em { color: var(--muted); }
   #film-meta { font-size: 0.875rem; }
+  #recent-book em { text-wrap: pretty; }
   #artist-name:empty { display: none; }
 
   #film-rating svg {
