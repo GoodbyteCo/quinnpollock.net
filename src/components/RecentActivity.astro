@@ -2,7 +2,21 @@
   <li>
     <h3>I just watched</h3>
     <a id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
-      <span id="film-name">My Letterboxd</span>
+      <span class="details">
+        <span id="film-name">My Letterboxd</span>
+        <span id="film-meta" hidden></span>
+        <span id="film-rating" role="img" hidden>
+          <svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+            <g id="stars">
+              {[0, 1, 2, 3, 4].map(index => (
+                <polygon transform={`translate(${index * 24 + 2} 2)`}
+                  points="10,1 12.6,6.8 19,7.5 14.2,12 15.6,18.4 10,15.2 4.4,18.4 5.8,12 1,7.5 7.4,6.8" />
+              ))}
+            </g>
+            <use href="#stars" fill="currentColor" />
+          </svg>
+        </span>
+      </span>
     </a>
   </li>
   <li>
@@ -11,7 +25,7 @@
       <svg id="is-playing" viewBox="0 0 20 20" role="img" aria-label="Playing now">
         <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
       </svg>
-      <span class="track"><span id="song-name">My Last.fm</span><em id="artist-name"></em></span>
+      <span class="details"><span id="song-name">My Last.fm</span><em id="artist-name"></em></span>
     </a>
   </li>
   <li>
@@ -58,7 +72,21 @@
     const film = document.querySelector<HTMLAnchorElement>('#recent-film')!;
     if (!data.link || !data.title) return;
     film.href = data.link.replace('https://letterboxd.com/', 'https://letterboxd.com/holopollock/');
-    film.querySelector('#film-name')!.textContent = data.title.split(',')[0];
+    // Letterboxd appends ", YEAR - ★★½". The title itself can contain commas.
+    const match = data.title.match(/^(.+), (\d{4})(?: - (★{1,5}|★{0,4}½))?$/);
+    const [, title, year, stars] = match ?? [];
+    film.querySelector('#film-name')!.textContent = title || data.title;
+    const meta = film.querySelector<HTMLElement>('#film-meta')!;
+    meta.textContent = year ? `${year} · Letterboxd` : 'Letterboxd';
+    meta.hidden = false;
+
+    if (stars) {
+      const score = stars.length - (stars.endsWith('½') ? 0.5 : 0);
+      const rating = film.querySelector<HTMLElement>('#film-rating')!;
+      rating.setAttribute('aria-label', `Rated ${score} out of 5 stars`);
+      rating.style.setProperty('--fill', `${score * 20}%`);
+      rating.hidden = false;
+    }
     artwork(film, data.image);
   }
 
@@ -95,13 +123,40 @@
     vertical-align: top;
     align-items: center;
     gap: 1rem;
+    text-decoration: none;
   }
 
   #recent-film :global(img), #recent-song :global(img) {
     height: min(6.25rem, 25vw);
   }
 
-  .track { display: grid; gap: 0.25rem; min-width: 0; }
+  .details {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+    text-decoration-thickness: inherit;
+  }
+
+  #film-name, #song-name {
+    font-size: clamp(1rem, 4vw, 1.0625rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    text-decoration: underline;
+    text-decoration-thickness: inherit;
+  }
+
+  #film-meta, #artist-name { color: var(--muted); }
+  #film-meta { font-size: 0.875rem; }
+  #artist-name:empty { display: none; }
+
+  #film-rating svg {
+    display: block;
+    width: min(7rem, 100%);
+    height: auto;
+    margin-inline-start: -0.125rem;
+  }
+
+  #film-rating use { clip-path: inset(0 calc(100% - var(--fill)) 0 0); }
 
   #is-playing {
     display: none;
@@ -115,13 +170,13 @@
   .playing #is-playing { display: block; }
 
   @media (prefers-reduced-motion: no-preference) {
-    path {
+    #is-playing path {
       transform-origin: center;
       animation: pulse 0.75s ease-in-out infinite alternate;
     }
 
-    path:nth-child(2) { animation-delay: -0.5s; }
-    path:nth-child(3) { animation-delay: -0.25s; }
+    #is-playing path:nth-child(2) { animation-delay: -0.5s; }
+    #is-playing path:nth-child(3) { animation-delay: -0.25s; }
 
     @keyframes pulse {
       to { transform: scaleY(0.4); }
