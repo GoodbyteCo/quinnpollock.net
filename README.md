@@ -35,7 +35,8 @@ JSON feeds include the ten newest posts across both categories.
 ## Netlify
 
 `netlify.toml` sets the build command, publish directory, and Node version.
-Netlify compiles the Go functions directly from `go-src/`. The Last.fm
+The build also runs `npm run build:functions` to compile the Go handlers
+from `go-src/` into Linux binaries in `functions/`. The Last.fm
 function reads `LAST_FM_KEY` from the Netlify environment at runtime.
 Keep the key scoped to Functions in the desired deploy contexts.
 
