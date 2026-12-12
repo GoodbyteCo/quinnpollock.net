@@ -11,8 +11,7 @@ const pages = [
   ['/', 'Home'],
   ['/projects/', 'Projects'],
   ['/ideas/', 'Ideas'],
-  // A fragment alone leaves the modal open without JS. Netlify normalizes /index.html to /.
-  [Astro.url.pathname === '/' ? '/?view=lately#lately' : '/#lately', 'Lately'],
+  ['/#lately', 'Lately'],
 ];
 
 const current = Astro.url.pathname;
@@ -43,6 +42,17 @@ function active(url: string) {
           </span>
         </a>
       ))}
+      {current === '/' && (
+        <noscript>
+          <a href="/?view=lately#shelf">
+            <span>Lately</span>
+            <span class="mark">
+              <Arrow class="arrow" />
+              <Loop class="loop" preserveAspectRatio="none" />
+            </span>
+          </a>
+        </noscript>
+      )}
     </nav>
     <RandomPost />
     <SocialLinks />
@@ -63,7 +73,6 @@ function active(url: string) {
   });
 
   // Close before navigating so Back restores the page and Lately can take focus.
-  menu.querySelector('a[href="/?view=lately#lately"]')?.setAttribute('href', '/#lately');
   menu.addEventListener('click', event => {
     const backdrop = !('closedBy' in HTMLDialogElement.prototype)
       && event.target === menu && event.clientX > menu.getBoundingClientRect().right;
@@ -135,7 +144,12 @@ function active(url: string) {
     letter-spacing: -0.03em;
   }
 
-  .panel nav a:last-child { border-bottom: var(--rule); }
+  .panel nav a:last-of-type { border-bottom: var(--rule); }
+
+  /* A fragment alone leaves a modal open. Without scripts, alternate between
+     the section and its inner shelf so each visit loads a fresh document. */
+  :global(html:not(:has(#shelf:target))) nav a:has(+ noscript a),
+  :global(html:has(#shelf:target)) nav :global(noscript) { display: none; }
 
   .mark {
     position: relative;
