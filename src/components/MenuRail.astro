@@ -110,21 +110,34 @@ const { close = false } = Astro.props;
       flex-direction: column;
       width: var(--sidebar-width);
       height: 100dvh;
-      padding: 2rem 0 3rem;
+      padding: 2rem 0 0;
       border-bottom: none;
-      border-right: 1px solid var(--ink);
     }
 
-    :global(dialog) .rail { border-right-color: transparent; }
     img { width: 2.625rem; }
     .brand span { display: none; }
 
+    /* The whole rail is one button, with its label and icon near the bottom. */
     button {
+      position: absolute;
+      inset: 0;
       flex-direction: column;
       width: 100%;
-      height: 8rem;
       gap: 1.25rem;
-      padding: 0 0 1.75rem;
+      padding: 0 0 4.75rem;
+      border-right: 1px solid;
+    }
+
+    :global(dialog) button { border-right-color: transparent; }
+
+    /* Keep edge taps on the rail when touch browsers adjust the target near the viewport bottom. */
+    @media (any-pointer: coarse) {
+      button::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1rem;
+        height: 2rem;
+      }
     }
 
     .label {
