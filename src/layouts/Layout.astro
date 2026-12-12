@@ -98,6 +98,14 @@ const schema = {
       <SocialLinks />
       <a class="top" href="#top">Back to top <Arrow class="arrow" /></a>
     </footer>
+    <script>
+      // Keep Enter activation from the original buttons alongside native Space.
+      for (const control of document.querySelectorAll<HTMLInputElement>('input[role="switch"]')) {
+        control.addEventListener('keydown', event => {
+          if (event.key === 'Enter' && !event.repeat) control.click();
+        });
+      }
+    </script>
     <script is:inline data-goatcounter="https://quinnp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
