@@ -66,7 +66,8 @@ const current = Astro.url.pathname;
   });
   menu.addEventListener('close', () => {
     button.setAttribute('aria-expanded', 'false');
-    button.focus({ preventScroll: true });
+    // Native dialogs restore focus. Don’t pull it back if the user has already tabbed on.
+    if (document.activeElement === document.body) button.focus({ preventScroll: true });
   });
 </script>
 

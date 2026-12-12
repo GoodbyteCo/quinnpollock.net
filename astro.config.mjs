@@ -3,7 +3,9 @@ import { satteri } from '@astrojs/markdown-satteri';
 
 // Keep published footnote links (#fn:1 and #fnref:1) and the original endnote layout.
 const footnotes = {
-  name: 'footnotes',
+  // Astro hashes plugin names but not visitor functions when caching rendered posts.
+  // Bump this version when the generated footnote markup changes.
+  name: 'footnotes-v2',
   text(node, ctx) {
     if (!node.value.endsWith(' ')) return;
     const next = ctx.parent(node).children[ctx.indexOf(node) + 1];
