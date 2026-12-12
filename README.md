@@ -46,6 +46,28 @@ The image is optional. Files in `public/assets/` are served under `/assets/`.
 The homepage lists the three newest posts in each category. The Atom and
 JSON feeds include the ten newest posts across both categories.
 
+## Updating “I just read”
+
+Run one of these commands from the repository root. Start with the title,
+add the author to narrow the search, or use an ISBN for a specific cover.
+
+```sh
+npm run book -- "Meanwhile Elsewhere"
+npm run book -- "Loveless" "Alice Oseman"
+npm run book -- 9781736716809 --editors --url https://www.littlepuss.net/shop/p/meanwhile-elsewhere
+```
+
+The command gets the title, author names and cover from Open Library.
+`--editors` adds “Edited by” to the credit. `--url` replaces the default
+Open Library link with a publisher or shop link. The last example restores
+the LittlePuss edition of *Meanwhile, Elsewhere*.
+
+Check the result with `npm run dev`, then commit `src/data/book.json` and
+`src/data/book.jpg` together. The site builds and serves both files locally.
+If a lookup fails or finds multiple authors for the same title, the command
+leaves the previous book in place. You can also edit the JSON and replace
+the JPEG by hand if Open Library doesn't have your edition.
+
 ## Netlify
 
 `netlify.toml` sets the build command, publish directory, and Node and Go versions.
