@@ -26,7 +26,8 @@ function active(url: string) {
 </header>
 
 <dialog id="menu" aria-label="Menu" closedby="any">
-  <MenuRail close />
+  <!-- The modal owns the close target. The rail underneath keeps animating. -->
+  <button type="button" id="close-menu" aria-label="Close menu" autofocus commandfor="menu" command="close"></button>
   <div class="panel">
     <div class="menuTop">
       <span class="handwrite">Have a look around<Rays class="rays" /></span>
@@ -112,17 +113,29 @@ function active(url: string) {
     height: 100dvh;
     max-height: 100dvh;
     max-width: 100%;
-    background: var(--lilac);
+    background: transparent;
     color: var(--ink);
     border: none;
     border-right: var(--rule);
     overflow: hidden;
     position: fixed;
   }
-  dialog::backdrop { background: rgba(35, 25, 24, 0.36); }
+  dialog::backdrop {
+    inset: 0 0 0 var(--sidebar-width);
+    background: rgba(35, 25, 24, 0.36);
+  }
   dialog[open] { display: block; }
 
+  #close-menu {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--sidebar-width);
+    height: 100%;
+    outline-offset: -5px;
+  }
+
   .panel {
+    background: var(--lilac);
     padding: clamp(1.8rem, 5.2vw, 4.5rem);
     height: 100%;
     overflow: auto;
@@ -189,6 +202,8 @@ function active(url: string) {
       border-right: none;
       padding-top: var(--bar-size);
     }
+    dialog::backdrop { inset: var(--bar-size) 0 0; }
+    #close-menu { width: 100%; height: var(--bar-size); }
     .panel { padding: clamp(1.4rem, 6vw, 3.6rem) var(--gutter) 2rem; }
     .panel nav a { font-size: clamp(2.75rem, 10.85vw, 4.3rem); }
     .handwrite { font-size: clamp(1.6rem, 6vw, 2.1rem); }
@@ -196,9 +211,9 @@ function active(url: string) {
 
   :global(html:has(dialog[open])) { overflow: hidden; }
 
-  header, dialog, dialog::backdrop { --menu-duration: 0.33s; }
-
   @media (prefers-reduced-motion: no-preference) {
+    dialog, dialog::backdrop { --menu-duration: 0.4s; }
+
     dialog {
       --closed: inset(0 calc(100% - var(--sidebar-width)) 0 0);
       clip-path: var(--closed);

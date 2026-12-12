@@ -1,22 +1,16 @@
 ---
 import Burst from '../icons/burst.svg';
-
-interface Props {
-  close?: boolean;
-}
-const { close = false } = Astro.props;
 ---
 
 <button
   type="button"
-  id={close ? 'close-menu' : 'menu-btn'}
-  class:list={['rail', close ? 'close' : 'open']}
-  autofocus={close}
-  aria-label={close ? 'Close menu' : 'Open menu'}
-  aria-haspopup={close ? undefined : 'dialog'}
-  aria-controls={close ? undefined : 'menu'}
+  id="menu-btn"
+  class="rail"
+  aria-label="Open menu"
+  aria-haspopup="dialog"
+  aria-controls="menu"
   commandfor="menu"
-  command={close ? 'close' : 'show-modal'}
+  command="show-modal"
 >
   <img class="sphere" src="/assets/images/logo.png" alt="" width="42" height="42" />
   <span class="mobileTitle">quinnpollock.net</span>
@@ -32,6 +26,7 @@ const { close = false } = Astro.props;
 
 <style>
   .rail {
+    --rail-motion: 0.48s cubic-bezier(0.38, 0, 0.3, 1);
     container: rail / inline-size;
     position: fixed;
     left: 0;
@@ -74,8 +69,10 @@ const { close = false } = Astro.props;
     font-size: 0.9rem;
   }
 
-  /* Reserve the same space for both words so the lines stay centered. */
+  /* Roll the words together without changing the space beside the icon. */
   .labels {
+    --out: translateX(-1.25em);
+    --in: translateX(1.25em);
     display: grid;
     place-items: center;
     writing-mode: vertical-rl;
@@ -84,18 +81,22 @@ const { close = false } = Astro.props;
 
   .labels span {
     grid-area: 1 / 1;
-    transition: opacity 0.1s ease-in-out;
+    transition:
+      transform var(--rail-motion),
+      opacity var(--rail-motion);
   }
 
-  .labels span:first-child { transition-delay: 0.1s; }
-  .labels span:last-child { opacity: 0; }
+  .labels span:last-child {
+    opacity: 0;
+    transform: var(--in);
+  }
 
   .bars {
     width: 1.9rem;
     height: 1.35rem;
     position: relative;
     --offset: 0.6rem;
-    transition: transform var(--menu-duration);
+    transition: transform var(--rail-motion);
   }
 
   .bars i:first-child { transform: translateY(calc(-1 * var(--offset))); }
@@ -110,67 +111,39 @@ const { close = false } = Astro.props;
     width: 100%;
     height: 2px;
     background: currentColor;
-    transition:
-      transform var(--menu-duration),
-      width var(--menu-duration);
+    transition: transform var(--rail-motion);
     transform-origin: 0 50%;
   }
 
   .mobileTitle { display: none; }
 
-  .close {
-    position: absolute;
-    height: 100%;
-  }
+  .rail:hover { background: var(--lilac); }
+  .rail:hover .bars i:nth-child(2) { transform: translateX(4px); }
+  :global(body:has(#menu-btn:hover, #close-menu:hover)) .burst { transform: rotate(100deg); }
 
-  /* Keep the two rails in sync as the dialog hands control back to the page. */
-  :global(body:has(#menu-btn:hover)) .rail { background: var(--lilac); }
-  :global(body:has(#menu-btn:hover)) .bars i:nth-child(2) { transform: translateX(4px); }
-  :global(body:has(.rail:hover)) .burst { transform: rotate(100deg); }
-
+  /* The same three lines stay on screen, even if the dialog disappears mid-transition. */
   :global(body:has(#menu[open])) .rail {
     background: var(--lilac);
 
-    &:hover { background: var(--paper); }
-    .labels span:first-child { opacity: 0; transition-delay: 0s; }
-    .labels span:last-child { opacity: 1; transition-delay: 0.1s; }
+    .labels span:first-child { opacity: 0; transform: var(--out); }
+    .labels span:last-child { opacity: 1; transform: none; }
 
-    .bars i:first-child {
-      transform: rotate(-45deg);
-      width: 59%;
-    }
-
-    .bars i:last-child {
-      transform: rotate(45deg);
-      width: 59%;
-    }
+    .bars i:first-child { transform: rotate(-45deg) scaleX(0.59); }
+    .bars i:last-child { transform: rotate(45deg) scaleX(0.59); }
 
     @media (width < 50rem) {
       .bars { transform: rotate(90deg); }
     }
-
-    @starting-style {
-      .labels span:first-child { opacity: 1; }
-      .labels span:last-child { opacity: 0; }
-      .bars { transform: none; }
-      .bars i:first-child {
-        transform: translateY(calc(-1 * var(--offset)));
-        width: 100%;
-      }
-      .bars i:last-child {
-        transform: translateY(var(--offset));
-        width: 100%;
-      }
-    }
   }
+
+  :global(body:has(#close-menu:hover)) .rail { background: var(--paper); }
 
   @media (max-width: 72rem) {
     .sphere { width: 57%; }
   }
 
   @media (width < 50rem) {
-    .rail,
-    .close {
+    .rail {
       right: 0;
       width: 100%;
       height: var(--bar-size);
@@ -195,6 +168,8 @@ const { close = false } = Astro.props;
       font-size: 0.8rem;
     }
     .labels {
+      --out: translateY(1.25em);
+      --in: translateY(-1.25em);
       writing-mode: horizontal-tb;
       transform: none;
     }
