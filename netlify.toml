@@ -7,7 +7,7 @@
 
 [build.environment]
   NODE_VERSION = "24"
-  GO_VERSION = "1.25"
+  GO_VERSION = "1.27"
 
 [[redirects]]
   from = "/gnds335"

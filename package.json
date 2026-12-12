@@ -15,5 +15,10 @@
   },
   "devDependencies": {
     "@types/html-escaper": "^3.0.4"
+  },
+  "overrides": {
+    "svgo@4": {
+      "css-what": "^8.1.0"
+    }
   }
 }

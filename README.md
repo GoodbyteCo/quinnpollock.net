@@ -9,6 +9,9 @@ Quinn Pollock’s website, built with Astro by Goodbyte.
 Use Node.js 24 and run `npm ci`, then `npm run dev`. Run `npm run build` to
 generate the static site in `dist/` and `npm run preview` to serve that build.
 
+The npm override for SVGO 4 uses the patched `css-what` parser. Remove it
+when SVGO's dependency tree resolves to `css-what` 8.1.0 or later on its own.
+
 ## Writing posts
 
 Add a Markdown file to `src/content/ideas/` or `src/content/projects/`.
@@ -34,9 +37,10 @@ JSON feeds include the ten newest posts across both categories.
 
 ## Netlify
 
-`netlify.toml` sets the build command, publish directory, and Node version.
+`netlify.toml` sets the build command, publish directory, and Node and Go versions.
 The build also runs `npm run build:functions` to compile the Go handlers
-from `go-src/` into Linux binaries in `functions/`. The Last.fm
+from `go-src/` into Linux binaries in `functions/`. To run this step locally,
+use Go 1.26 or newer. Netlify uses Go 1.27. The Last.fm
 function reads `LAST_FM_KEY` from the Netlify environment at runtime.
 Keep the key scoped to Functions in the desired deploy contexts.
 
