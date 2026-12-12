@@ -1,7 +1,9 @@
+@import "./record.css";
+
 /* Standalone audio dramas are authored in gnds335.md. */
 .scrapbook > p:not(.eyebrow) {
-  margin-bottom: 1.3125rem;
-  font: 1.0625rem/1.47 Arial, sans-serif;
+  margin-bottom: 1.65rem;
+  font: 1.1rem/1.5 var(--reading-font);
 }
 
 .scrapbook footer {
@@ -12,24 +14,81 @@
 .podcast-player {
   container: player / inline-size;
   display: grid;
-  grid-template-columns: 4.375rem 1fr;
-  gap: 0.75rem 0.9375rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem 1rem;
   align-items: center;
-  border-top: 1px solid var(--line);
-  padding: 1.25rem 0 0.75rem;
+  border-top: var(--rule);
+  padding: 1.6rem 0 1rem;
+}
+
+.podcast-player .record-sleeve {
+  width: clamp(3.5rem, 18cqi, 5.5rem);
+  margin-right: clamp(1.4rem, 7cqi, 2.25rem);
+  transform: rotate(-4deg);
+}
+
+.podcast-player:nth-of-type(even) .record-sleeve { transform: rotate(4deg); }
+
+.podcast-player .record-sleeve img {
+  position: relative;
+  box-shadow: 0 2px 5px #211e1c45;
+}
+
+.podcast-player .record-sleeve::before {
+  left: 37%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.podcast-player:has(audio:is(:hover, :focus-within, :playing)) .record-sleeve::before {
+  left: 55%;
+}
+
+.podcast-player .side {
+  width: fit-content;
+  color: var(--accent);
+  font: 650 clamp(1.4rem, 4cqi, 1.8rem)/1 var(--note);
+  transform: rotate(-5deg);
+  margin-bottom: 0.32rem;
 }
 
 .podcast-player h2 {
-  font-size: 1.5rem;
-  line-height: 1.15;
-  text-wrap: pretty;
+  font-size: clamp(1.4rem, 5cqi, 2.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .podcast-player audio {
   grid-column: 1 / -1;
   width: 100%;
   min-width: 0;
-  height: 2.75rem;
+  height: 3.5rem;
+  margin-top: 0.6rem;
+  border: var(--rule);
+  border-radius: 2rem;
+  background: var(--lilac);
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+/* Tint native controls where supported. Let high-contrast themes pick their own colors. */
+@media (forced-colors: none) {
+  .podcast-player audio::-webkit-media-controls-panel {
+    background-color: var(--lilac);
+  }
+
+  .podcast-player audio::-webkit-media-controls-play-button {
+    color-scheme: light;
+    border-radius: 50%;
+    background-color: var(--yellow);
+    box-shadow: 0 0 0 1px #211e1c;
+    margin-right: 0.25rem;
+  }
+
+  .podcast-player audio::-webkit-media-controls-current-time-display,
+  .podcast-player audio::-webkit-media-controls-time-remaining-display {
+    color: var(--ink);
+    font: 0.8rem var(--mono);
+    text-shadow: none;
+  }
 }
 
 .podcast-player details, .script-pdf {
@@ -48,9 +107,10 @@
 }
 
 .script-pdf { justify-self: end; }
+.podcast-player summary:hover { color: var(--ink); }
 .podcast-player details p { margin-block: 1rem; }
 
-@container player (width < 19rem) {
+@container player (width < 17rem) {
   .script-pdf {
     grid-row: auto;
     justify-self: start;

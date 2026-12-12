@@ -2,6 +2,7 @@
 import book from '../data/book.json';
 import cover from '../data/book.jpg';
 import Curl from '../icons/arrow-curl.svg';
+import '../styles/record.css';
 ---
 
 <section id="lately" aria-labelledby="lately-title" tabindex="-1">
@@ -27,7 +28,7 @@ import Curl from '../icons/arrow-curl.svg';
       </div>
     </a>
     <a class="activity" id="recent-song" href="https://www.last.fm/user/holopollock">
-      <div class="cover music"></div>
+    <div class="cover music record-sleeve"></div>
       <div>
         <span class="micro">
           <span id="playing" hidden>
@@ -209,20 +210,6 @@ import Curl from '../icons/arrow-curl.svg';
   }
 
   .music :global(img) { height: clamp(4.7rem, 6.8vw, 6.9rem); }
-
-  .music::before {
-    position: absolute;
-    height: 93%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    top: 2%;
-    left: 29%;
-    background:
-      radial-gradient(circle, #2b2828 3%, #ff9d85 4% 21%, #211e1c 22%, transparent 24%),
-      repeating-radial-gradient(#222 0px 1px, #393638 1.5px 2px);
-    transition: left 0.3s;
-    content: '';
-  }
 
   .activity:hover .cover { transform: translateY(-4px) rotate(0); }
 
