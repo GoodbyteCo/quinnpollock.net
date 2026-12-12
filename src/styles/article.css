@@ -1,0 +1,40 @@
+/* Shared by the archives, RSS, and posts (including standalone Markdown). */
+article {
+  box-sizing: border-box;
+  width: calc(100% - 140px);
+  max-width: 740px;
+  margin: 80px auto;
+  padding: 20px;
+  text-align: center;
+  transform: translateX(var(--content-offset));
+}
+
+article h1 {
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+article p {
+  text-transform: uppercase;
+}
+
+.ideas {
+  font-size: 1.3rem;
+}
+
+.ideas ul {
+  text-align: left;
+  font-size: 1.2rem;
+}
+
+@media screen and (max-width: 719px) {
+  article {
+    width: 100%;
+    padding: 0 20px;
+    transform: none;
+  }
+
+  article h1 {
+    font-size: 3rem;
+  }
+}

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/article.css';
 ---
 
 <Layout title="Rss">
@@ -21,3 +22,22 @@ import Layout from '../layouts/Layout.astro';
     </div>
 </article>
 </Layout>
+
+<style>
+  h3, p {
+    text-transform: none;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    letter-spacing: 0;
+  }
+
+  ul {
+    padding-left: 0;
+    font-size: 1.2rem;
+    list-style: none;
+    text-align: center;
+  }
+</style>

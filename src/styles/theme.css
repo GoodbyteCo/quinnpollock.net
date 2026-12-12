@@ -1,0 +1,54 @@
+/* The wipe covers the viewport, including the fixed navigation. */
+#background, #dark-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+#dark-mode {
+  pointer-events: none;
+}
+
+#background {
+  z-index: -99;
+  background: var(--page-background);
+}
+
+@supports (backdrop-filter: invert(1) hue-rotate(180deg)) or (-webkit-backdrop-filter: invert(1) hue-rotate(180deg)) {
+  :root {
+    --theme-filter: invert(1) hue-rotate(180deg);
+    --theme-transition: 0.6s ease;
+  }
+
+  body.dark-mode {
+    background: #0f0f0f;
+  }
+
+  #dark-mode {
+    z-index: 9999;
+    -webkit-backdrop-filter: var(--theme-filter);
+    backdrop-filter: var(--theme-filter);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform var(--theme-transition);
+  }
+
+  .dark-mode #dark-mode {
+    transform: scaleX(1);
+  }
+
+  /* Counteract the overlay on photos, including Markdown and live artwork. */
+  img {
+    transition: filter var(--theme-transition);
+  }
+
+  .dark-mode img {
+    filter: var(--theme-filter);
+  }
+
+  .dark-mode #logo, .dark-mode .allow-dark img {
+    filter: none;
+  }
+}
