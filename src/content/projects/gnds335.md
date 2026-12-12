@@ -17,9 +17,11 @@ standalone: true
       <p class="side">Side A</p>
       <h2 id="aschen">The Aschen and The Hypha</h2>
     </div>
-    <audio controls preload="metadata" aria-labelledby="aschen" src="/assets/audio/AschenandHypha.mp3">
-      <a href="/assets/audio/AschenandHypha.mp3">Download The Aschen and The Hypha (MP3)</a>
-    </audio>
+    <div class="audio-frame">
+      <audio controls preload="metadata" aria-labelledby="aschen" src="/assets/audio/AschenandHypha.mp3">
+        <a href="/assets/audio/AschenandHypha.mp3">Download The Aschen and The Hypha (MP3)</a>
+      </audio>
+    </div>
     <details>
       <summary aria-label="Read script for The Aschen and The Hypha">Read script</summary>
       <p>I was born of the ash and antler but there was a time, a time of miracles. Time before they knew of the divine, before they knew of you Past. There wasn’t ash and I saw it they were so intricate, they were unique. There was a fleet moving across the stars guided by a strand. There was a great power and a great secret. All of that is lost now though it was never destroyed. But even you Past, can’t see it. Ash is all that remains...</p>
@@ -47,9 +49,11 @@ standalone: true
       <p class="side">Side B</p>
       <h2 id="bloodchild">Bloodchild: A Conversation</h2>
     </div>
-    <audio controls preload="metadata" aria-labelledby="bloodchild" src="/assets/audio/gnds335blood.mp3">
-      <a href="/assets/audio/gnds335blood.mp3">Download Bloodchild: A Conversation (MP3)</a>
-    </audio>
+    <div class="audio-frame">
+      <audio controls preload="metadata" aria-labelledby="bloodchild" src="/assets/audio/gnds335blood.mp3">
+        <a href="/assets/audio/gnds335blood.mp3">Download Bloodchild: A Conversation (MP3)</a>
+      </audio>
+    </div>
     <details>
       <summary aria-label="Read script for Bloodchild: A Conversation">Read script</summary>
       <p>INT. THE DROP SHIP</p>
