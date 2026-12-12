@@ -1,0 +1,20 @@
+---
+import { formatDate, getPosts, type Category } from '../lib/posts';
+
+interface Props {
+  category: Category;
+  limit?: number;
+}
+
+const { category, limit } = Astro.props;
+const posts = await getPosts(category);
+---
+
+<ul class="list-posts">
+  {posts.slice(0, limit).map(({ id, data }) => (
+    <li>
+      <a href={`/${id}/`} set:html={data.title} />: <Fragment set:html={data.short} /> — {formatDate(data.date)}
+    </li>
+  ))}
+  {limit && <li><a href={`/${category}`}>See More...</a></li>}
+</ul>

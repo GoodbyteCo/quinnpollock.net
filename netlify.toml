@@ -1,19 +1,19 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "go-src"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/gnds335"
+  to = "/projects/gnds335/"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
-
-[[redirects]]
-  from = "/gnds335"
-  to = "/projects/gnds335"
-  status = 301
-
-[build]
-  base = "/"
-  command = "make build"
-  publish = "/_site/"
-  functions = "/functions"
-
-[build.environment]
-  GO_VERSION = "1.19"
-  GO_IMPORT_PATH = "github.com/GoodbyteCo/quinnpollock.net"
