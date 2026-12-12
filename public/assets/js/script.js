@@ -7,11 +7,9 @@ const root = document.documentElement;
 function setDarkMode(enabled, animate = false) {
   const apply = () => {
     root.classList.toggle("dark-mode", enabled);
-    themeColor.content = enabled ? "#151514" : "#f8f7f2";
-    const button = document.getElementById("dark-mode-btn");
-    if (button) {
+    themeColor.content = enabled ? "#211f23" : "#fbf7eb";
+    for (const button of document.querySelectorAll("[data-theme-toggle]")) {
       button.setAttribute("aria-checked", String(enabled));
-      button.querySelector("span").textContent = enabled ? "On" : "Off";
     }
   };
   if (animate && !reducedMotion.matches && document.startViewTransition) {
@@ -37,7 +35,11 @@ if (!entrance) setDarkMode(startDark);
 
 document.addEventListener("DOMContentLoaded", () => {
   setDarkMode(startDark, entrance);
-  document.getElementById("dark-mode-btn").addEventListener("click", () => {
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-theme-toggle]");
+    if (!button) return;
+    const { x, y, width, height } = button.getBoundingClientRect();
+    root.style.setProperty("--reveal", (x + width / 2) + "px " + (y + height / 2) + "px");
     const enabled = !root.classList.contains("dark-mode");
     setDarkMode(enabled, true);
     saved = enabled ? "1" : "0";

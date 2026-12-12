@@ -17,11 +17,30 @@
 }
 
 .prose blockquote {
-  margin-inline: 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
-  color: var(--muted);
-  font-style: italic;
+  margin: 2.5rem -0.5rem 2.5rem 1.25rem;
+  padding: 1.3rem 1.6rem;
+  position: relative;
+  transform: rotate(-1.8deg);
+  background: var(--lilac);
+  font: 600 2rem/1.2 var(--note);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.prose blockquote::before {
+  content: "“";
+  position: absolute;
+  left: -1.25rem;
+  top: -0.75rem;
+  color: var(--accent);
+  font: 6rem/1 var(--heading-font);
+}
+
+.prose.examples strong {
+  background: var(--lilac);
+  border-radius: 50% 25% 60% 26%;
+  padding: 0 0.17em;
+  font-weight: normal;
 }
 
 .blogimage, .image-grid-2, .image-grid-3 {

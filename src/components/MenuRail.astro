@@ -1,163 +1,196 @@
 ---
+import Burst from '../icons/burst.svg';
+
 interface Props {
   close?: boolean;
 }
 const { close = false } = Astro.props;
 ---
 
-<div class="rail">
-  <div class="brand">
-    <img src="/assets/images/logo.png" alt="" width="42" height="42" />
-    <span>Quinn Pollock</span>
-  </div>
-  <button
-    type="button"
-    id={close ? 'close-menu' : 'menu-btn'}
-    autofocus={close}
-    aria-label={close ? 'Close menu' : undefined}
-    aria-haspopup={close ? undefined : 'dialog'}
-    aria-controls={close ? undefined : 'menu'}
-    aria-expanded={close ? undefined : 'false'}
-  >
-    <span class="label">{close ? 'Close' : 'Menu'}</span>
-    <span class="lines" aria-hidden="true"></span>
-  </button>
-</div>
+<button
+  type="button"
+  id={close ? 'close-menu' : 'menu-btn'}
+  class:list={['rail', close ? 'close' : 'open']}
+  autofocus={close}
+  aria-label={close ? 'Close menu' : 'Open menu'}
+  aria-haspopup={close ? undefined : 'dialog'}
+  aria-controls={close ? undefined : 'menu'}
+  aria-expanded={close ? undefined : 'false'}
+>
+  <img class="sphere" src="/assets/images/logo.png" alt="" width="42" height="42" />
+  <span class="mobileTitle">quinnpollock.net</span>
+  <span class="hamb micro">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>{close ? 'Close' : 'Menu'}</span>
+  </span>
+  <Burst class="burst" />
+</button>
 
 <style>
-  .rail, .brand, button {
-    display: flex;
-    align-items: center;
-  }
-
   .rail {
+    container: rail / inline-size;
     position: fixed;
-    inset: 0 0 auto;
-    z-index: 5;
-    container: bar / inline-size;
-    justify-content: space-between;
-    height: var(--header-height);
-    padding-inline-start: clamp(1.125rem, 6vw, 1.5rem);
+    left: 0;
+    top: 0;
+    height: 100dvh;
+    width: var(--sidebar-width);
     background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    border-right: var(--rule);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 8;
+    padding: 1.35rem 0 1.7rem;
+    transition:
+      background 0.28s,
+      color 0.28s;
   }
 
-  .brand {
-    gap: 0.75rem;
-    font: clamp(1.125rem, 5.4vw, 1.3125rem)/1.2 var(--heading-font);
-    letter-spacing: -0.02em;
-  }
+  .rail:focus-visible { outline-offset: -5px; }
 
-  img {
-    width: 2.25rem;
+  .sphere {
+    width: 58%;
+    max-width: 3.4rem;
     filter: var(--logo-filter);
   }
 
-  button {
-    justify-content: flex-end;
-    gap: 0.875rem;
-    width: 8rem;
-    height: 100%;
-    padding-inline-end: clamp(1.125rem, 6vw, 1.5rem);
-    outline-offset: -0.5rem;
+  .rail > .burst {
+    width: 2.15rem;
+    color: var(--cherry);
+    transition: transform 0.45s;
   }
 
-  button:is(:hover, :focus-visible) { color: var(--accent); }
-
-  /* Both bars have the same hit area, including when text is enlarged. */
-  @container bar (width < 18.5rem) {
-    .brand span { display: none; }
-    button { gap: 0.5rem; }
+  .hamb {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-direction: column;
+    font-size: 0.9rem;
   }
 
-  .lines, .lines::before, .lines::after {
-    display: block;
-    border-top: 2px solid;
+  .hamb span + span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
   }
 
-  .lines {
-    --stack: -180deg;
-    --arrow: 90deg;
+  .bars {
+    width: 1.9rem;
+    height: 1.35rem;
     position: relative;
-    flex: none;
-    width: 1.75rem;
-    transform: rotate(var(--stack));
+    --offset: 0.6rem;
+    transition: transform 0.33s;
   }
 
-  .lines::before, .lines::after {
+  .bars i:first-child { transform: translateY(calc(-1 * var(--offset))); }
+
+  .bars i:last-child { transform: translateY(var(--offset)); }
+
+  .bars i {
     position: absolute;
-    top: -2px;
+    top: calc(50% - 1px);
     left: 0;
-    content: "";
+    display: block;
     width: 100%;
-    transform-origin: left;
-    transform: translateY(var(--gap));
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform 0.35s,
+      width 0.35s;
+    transform-origin: 0 50%;
   }
 
-  .lines::before { --gap: -0.5rem; --angle: -27deg; }
-  .lines::after { --gap: 0.5rem; --angle: 27deg; }
+  .mobileTitle { display: none; }
 
-  :global(dialog[open]) .lines {
-    transform: rotate(var(--arrow));
+  .rail:hover { background: var(--lilac); }
+
+  .rail:hover .burst { transform: rotate(100deg); }
+
+  .open:hover .bars i:nth-child(2) { transform: translateX(4px); }
+
+  .close {
+    position: absolute;
+    height: 100%;
+    background: var(--lilac);
   }
 
-  :global(dialog[open]) .lines::before, :global(dialog[open]) .lines::after {
-    transform: translateY(0) rotate(var(--angle)) scaleX(0.76);
+  .close:hover { background: var(--paper); }
+
+  .close .bars i:first-child {
+    transform: rotate(-45deg);
+    width: 59%;
   }
 
-  @media (min-width: 50rem) {
-    .rail {
-      flex-direction: column;
-      width: var(--sidebar-width);
-      height: 100dvh;
-      padding: 2rem 0 0;
-      border-bottom: none;
-    }
+  .close .bars i:last-child {
+    transform: rotate(45deg);
+    width: 59%;
+  }
 
-    img { width: 2.625rem; }
-    .brand span { display: none; }
+  @media (max-width: 72rem) {
+    .sphere { width: 57%; }
+  }
 
-    /* The whole rail is one button, with its label and icon near the bottom. */
-    button {
-      position: absolute;
-      inset: 0;
-      flex-direction: column;
+  @media (width < 50rem) {
+    .rail,
+    .close {
+      right: 0;
       width: 100%;
-      gap: 1.25rem;
-      padding: 0 0 4.75rem;
-      border-right: 1px solid;
+      height: var(--bar-size);
+      padding: 0 var(--gutter);
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: var(--rule);
+      border-right: none;
     }
-
-    :global(dialog) button { border-right-color: transparent; }
-
-    /* Keep edge taps on the rail when touch browsers adjust the target near the viewport bottom. */
-    @media (any-pointer: coarse) {
-      button::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 -1rem;
-        height: 2rem;
-      }
+    .rail .sphere { width: 2.35rem; }
+    .mobileTitle {
+      display: block;
+      font: 400 0.9rem/1 var(--mono);
+      margin-right: auto;
+      letter-spacing: -0.025em;
     }
-
-    .label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+    .rail > .burst { display: none; }
+    .hamb {
+      flex-direction: row-reverse;
+      gap: 0.75rem;
+      font-size: 0.8rem;
     }
+    .hamb span + span {
+      writing-mode: horizontal-tb;
+      transform: none;
+    }
+    .bars {
+      width: 1.6rem;
+      height: 1.15rem;
+      --offset: 0.51rem;
+    }
+    .close .bars { transform: rotate(90deg); }
+  }
 
-    .lines { --stack: 180deg; --arrow: 0deg; }
+  @media (max-width: 22rem) {
+    .mobileTitle { font-size: 0.78rem; }
+    .rail { gap: 0.5rem; }
+    .hamb { gap: 0.5rem; }
+    .rail .sphere { width: 2rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .lines, .lines::before, .lines::after {
-      transition: transform 0.36s ease;
-    }
-
     @starting-style {
-      :global(dialog[open]) .lines { transform: rotate(var(--stack)); }
-      :global(dialog[open]) .lines::before, :global(dialog[open]) .lines::after {
-        transform: translateY(var(--gap));
+      .close .bars { transform: none; }
+      .close .bars i:first-child {
+        transform: translateY(calc(-1 * var(--offset)));
+        width: 100%;
+      }
+      .close .bars i:last-child {
+        transform: translateY(var(--offset));
+        width: 100%;
       }
     }
+  }
+
+  @container rail (width < 15rem) {
+    .mobileTitle { display: none; }
   }
 </style>

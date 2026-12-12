@@ -1,0 +1,51 @@
+---
+import { getPosts } from '../lib/posts';
+import Dice from '../icons/dice.svg';
+
+const choices = (await getPosts())
+  .map(({ id }) => `/${id}/`)
+  .filter(url => url !== Astro.url.pathname);
+---
+
+<button type="button" class="lucky" data-posts={JSON.stringify(choices)} hidden>
+  <Dice class="dice" /> Surprise me
+</button>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.lucky')) {
+    const choices: string[] = JSON.parse(button.dataset.posts!);
+    if (!choices.length) continue;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      location.assign(choices[Math.floor(Math.random() * choices.length)]);
+    });
+  }
+</script>
+
+<style>
+  .lucky {
+    display: flex;
+    align-items: center;
+    gap: 0.62rem;
+    width: fit-content;
+    padding: 0.6rem 1.3rem;
+    border: 1.5px solid #211e1c;
+    border-radius: 4rem;
+    box-shadow: 2px 3px 0 var(--ink);
+    background: #ffb3c1;
+    color: #211e1c;
+    transition: transform 0.22s;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .lucky:hover { transform: translate(-2px, -2px) rotate(-2deg); }
+
+  .dice {
+    flex: none;
+    width: 2rem;
+    transition: transform 0.4s;
+  }
+
+  .lucky:hover .dice { transform: rotate(180deg); }
+</style>

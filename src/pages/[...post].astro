@@ -1,48 +1,169 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Arrow from '../icons/arrow.svg';
+import Burst from '../icons/burst.svg';
+import Cassette from '../icons/cassette.svg';
+import Heart from '../icons/heart.svg';
+import Pencil from '../icons/pencil.svg';
 import '../styles/article.css';
 import '../styles/markdown.css';
 import '../styles/podcast.css';
 import { categories, formatDate, getPosts, type Category } from '../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  return posts.map(post => ({ params: { post: post.id }, props: { post } }));
+  const paths = [];
+  for (const category of Object.keys(categories) as Category[]) {
+    const posts = await getPosts(category);
+    paths.push(...posts.map((post, index) => ({
+      params: { post: post.id },
+      props: { post, category, next: posts[(index + 1) % posts.length] },
+    })));
+  }
+  return paths;
 }
 
-const { post } = Astro.props;
+const { post, category, next } = Astro.props;
 const { Content } = await render(post);
-const category = post.id.split('/')[0] as Category;
+const pronouns = post.id === 'ideas/my-pronouns';
+const Illustration = pronouns ? Heart : category === 'ideas' ? Pencil : Cassette;
 ---
 
 <Layout {...post.data}>
-  {post.data.standalone ? <Content /> : (
-    <article class="post">
-      <div class="eyebrow">
-        <a href={`/${category}/`}>{categories[category]}</a>
-        <span aria-hidden="true">/</span>
-        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+  <div class="reader page">
+    {post.data.standalone ? <Content /> : (
+      <article>
+        <header>
+          <div class="meta">
+            <a href={`/${category}/`}><Arrow class="arrow" /> {categories[category]}</a>
+            <span aria-hidden="true">✳</span>
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+          </div>
+          <h1 set:html={post.data.title} />
+          <div class="by">{post.data.author}</div>
+          <Illustration class={pronouns ? 'heart' : 'art'} />
+        </header>
+        <div class:list={['prose', { examples: pronouns }]}><Content /></div>
+      </article>
+    )}
+    <Burst class="endmark" />
+    {next.id !== post.id && (
+      <div class="more">
+        <p class="micro">Keep reading</p>
+        <a class="go" href={`/${next.id}/`}><span set:html={next.data.title} /> <Arrow class="arrow" /></a>
       </div>
-      <h1 set:html={post.data.title} />
-      <div class="prose"><Content /></div>
-      <footer>Subscribe via <a href="/rss/">RSS</a></footer>
-    </article>
-  )}
+    )}
+  </div>
 </Layout>
 
 <style>
-  .eyebrow {
+  .meta,
+  .meta a {
+    display: flex;
+    align-items: center;
+  }
+
+  .more .go:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
+  }
+
+  .reader header {
+    position: relative;
+    border-bottom: var(--rule);
+    padding: 0 0 2.3rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .meta,
+  .by,
+  .reader .go { font: 400 1rem/1.4 var(--mono); }
+
+  .meta {
+    gap: 1.25rem;
     flex-wrap: wrap;
-    gap: 0.5rem 0.875rem;
   }
 
-  .eyebrow a { color: inherit; }
-
-  footer {
-    border-top: 1px solid var(--line);
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    font: 1rem/1.5 var(--mono);
+  .meta span {
+    color: var(--accent);
+    font-size: 1.25rem;
   }
+
+  .meta a {
+    gap: 0.65rem;
+    min-height: 44px;
+  }
+
+  .meta .arrow { rotate: 180deg; }
+
+  .reader header > svg {
+    position: absolute;
+    width: clamp(5rem, 9vw, 8.7rem);
+    right: -8rem;
+    bottom: -2.8rem;
+    transform: rotate(8deg);
+  }
+
+  .reader header > .heart {
+    transform: rotate(13deg);
+    width: 5.5rem;
+  }
+
+  .by {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .endmark {
+    width: 2.35rem;
+    margin: 3rem auto;
+    color: var(--cherry);
+  }
+
+  .more {
+    padding-top: 2rem;
+    border-top: var(--rule);
+  }
+
+  .more .go {
+    color: var(--ink);
+    margin-top: 0.4rem;
+    font: 400 clamp(1.7rem, 3vw, 2.8rem)/1.1 var(--heading-font);
+    text-decoration: none;
+  }
+
+  .more .arrow { width: 1.7rem; }
+
+  @container content (width < 64rem) {
+    .reader header > svg {
+      width: 6rem;
+      right: 0;
+      bottom: -2.35rem;
+    }
+    .reader .by { max-width: 74%; }
+  }
+
+  @media (width < 50rem) {
+    .reader header > svg,
+    .reader header > .heart {
+      width: 4rem;
+      right: 0.45rem;
+      bottom: -1.6rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .meta,
+    .by { font-size: 0.88rem; }
+    .meta { gap: 0.7rem; }
+  }
+
+  .reader .meta a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .reader .meta a:hover { color: var(--accent); }
 </style>

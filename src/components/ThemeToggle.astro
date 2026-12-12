@@ -1,0 +1,44 @@
+---
+import Sun from '../icons/sun.svg';
+import Moon from '../icons/moon.svg';
+---
+
+<button type="button" class="mode" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
+  <Moon class="moon" />
+  <Sun class="sun" />
+</button>
+
+<style>
+  .mode:focus-visible { outline-offset: -5px; }
+
+  .mode {
+    display: flex;
+    align-items: center;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    margin-right: -6px;
+    color: #211e1c;
+  }
+
+  .mode:hover { background: var(--lilac); }
+
+  .mode svg {
+    width: 1.95rem;
+    transition: rotate 0.36s;
+  }
+
+  .mode:hover svg { rotate: -20deg; }
+
+  .mode .sun { display: none; }
+
+  .mode[aria-checked='true'] .sun {
+    display: block;
+    color: var(--ink);
+  }
+
+  .mode[aria-checked='true'] .moon { display: none; }
+
+  :global(dialog) .mode:hover { background: var(--paper); }
+</style>

@@ -16,7 +16,9 @@ when SVGO's dependency tree resolves to `css-what` 8.1.0 or later on its own.
 
 Keep page and component styles, including media queries, in the matching
 `.astro` file's scoped `<style>` block. The sidebar and recent activity
-widgets each own their styles in `src/components/`.
+widgets each own their styles in `src/components/`. The illustrations in
+`src/icons/` are SVGs imported directly as Astro components. The handwritten
+Caveat font and its Open Font License are in `public/assets/font/`.
 
 `Layout.astro` imports the site defaults and dark-mode styles from
 `src/styles/`. Article pages also import `article.css`. The post template
@@ -46,7 +48,7 @@ The image is optional. Files in `public/assets/` are served under `/assets/`.
 The homepage lists the three newest posts in each category. The Atom and
 JSON feeds include the ten newest posts across both categories.
 
-## Updating “I just read”
+## Updating the book on the Lately shelf
 
 Run one of these commands from the repository root. Start with the title,
 add the author to narrow the search, or use an ISBN for a specific cover.
