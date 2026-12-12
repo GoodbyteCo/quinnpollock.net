@@ -11,8 +11,8 @@ const pages = [
   ['/', 'Home'],
   ['/projects/', 'Projects'],
   ['/ideas/', 'Ideas'],
-  // Following an in-page fragment alone leaves a modal open without scripting.
-  [Astro.url.pathname === '/' ? '/index.html#lately' : '/#lately', 'Lately'],
+  // A fragment alone leaves the modal open without JS. Netlify normalizes /index.html to /.
+  [Astro.url.pathname === '/' ? '/?view=lately#lately' : '/#lately', 'Lately'],
 ];
 
 const current = Astro.url.pathname;
@@ -63,7 +63,7 @@ function active(url: string) {
   });
 
   // Close before navigating so Back restores the page and Lately can take focus.
-  menu.querySelector('a[href="/index.html#lately"]')?.setAttribute('href', '/#lately');
+  menu.querySelector('a[href="/?view=lately#lately"]')?.setAttribute('href', '/#lately');
   menu.addEventListener('click', event => {
     const backdrop = !('closedBy' in HTMLDialogElement.prototype)
       && event.target === menu && event.clientX > menu.getBoundingClientRect().right;
