@@ -44,7 +44,8 @@ image: /assets/images/example.jpg
 A left-aligned paragraph. {.text}
 ```
 
-The image is optional. Files in `public/assets/` are served under `/assets/`.
+The image is optional. Link previews use `/assets/images/zine-card.jpg`
+unless you set a post image. Files in `public/assets/` are served under `/assets/`.
 The homepage lists the three newest posts in each category. The Atom and
 JSON feeds include the ten newest posts across both categories.
 
