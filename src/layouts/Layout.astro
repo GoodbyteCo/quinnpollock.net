@@ -19,7 +19,10 @@ interface Props {
 const { description = siteDescription, author, image, date } = Astro.props;
 const title = plainText(Astro.props.title);
 const url = new URL(Astro.url.pathname, Astro.site);
-const previewImage = new URL(image || '/assets/images/zine-card.jpg', Astro.site);
+// Let crawlers fetch new artwork before it exists on the canonical site.
+const deployPreview = import.meta.env.CONTEXT === 'deploy-preview' && import.meta.env.DEPLOY_PRIME_URL;
+const shareUrl = deployPreview ? new URL(Astro.url.pathname, deployPreview) : url;
+const previewImage = new URL(image || '/assets/images/zine-card.jpg', shareUrl);
 const previewAlt = image
   ? Astro.props.imageAlt
   : 'Quinn Pollock’s hand-drawn sphere with a red vector, layered paper, and smiling flower and star stickers.';
@@ -81,7 +84,7 @@ const schema = {
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={siteTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={shareUrl} />
     <meta property="og:type" content={date ? 'article' : 'website'} />
     <meta property="og:image" content={previewImage} />
     {isZineCard && (
