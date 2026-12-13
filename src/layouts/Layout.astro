@@ -12,13 +12,21 @@ interface Props {
   description?: string;
   author?: string;
   image?: string;
+  imageAlt?: string;
   date?: Date;
 }
 
 const { description = siteDescription, author, image, date } = Astro.props;
 const title = plainText(Astro.props.title);
 const url = new URL(Astro.url.pathname, Astro.site);
-const previewImage = new URL(image ?? '/assets/images/twitterCard.jpg', Astro.site);
+// Let crawlers fetch new artwork before it exists on the canonical site.
+const deployPreview = import.meta.env.CONTEXT === 'deploy-preview' && import.meta.env.DEPLOY_PRIME_URL;
+const shareUrl = deployPreview ? new URL(Astro.url.pathname, deployPreview) : url;
+const previewImage = new URL(image || '/assets/images/zine-card.jpg', shareUrl);
+const previewAlt = image
+  ? Astro.props.imageAlt
+  : 'Quinn Pollock’s hand-drawn sphere with a red vector, layered paper, and smiling flower and star stickers.';
+const isZineCard = !image || image.startsWith('/assets/images/cards/');
 const published = date?.toISOString();
 const schema = {
   '@context': 'https://schema.org',
@@ -26,7 +34,7 @@ const schema = {
   headline: title,
   description,
   url,
-  image: image && previewImage,
+  image: previewImage,
   author: author && { '@type': 'Person', name: author },
   datePublished: published,
   dateModified: published,
@@ -76,9 +84,17 @@ const schema = {
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={siteTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={shareUrl} />
     <meta property="og:type" content={date ? 'article' : 'website'} />
-    {image && <meta property="og:image" content={previewImage} />}
+    <meta property="og:image" content={previewImage} />
+    {isZineCard && (
+      <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    {previewAlt && <meta property="og:image:alt" content={previewAlt} />}
     {date && <meta property="article:published_time" content={published} />}
     {date && <meta property="article:modified_time" content={published} />}
     <meta name="twitter:card" content="summary_large_image" />
@@ -86,6 +102,7 @@ const schema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={previewImage} />
+    {previewAlt && <meta name="twitter:image:alt" content={previewAlt} />}
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
   <body id="top">

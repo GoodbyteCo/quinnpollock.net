@@ -4,7 +4,8 @@ title: Random Watchlist Picker
 author: Quinn Pollock
 short: A site for when you don't know what to watch
 description: A site for when you don't know what to watch
-image: /assets/images/LetterboxdCard.jpeg
+image: /assets/images/cards/random-watchlist.jpg
+imageAlt: The orange, green and blue Letterboxd dots beside a smiling popcorn carton and a movie ticket.
 ---
 
 Do you use letterboxd? Are you indecisive? Do you have watchlist that to big for you to easily pick a film to watch from? {.text}
