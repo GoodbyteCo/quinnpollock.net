@@ -2,6 +2,7 @@
 date: 2022-12-10
 title: My Pronouns are She/Her
 author: Quinn Pollock
+sticker: ../../assets/stickers/heart.webp
 short: How to use my pronouns
 description: I use she/her pronouns. Here are a few examples of how to use them.
 ---

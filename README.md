@@ -38,12 +38,16 @@ date: 2026-01-01
 author: Quinn Pollock
 short: A summary for archive pages.
 description: A description for search engines and feeds.
+sticker: ../../assets/stickers/cassette.webp
 image: /assets/images/cards/example.jpg
 imageAlt: A pink cassette and a gold star on torn lilac paper.
 ---
 
 A left-aligned paragraph. {.text}
 ```
+
+Choose a header sticker from `src/assets/stickers/` using a path relative to the
+Markdown file. Omit `sticker` to use the Ideas pencil or Projects cassette.
 
 Omit `image` and `imageAlt` to use the default sphere illustration for link previews.
 For a custom card, save a 1200 × 630 JPEG in `public/assets/images/cards/`
