@@ -4,7 +4,8 @@ title: Baron Fig Slimline Backpack Review
 author: Quinn Pollock
 short: A quick review of the Baron Fig Slimline backpack
 description: A quick review of the Baron Fig Slimline backpack
-image: /assets/images/baronFigCard.jpeg
+image: /assets/images/cards/slimline-backpack-review.jpg
+imageAlt: The top of a pink Baron Fig Slimline backpack with a black handle and silver zipper, framed by a flower and a star.
 ---
 
 The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron Fig as part of a Kickstarter in early 2018. Baron Fig has since updated it with a better zipper and a more waterproof outer casing. This 2.0 version was the backpack that I used as my primary backpack for a little over a year[^stole]. {.text}

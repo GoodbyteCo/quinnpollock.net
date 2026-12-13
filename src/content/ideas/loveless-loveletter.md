@@ -4,7 +4,8 @@ title: Loveless Loveletter
 author: Quinn Pollock
 short: My thoughts on the book loveless by Alice Oseman
 description: My thoughts on the books loveless by Alice Oseman
-image: /assets/images/LovelessCard.jpeg
+image: /assets/images/cards/loveless-loveletter.jpg
+imageAlt: The purple cover of Loveless by Alice Oseman between a smiling flower and a heart sticker.
 ---
 
 Before I start this, let me preface this with I am Asexual & Aromantic — or Aro-Ace for short. If you don't know what that means, please google it I don't want to explain it here; better yet read the book, Loveless. {.text}

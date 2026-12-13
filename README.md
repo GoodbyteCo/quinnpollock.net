@@ -38,14 +38,17 @@ date: 2026-01-01
 author: Quinn Pollock
 short: A summary for archive pages.
 description: A description for search engines and feeds.
-image: /assets/images/example.jpg
+image: /assets/images/cards/example.jpg
+imageAlt: A pink cassette and a gold star on torn lilac paper.
 ---
 
 A left-aligned paragraph. {.text}
 ```
 
-The image is optional. Link previews use `/assets/images/zine-card.jpg`
-unless you set a post image. Files in `public/assets/` are served under `/assets/`.
+Omit `image` and `imageAlt` to use the default sphere illustration for link previews.
+For a custom card, save a 1200 × 630 JPEG in `public/assets/images/cards/`
+and describe it in `imageAlt`. Files in `public/assets/` are served under `/assets/`.
+
 The homepage lists the three newest posts in each category. The Atom and
 JSON feeds include the ten newest posts across both categories.
 

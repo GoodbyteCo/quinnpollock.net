@@ -4,7 +4,8 @@ title: Why I Love the Pen Type-C
 author: Quinn Pollock
 short: My thoughts on why I love the CW&T Pen Type-C
 description: My thoughts on why I love the CW&T Pen Type-C
-image: /assets/images/PenTypeCCard.jpeg
+image: /assets/images/cards/pen-type-c.jpg
+imageAlt: A silver CW&T Pen Type-C laid diagonally across lilac paper between flower and star stickers.
 ---
 
 There is a famous quote about the iPhone {.text}

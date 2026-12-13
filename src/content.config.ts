@@ -16,6 +16,7 @@ const posts = defineCollection({
     short: z.string(),
     description: z.string(),
     image: z.string().optional(),
+    imageAlt: z.string().min(1).optional(),
     standalone: z.boolean().default(false),
   }),
 });

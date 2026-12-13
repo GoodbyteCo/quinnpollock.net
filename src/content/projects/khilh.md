@@ -4,7 +4,8 @@ title: Khilh
 author: Quinn Pollock
 short: A Roleplaying game based around Chanukkah.
 description: A Table-Top Roleplaying game based around Chanukkah.
-image: /assets/images/Khilh.jpg
+image: /assets/images/cards/khilh.jpg
+imageAlt: The black Khilh wordmark on a cream paper strip between a green die and a pink star.
 ---
 
 I wrote a small little table-top roleplaying game based around my love for Chanukkah and what I feel it's represent if you want to download it it's available [here](https://goodbyte.itch.io/khilh) {.text}
