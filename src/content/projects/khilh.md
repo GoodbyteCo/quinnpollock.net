@@ -2,6 +2,7 @@
 date: 2020-05-07
 title: Khilh
 author: Quinn Pollock
+sticker: ../../assets/stickers/die.webp
 short: A Roleplaying game based around Chanukkah.
 description: A Table-Top Roleplaying game based around Chanukkah.
 image: /assets/images/cards/khilh.jpg

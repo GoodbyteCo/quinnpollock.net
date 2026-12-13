@@ -2,6 +2,7 @@
 date: 2020-08-04
 title: Loveless Loveletter
 author: Quinn Pollock
+sticker: ../../assets/stickers/reading-ghost.webp
 short: My thoughts on the book loveless by Alice Oseman
 description: My thoughts on the books loveless by Alice Oseman
 image: /assets/images/cards/loveless-loveletter.jpg

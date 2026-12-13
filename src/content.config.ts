@@ -9,12 +9,13 @@ const posts = defineCollection({
     // Preserve mixed-case paths such as /projects/WetsuwetenSupport/.
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     date: z.coerce.date(),
     author: z.string(),
     short: z.string(),
     description: z.string(),
+    sticker: image().optional(),
     image: z.string().optional(),
     imageAlt: z.string().min(1).optional(),
     standalone: z.boolean().default(false),

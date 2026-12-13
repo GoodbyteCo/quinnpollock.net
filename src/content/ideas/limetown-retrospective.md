@@ -2,6 +2,7 @@
 date: 2020-04-21
 title: <span class=strike>Limetown</span> Retrospective
 author: Quinn Pollock
+sticker: ../../assets/stickers/cassette.webp
 short: A retrospective of the facebook watch original <span class=strike>Limetown</span>
 description: A retrospective of the facebook watch original Limetown
 image: /assets/images/cards/limetown-retrospective.jpg

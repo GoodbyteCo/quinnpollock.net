@@ -2,6 +2,7 @@
 date: 2020-12-26
 title: Directed By Women
 author: Quinn Pollock
+sticker: ../../assets/stickers/movie-ticket.webp
 short: A site for when you want to see how many films you have watched directed by women
 description: A site for when you want to see how many films you have watched directed by women
 image: /assets/images/cards/directed-by-women.jpg

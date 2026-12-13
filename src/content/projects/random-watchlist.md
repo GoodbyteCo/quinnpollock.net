@@ -2,6 +2,7 @@
 date: 2020-08-16
 title: Random Watchlist Picker
 author: Quinn Pollock
+sticker: ../../assets/stickers/popcorn.webp
 short: A site for when you don't know what to watch
 description: A site for when you don't know what to watch
 image: /assets/images/cards/random-watchlist.jpg
