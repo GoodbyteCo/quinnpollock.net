@@ -22,21 +22,21 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
       {category === 'projects' ? <Cassette /> : <Pencil />}
       <h1>{title}<span>.</span></h1>
     </div>
-    <div class="tools">
-      <search hidden>
+    <div class="tools" hidden>
+      <search>
         <svg viewBox="0 0 28 28" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8.3" /><path d="m17 17 8 8" />
         </svg>
         <input id="filter" type="search" placeholder={`Search ${category}`} aria-label={`Search ${category}`} />
       </search>
-      <label class="order switch">
-        <input type="checkbox" role="switch" aria-label="Oldest first" autocomplete="off" />
-        <span class="newest">Newest first</span>
-        <span class="oldest">Oldest first</span>
+      <button type="button" class="order">
+        <span class="newest">Newest first<span class="sr-only">. Switch to oldest first</span></span>
+        <span class="oldest">Oldest first<span class="sr-only">. Switch to newest first</span></span>
         <Arrow class="arrow" />
-      </label>
+      </button>
     </div>
-    <output for="filter"></output>
+    <span class="count" aria-hidden="true"></span>
+    <span class="sr-only" aria-live="polite" aria-atomic="true" id="results"></span>
     <PostList category={category} />
     <div class="closing">
       <a class="go" href={`/${other}/`}>See {other} <Arrow class="arrow" /></a>
@@ -49,27 +49,42 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
   const list = document.querySelector<HTMLUListElement>('.posts')!;
   const rows = Array.from(list.querySelectorAll('li'));
   const input = document.querySelector<HTMLInputElement>('#filter')!;
-  const result = document.querySelector('output')!;
-  document.querySelector('search')!.hidden = false;
+  const result = document.querySelector('.count')!;
+  const status = document.querySelector('#results')!;
+  const order = document.querySelector<HTMLButtonElement>('.order')!;
+  let announcement: number;
+  document.querySelector<HTMLElement>('.tools')!.hidden = false;
 
-  function filter() {
+  function filter(event: Event) {
     const query = input.value.trim().toLowerCase();
     let count = 0;
     for (const row of rows) {
       row.hidden = !row.textContent.toLowerCase().includes(query);
       if (!row.hidden) count++;
     }
-    result.value = !query ? '' : count === 0 ? 'No matches. Try another word.'
+    const message = count === 0 ? 'No matches. Try another word.'
       : count === 1 ? '1 match' : count + ' matches';
+    result.textContent = query ? message : '';
+
+    // Update the list immediately. Speak once typing pauses, including on clear.
+    clearTimeout(announcement);
+    if (event.type === 'pageshow') {
+      status.textContent = result.textContent;
+    } else {
+      announcement = window.setTimeout(() => {
+        status.textContent = query ? message : `Showing all ${count} posts.`;
+      }, 350);
+    }
   }
 
   input.addEventListener('input', filter);
   window.addEventListener('pageshow', filter);
 
-  // If CSS can't keep the tab order in sync, move the rows themselves.
-  if (!CSS.supports('reading-flow: flex-visual')) {
-    document.querySelector('.order')!.addEventListener('change', () => list.append(...rows.reverse()));
-  }
+  // Reverse the DOM order too, so Tab and heading navigation follow the list.
+  order.addEventListener('click', () => {
+    order.classList.toggle('oldest-first');
+    list.append(...rows.reverse());
+  });
 </script>
 
 <style>
@@ -144,25 +159,13 @@ const other = category === 'ideas' ? 'projects' : 'ideas';
   }
 
   .order svg { rotate: 90deg; }
-  .order input:checked ~ svg { rotate: -90deg; }
-  .order input:checked ~ .newest,
-  .order input:not(:checked) ~ .oldest { display: none; }
-
-  @supports (reading-flow: flex-visual) {
-    .tools:has(.order input:checked) ~ :global(.archive) {
-      display: flex;
-      flex-direction: column-reverse;
-      reading-flow: flex-visual;
-    }
-  }
-
-  @supports not (reading-flow: flex-visual) {
-    search[hidden] + .order { display: none; }
-  }
+  .order.oldest-first svg { rotate: -90deg; }
+  .order.oldest-first .newest,
+  .order:not(.oldest-first) .oldest { display: none; }
 
   .order:hover { color: var(--accent); }
 
-  output:not(:empty) { display: block; margin: 1.5rem 0; }
+  .count:not(:empty) { display: block; margin: 1.5rem 0; }
 
   @media (width < 50rem) {
     .archive-heading h1 { font-size: clamp(2.8rem, 12vw, 5rem); }

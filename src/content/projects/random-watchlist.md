@@ -13,6 +13,6 @@ Do you use letterboxd? Are you indecisive? Do you have watchlist that to big for
 
 Well luckily I got the solution for you. Introducing [Random Watchlist Picker][1] a site that will take your (or any of your friends) watchlist and pick a random film from it for you to watch. {.text}
 
-Try it [now][1] {.text}
+[Try Random Watchlist Picker][1] {.text}
 
 [1]: https://watchlistpicker.com/

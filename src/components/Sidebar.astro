@@ -28,36 +28,38 @@ function active(url: string) {
 <dialog id="menu" aria-label="Menu" closedby="any">
   <!-- The modal owns the close target. The rail underneath keeps animating. -->
   <button type="button" id="close-menu" aria-label="Close menu" autofocus commandfor="menu" command="close"></button>
-  <div class="panel">
+  <nav class="panel" aria-label="Site">
     <div class="menuTop">
-      <span class="handwrite">Have a look around<Rays class="rays" /></span>
+      <p class="handwrite">Have a look around<Rays class="rays" /></p>
       <ThemeToggle />
     </div>
-    <nav aria-label="On this site">
+    <ul class="pages" role="list">
       {pages.map(([url, name]) => (
-        <a href={url} aria-current={active(url)}>
-          <span>{name}</span>
-          <span class="mark">
-            <Arrow class="arrow" />
-            <Loop class="loop" preserveAspectRatio="none" />
-          </span>
-        </a>
-      ))}
-      {current === '/' && (
-        <noscript>
-          <a href="/?view=lately#shelf">
-            <span>Lately</span>
+        <li>
+          <a class="page-link" href={url} aria-current={active(url)}>
+            <span>{name}</span>
             <span class="mark">
               <Arrow class="arrow" />
               <Loop class="loop" preserveAspectRatio="none" />
             </span>
           </a>
-        </noscript>
-      )}
-    </nav>
-    <RandomPost />
+          {current === '/' && url === '/#lately' && (
+            <noscript>
+              <a class="page-link" href="/?view=lately#shelf">
+                <span>Lately</span>
+                <span class="mark">
+                  <Arrow class="arrow" />
+                  <Loop class="loop" preserveAspectRatio="none" />
+                </span>
+              </a>
+            </noscript>
+          )}
+        </li>
+      ))}
+      <li class="surprise"><RandomPost /></li>
+    </ul>
     <SocialLinks />
-  </div>
+  </nav>
 </dialog>
 
 <script>
@@ -142,12 +144,13 @@ function active(url: string) {
     margin-left: var(--sidebar-width);
     display: flex;
     flex-direction: column;
-    gap: clamp(1rem, 4vh, 3rem);
+    --menu-gap: clamp(1rem, 4vh, 3rem);
+    gap: var(--menu-gap);
     overscroll-behavior: contain;
     container: panel / inline-size;
   }
 
-  .panel nav a {
+  .page-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -157,12 +160,20 @@ function active(url: string) {
     letter-spacing: -0.03em;
   }
 
-  .panel nav a:last-of-type { border-bottom: var(--rule); }
+  .surprise {
+    border-top: var(--rule);
+    padding-top: var(--menu-gap);
+  }
+
+  .pages {
+    list-style: none;
+    padding: 0;
+  }
 
   /* A fragment alone leaves a modal open. Without scripts, alternate between
      the section and its inner shelf so each visit loads a fresh document. */
-  :global(html:not(:has(#shelf:target))) nav a:has(+ noscript a),
-  :global(html:has(#shelf:target)) nav :global(noscript) { display: none; }
+  :global(html:not(:has(#shelf:target))) .pages a:has(+ noscript a),
+  :global(html:has(#shelf:target)) .pages :global(noscript) { display: none; }
 
   .mark {
     position: relative;
@@ -183,18 +194,18 @@ function active(url: string) {
     transition: stroke-dashoffset 0.35s;
   }
 
-  nav a:is(:hover, :focus-visible) .loop,
-  nav:not(:has(a:hover, a:focus-visible)) a[aria-current] .loop {
+  .page-link:is(:hover, :focus-visible) .loop,
+  .pages:not(:has(a:hover, a:focus-visible)) a[aria-current] .loop {
     stroke-dashoffset: 0;
   }
 
-  .panel nav a .arrow {
+  .page-link .arrow {
     width: 0.56em;
     height: 0.56em;
     rotate: -32deg;
   }
 
-  .panel nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--accent); }
+  .page-link:is(:hover, :focus-visible, [aria-current]) { color: var(--accent); }
 
   @media (width < 50rem) {
     dialog {
@@ -205,7 +216,7 @@ function active(url: string) {
     dialog::backdrop { inset: var(--bar-size) 0 0; }
     #close-menu { width: 100%; height: var(--bar-size); }
     .panel { padding: clamp(1.4rem, 6vw, 3.6rem) var(--gutter) 2rem; }
-    .panel nav a { font-size: clamp(2.75rem, 10.85vw, 4.3rem); }
+    .page-link { font-size: clamp(2.75rem, 10.85vw, 4.3rem); }
     .handwrite { font-size: clamp(1.6rem, 6vw, 2.1rem); }
   }
 
@@ -248,7 +259,7 @@ function active(url: string) {
   @container panel (width < 15rem) {
     .handwrite { display: none; }
     .menuTop { justify-content: end; }
-    .panel nav a {
+    .page-link {
       font-size: 1.75rem;
       overflow-wrap: anywhere;
     }

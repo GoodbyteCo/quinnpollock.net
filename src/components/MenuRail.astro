@@ -6,19 +6,19 @@ import Burst from '../icons/burst.svg';
   type="button"
   id="menu-btn"
   class="rail"
-  aria-label="Open menu"
   aria-haspopup="dialog"
   aria-controls="menu"
   commandfor="menu"
   command="show-modal"
 >
+  <span class="sr-only">Open</span>
   <img class="sphere" src="/assets/images/logo.png" alt="" width="42" height="42" />
   <span class="mobileTitle">quinnpollock.net</span>
   <span class="hamb micro">
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="labels" aria-hidden="true">
+    <span class="labels">
       <span>Menu</span>
-      <span>Close</span>
+      <span aria-hidden="true">Close</span>
     </span>
   </span>
   <Burst class="burst" />

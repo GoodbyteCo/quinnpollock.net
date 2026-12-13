@@ -28,4 +28,4 @@ I have very specific requirements for a backpack and I can't find a bag conforms
 - OnePlus Travel Backpack
 - Herschel Heritage Backpack
 
-If you know of a backpack please contact me [here](mailto:quinnpollock4@gmail.com?subject=Backpack%20Suggestion)
+If you know of a backpack, please [email me your backpack suggestion](mailto:quinnpollock4@gmail.com?subject=Backpack%20Suggestion)
