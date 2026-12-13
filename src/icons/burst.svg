@@ -1,0 +1,12 @@
+<svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="none" fill="currentColor">
+    <path transform="rotate(0 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(45 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(90 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(135 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(180 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(225 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(270 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+    <path transform="rotate(315 40 40)" d="M34 41 33 2 46 2 45 42Z"/>
+  </g>
+</svg>

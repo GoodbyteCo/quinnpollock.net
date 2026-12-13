@@ -1,31 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Computer from '../icons/pc.svg';
+import Arrow from '../icons/arrow.svg';
 import '../styles/article.css';
 ---
 
 <Layout title="RSS">
-  <article>
-    <h1>RSS</h1>
+  <article class="reader page">
+    <header>
+      <h1>RSS<span>.</span></h1>
+      <Computer />
+    </header>
     <p>Subscribe to the site in your feed reader using either format.</p>
-    <ul>
-      <li><h2>Atom</h2><a href="/feed.xml">https://quinnpollock.net/feed.xml</a></li>
-      <li><h2>JSON Feed</h2><a href="/feed.json">https://quinnpollock.net/feed.json</a></li>
-    </ul>
+    <a class="go" href="/feed.xml">Atom <Arrow class="arrow" /></a>
+    <a class="go" href="/feed.json">JSON Feed <Arrow class="arrow" /></a>
   </article>
 </Layout>
 
 <style>
-  ul {
-    padding: 0;
-    margin-top: 2rem;
-    list-style: none;
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: var(--rule);
+    margin-bottom: 2rem;
   }
 
-  li {
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--line);
-  }
-
-  h2 { font-size: 1.625rem; }
+  svg:not(.arrow) { width: 5rem; }
+  p { margin-bottom: 1rem; }
   a { font: 1rem/1.5 var(--mono); }
 </style>

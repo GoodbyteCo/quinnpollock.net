@@ -1,15 +1,19 @@
 ---
 import book from '../data/book.json';
 import cover from '../data/book.jpg';
+import Curl from '../icons/arrow-curl.svg';
+import '../styles/record.css';
 ---
 
-<ul role="list">
-  <li>
-    <h3>I just watched</h3>
-    <a id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
-      <span class="details">
-        <span class="title" id="film-name">My Letterboxd</span>
-        <span id="film-meta" hidden></span>
+<section id="lately" aria-labelledby="lately-title" tabindex="-1">
+  <div id="shelf" class="wrap shelf" tabindex="-1">
+    <h2 id="lately-title">Lately<Curl class="curl" /></h2>
+    <a class="activity" id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
+      <div class="cover movie"></div>
+      <div>
+        <span class="micro">Watched</span>
+        <h3 id="film-name">My Letterboxd</h3>
+        <p id="film-meta"></p>
         <span id="film-rating" role="img" hidden>
           <svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
             <g id="stars">
@@ -21,33 +25,36 @@ import cover from '../data/book.jpg';
             <use href="#stars" fill="currentColor" />
           </svg>
         </span>
-      </span>
+      </div>
     </a>
-  </li>
-  <li>
-    <h3>What I’m listening to</h3>
-    <a id="recent-song" href="https://www.last.fm/user/holopollock">
-      <svg id="is-playing" viewBox="0 0 20 20" role="img" aria-label="Playing now">
-        <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
-      </svg>
-      <span class="details"><span class="title" id="song-name">My Last.fm</span><em id="artist-name"></em></span>
+    <a class="activity" id="recent-song" href="https://www.last.fm/user/holopollock">
+    <div class="cover music record-sleeve"></div>
+      <div>
+        <span class="micro">
+          <span id="playing" hidden>
+            <svg id="is-playing" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 5v10" /><path d="M10 3v14" /><path d="M16 6v8" />
+            </svg>
+            Playing now
+          </span>
+          <span>Listened to</span>
+        </span>
+        <h3 id="song-name">My Last.fm</h3>
+        <p id="artist-name"></p>
+      </div>
     </a>
-  </li>
-  <li>
-    <h3>I just read</h3>
-    <a id="recent-book" href={book.url} rel="nofollow">
-      <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" />
-      <span class="details">
-        <span class="title">{book.title}</span>
-        <em>{book.credit}</em>
-      </span>
+    <a class="activity" id="recent-book" href={book.url} rel="nofollow">
+      <div class="cover book">
+        <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" />
+      </div>
+      <div>
+        <span class="micro">Read</span>
+        <h3>{book.title}</h3>
+        <p>{book.credit}</p>
+      </div>
     </a>
-  </li>
-  <li>
-    <h3>What I’m thinking</h3>
-    <p>Yoo I'm Trans and a Girl but also not a girl here to vibe</p>
-  </li>
-</ul>
+  </div>
+</section>
 
 <script>
   // The fallback links remain usable if the services are unavailable.
@@ -58,13 +65,14 @@ import cover from '../data/book.jpg';
   }
 
   function artwork(link: HTMLAnchorElement, src: string) {
-    if (!src || link.querySelector('img')?.src === src) return;
+    const cover = link.querySelector<HTMLElement>('.cover')!;
+    if (src && cover.querySelector('img')?.src === src) return;
+    if (!src) return cover.replaceChildren();
     const image = new Image();
     image.alt = ''; // The title is already part of the link.
+    cover.replaceChildren(image);
     image.addEventListener('error', () => image.remove());
     image.src = src;
-    link.querySelector('img')?.remove();
-    link.prepend(image);
   }
 
   async function updateSong() {
@@ -74,7 +82,7 @@ import cover from '../data/book.jpg';
     song.href = data.url;
     song.querySelector('#song-name')!.textContent = data.name;
     song.querySelector('#artist-name')!.textContent = data.artist;
-    song.classList.toggle('playing', data.isPlaying);
+    song.querySelector<HTMLElement>('#playing')!.hidden = !data.isPlaying;
     artwork(song, data.albumArt);
   }
 
@@ -87,9 +95,7 @@ import cover from '../data/book.jpg';
     const match = data.title.match(/^(.+), (\d{4})(?: - (★{1,5}|★{0,4}½))?$/);
     const [, title, year, stars] = match ?? [];
     film.querySelector('#film-name')!.textContent = title || data.title;
-    const meta = film.querySelector<HTMLElement>('#film-meta')!;
-    meta.textContent = year ? `${year} · Letterboxd` : 'Letterboxd';
-    meta.hidden = false;
+    film.querySelector('#film-meta')!.textContent = year || 'Letterboxd';
 
     if (stars) {
       const score = stars.length - (stars.endsWith('½') ? 0.5 : 0);
@@ -107,64 +113,220 @@ import cover from '../data/book.jpg';
 </script>
 
 <style>
-  ul {
-    list-style: none;
-    padding: 0;
-    margin-top: 1.25rem;
+  #lately:focus, #shelf:focus { outline: none; }
+
+  #lately {
+    background: var(--lilac);
+    border-block: var(--rule);
+    position: relative;
+  }
+
+  .shelf {
     display: grid;
-    column-gap: clamp(1.875rem, 5vw, 4.125rem);
-    font: 0.96875rem/1.45 var(--mono);
+    grid-template-columns: 0.67fr 1.02fr 1.66fr 1.48fr;
+    column-gap: 2.7%;
+    align-items: center;
+    padding-block: clamp(2rem, 2.95vw, 3.15rem);
   }
 
-  @media (min-width: 70rem) {
-    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf h2 {
+    font: 600 clamp(2.35rem, 4vw, 4rem)/0.9 var(--note);
+    letter-spacing: -0.05em;
+    transform: rotate(-8deg);
+    width: fit-content;
+    position: relative;
+    margin-top: -0.5em;
   }
 
-  li {
-    border-top: 1px solid var(--line);
-    padding-block: 1rem;
+  .curl {
+    width: 1.42em;
+    position: absolute;
+    top: 93%;
+    left: 41%;
+    rotate: 6deg;
+  }
+
+  .activity {
+    display: flex;
+    gap: clamp(0.88rem, 1.5vw, 1.5rem);
+    align-items: center;
     min-width: 0;
+    line-height: 1.25;
     overflow-wrap: anywhere;
   }
 
-  h3 { margin-bottom: 0.75rem; }
-
-  a {
-    display: inline-flex;
-    vertical-align: top;
-    align-items: center;
-    gap: 1rem;
-    text-decoration: none;
+  .activity h3 {
+    font-size: clamp(1.26rem, 1.8vw, 1.81rem);
+    letter-spacing: -0.015em;
+    margin: 0.2em 0 0.25em;
   }
 
-  a :global(img) {
-    width: auto;
-    height: min(6.25rem, 25vw);
-  }
-
-  .details {
-    display: grid;
-    gap: 0.375rem;
-    min-width: 0;
-    text-decoration-thickness: inherit;
-  }
-
-  .title {
-    font-size: clamp(1rem, 4vw, 1.0625rem);
-    line-height: 1.35;
-    text-wrap: balance;
+  .activity:hover h3 {
     text-decoration: underline;
-    text-decoration-thickness: inherit;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
   }
 
-  #film-meta, em { color: var(--muted); }
-  #film-meta { font-size: 0.875rem; }
-  #recent-book em { text-wrap: pretty; }
-  #artist-name:empty { display: none; }
+  .activity p {
+    font-size: clamp(0.77rem, 1vw, 0.9rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .activity .micro {
+    font-size: clamp(0.7rem, 0.91vw, 0.81rem);
+    display: block;
+    margin-bottom: 0.55rem;
+  }
+
+  .cover {
+    position: relative;
+    flex: none;
+    transform: rotate(-5deg);
+    transition: transform 0.3s;
+  }
+
+  .cover :global(img) {
+    height: clamp(5.2rem, 7.25vw, 7.5rem);
+    box-shadow:
+      0 1px 2px #251e1e45,
+      0 4px 8px #1e123c35;
+    position: relative;
+    width: auto;
+  }
+
+  .book { transform: rotate(6deg); }
+
+  .book:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #211e1c4a 0, transparent 6%, #211e1c29 7%, transparent 10%);
+  }
+
+  .music {
+    transform: rotate(4deg);
+    margin-right: min(1.4vw, 1.3rem);
+  }
+
+  .music :global(img) { height: clamp(4.7rem, 6.8vw, 6.9rem); }
+
+  .activity:hover .cover { transform: translateY(-4px) rotate(0); }
+
+  .activity:hover .music::before { left: 43%; }
+
+  @media (max-width: 72rem) {
+    .shelf {
+      grid-template-columns: 1fr 1.35fr 1.28fr;
+      column-gap: 3%;
+      row-gap: 1.6rem;
+    }
+    .shelf h2 {
+      grid-column: 1/-1;
+      margin: 0;
+      transform: rotate(-5deg);
+    }
+    .shelf h2 .curl {
+      left: 115%;
+      top: 35%;
+      width: 1.55em;
+    }
+    .activity { gap: 0.8rem; }
+    .cover :global(img) { height: 5.25rem; }
+    .music :global(img) { height: 4.35rem; }
+    .music { margin-right: 1.05rem; }
+  }
+
+  @media (max-width: 61rem) {
+    .shelf {
+      grid-template-columns: 0.85fr 1.2fr 1.22fr;
+      gap: 1.55rem 1.45rem;
+    }
+    .activity {
+      gap: 0.68rem;
+      align-items: start;
+    }
+    .activity .micro { margin: 0 0 0.4rem; }
+    .activity h3 { font-size: 1.22rem; }
+    .cover :global(img) { height: 4.2rem; }
+    .music :global(img) { height: 3.4rem; }
+    .music { margin-right: 0.6rem; }
+  }
+
+  @media (width < 50rem) {
+    .shelf {
+      grid-template-columns: minmax(6rem, 1fr) minmax(0, 2.25fr);
+      gap: 0 1.25rem;
+      padding: 1.6rem 0;
+    }
+    .shelf h2 {
+      font-size: clamp(2.4rem, 7vw, 3.1rem);
+      align-self: start;
+      grid-column: 1;
+      grid-row: 1/4;
+      margin-top: 0.8rem;
+    }
+    .shelf h2 .curl {
+      width: 1.4em;
+      top: 105%;
+      left: 30%;
+    }
+    .activity {
+      grid-column: 2;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.24rem 0.5rem;
+    }
+    .activity + .activity { border-top: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); }
+    .cover {
+      width: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover :global(img) { height: 5.6rem; }
+    .book:after {
+      left: 10%;
+      right: 9%;
+    }
+    .music { margin-right: 0; }
+    .music :global(img) { height: 4.25rem; }
+    .activity h3 { font-size: 1.5rem; }
+    .activity .micro { font-size: 0.73rem; }
+    .activity p { font-size: 0.89rem; }
+  }
+
+  @media (max-width: 40rem) {
+    .shelf {
+      display: block;
+      max-width: 30rem;
+      padding-block: 1.85rem 1.1rem;
+    }
+    .shelf h2 {
+      margin: 0 0 0.9rem;
+      font-size: 2.8rem;
+    }
+    .shelf h2 .curl {
+      top: 24%;
+      left: 117%;
+    }
+    .activity {
+      padding: 1.15rem 0;
+      gap: 1.35rem;
+    }
+    .activity h3 {
+      font-size: 1.55rem;
+      text-wrap: pretty;
+    }
+  }
+
+  .cover:empty, #film-meta:empty, #playing:not([hidden]) + span { display: none; }
+
+  #film-meta { margin-bottom: 0.35rem; }
 
   #film-rating svg {
     display: block;
-    width: min(7rem, 100%);
+    width: min(5.4rem, 100%);
     height: auto;
     margin-inline-start: -0.125rem;
   }
@@ -172,15 +334,13 @@ import cover from '../data/book.jpg';
   #film-rating use { clip-path: inset(0 calc(100% - var(--fill)) 0 0); }
 
   #is-playing {
-    display: none;
-    flex: none;
+    display: inline-block;
+    vertical-align: middle;
     width: 1.25rem;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-width: 3;
   }
-
-  .playing #is-playing { display: block; }
 
   @media (prefers-reduced-motion: no-preference) {
     #is-playing path {
@@ -194,5 +354,15 @@ import cover from '../data/book.jpg';
     @keyframes pulse {
       to { transform: scaleY(0.4); }
     }
+  }
+
+  @container content (width < 16rem) {
+    .shelf h2 .curl { display: none; }
+    .activity {
+      align-items: start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .activity h3 { font-size: 1.25rem; }
   }
 </style>

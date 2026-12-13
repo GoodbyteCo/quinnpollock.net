@@ -12,11 +12,16 @@ standalone: true
   <h1>Science-Fiction &amp; Fantasy Scrapbook</h1>
   <p>Listen to each audio drama alongside its chapter in the <a href="/assets/PDFS/GNDS%20335%20Layout.pdf">digital scrapbook (PDF)</a>.</p>
   <section class="podcast-player">
-    <img src="/assets/images/album-art.jpg" width="70" height="70" alt="">
-    <h2 id="aschen">The Aschen and The Hypha</h2>
-    <audio controls preload="metadata" aria-labelledby="aschen" src="/assets/audio/AschenandHypha.mp3">
-      <a href="/assets/audio/AschenandHypha.mp3">Download The Aschen and The Hypha (MP3)</a>
-    </audio>
+    <div class="record-sleeve"><img src="/assets/images/album-art.jpg" width="88" height="88" alt=""></div>
+    <div>
+      <p class="side">Side A</p>
+      <h2 id="aschen">The Aschen and The Hypha</h2>
+    </div>
+    <div class="audio-frame">
+      <audio controls preload="metadata" aria-labelledby="aschen" src="/assets/audio/AschenandHypha.mp3">
+        <a href="/assets/audio/AschenandHypha.mp3">Download The Aschen and The Hypha (MP3)</a>
+      </audio>
+    </div>
     <details>
       <summary aria-label="Read script for The Aschen and The Hypha">Read script</summary>
       <p>I was born of the ash and antler but there was a time, a time of miracles. Time before they knew of the divine, before they knew of you Past. There wasn’t ash and I saw it they were so intricate, they were unique. There was a fleet moving across the stars guided by a strand. There was a great power and a great secret. All of that is lost now though it was never destroyed. But even you Past, can’t see it. Ash is all that remains...</p>
@@ -39,11 +44,16 @@ standalone: true
     <a class="script-pdf" href="/assets/PDFS/GNDS%20335%20Layout.pdf#page=17" aria-label="PDF, pp. 17–19, The Aschen and The Hypha">PDF, pp. 17–19</a>
   </section>
   <section class="podcast-player">
-    <img src="/assets/images/album-art.jpg" width="70" height="70" alt="">
-    <h2 id="bloodchild">Bloodchild: A Conversation</h2>
-    <audio controls preload="metadata" aria-labelledby="bloodchild" src="/assets/audio/gnds335blood.mp3">
-      <a href="/assets/audio/gnds335blood.mp3">Download Bloodchild: A Conversation (MP3)</a>
-    </audio>
+    <div class="record-sleeve"><img src="/assets/images/album-art.jpg" width="88" height="88" alt=""></div>
+    <div>
+      <p class="side">Side B</p>
+      <h2 id="bloodchild">Bloodchild: A Conversation</h2>
+    </div>
+    <div class="audio-frame">
+      <audio controls preload="metadata" aria-labelledby="bloodchild" src="/assets/audio/gnds335blood.mp3">
+        <a href="/assets/audio/gnds335blood.mp3">Download Bloodchild: A Conversation (MP3)</a>
+      </audio>
+    </div>
     <details>
       <summary aria-label="Read script for Bloodchild: A Conversation">Read script</summary>
       <p>INT. THE DROP SHIP</p>

@@ -1,0 +1,52 @@
+---
+import { getPosts } from '../lib/posts';
+import Dice from '../icons/dice.svg';
+
+const choices = (await getPosts())
+  .map(({ id }) => `/${id}/`)
+  .filter(url => url !== Astro.url.pathname);
+---
+
+{choices.length > 0 && (
+  <a class="lucky" href={choices[Math.floor(Math.random() * choices.length)]} data-posts={choices.join(' ')}>
+    <Dice class="dice" /> Surprise me
+  </a>
+)}
+
+<script>
+  // Astro picks a working link at build time. Reroll on activation, keeping normal link behavior.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.lucky')) {
+    const posts = link.dataset.posts!.split(' ');
+    link.addEventListener('click', () => {
+      link.href = posts[Math.floor(Math.random() * posts.length)];
+    });
+  }
+</script>
+
+<style>
+  .lucky {
+    display: flex;
+    align-items: center;
+    gap: 0.62rem;
+    width: fit-content;
+    padding: 0.6rem 1.3rem;
+    border: 1.5px solid #211e1c;
+    border-radius: 4rem;
+    box-shadow: 2px 3px 0 var(--ink);
+    background: #ffb3c1;
+    color: #211e1c;
+    transition: transform 0.22s;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .lucky:hover { transform: translate(-2px, -2px) rotate(-2deg); }
+
+  .dice {
+    flex: none;
+    width: 2rem;
+    transition: transform 0.4s;
+  }
+
+  .lucky:hover .dice { transform: rotate(180deg); }
+</style>

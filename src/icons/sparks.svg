@@ -1,0 +1,5 @@
+<svg aria-hidden="true" viewBox="0 0 99 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path transform="translate(41 52) scale(1.48)" d="M0-19Q2-2 14 0Q2 1 0 19Q-2 1-14 0Q-2-2 0-19Z" fill="var(--yellow)" stroke-width="2.6"/>
+  <path transform="translate(73 19) scale(0.78)" d="M0-19Q2-2 14 0Q2 1 0 19Q-2 1-14 0Q-2-2 0-19Z" fill="currentColor" stroke-width="2.6"/>
+  <path transform="translate(78 81) scale(0.55)" d="M0-19Q2-2 14 0Q2 1 0 19Q-2 1-14 0Q-2-2 0-19Z" fill="var(--paper)" stroke-width="2.6"/>
+</svg>

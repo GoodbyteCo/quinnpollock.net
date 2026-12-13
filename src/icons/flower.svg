@@ -1,0 +1,16 @@
+<svg aria-hidden="true" viewBox="0 0 148 148" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#211e19" stroke-width="3.2" transform="rotate(-7 74 74)">
+    <path fill="#fffdf7" stroke="#fffdf7" stroke-width="11" d="M74 26 C86 -9 131 8 117 43 C151 37 151 86 122 87 C150 114 108 143 92 119 C92 155 44 148 51 116 C23 140 -5 99 26 87 C-8 80 4 36 34 44 C18 13 62 -7 74 26Z"/>
+    <path fill="#ffce45" d="M74 26 C86 -9 131 8 117 43 C151 37 151 86 122 87 C150 114 108 143 92 119 C92 155 44 148 51 116 C23 140 -5 99 26 87 C-8 80 4 36 34 44 C18 13 62 -7 74 26Z"/>
+    <g class="face">
+      <ellipse cx="74" cy="73" rx="34.2" ry="34.5" fill="#fff1ca"/>
+      <g fill="#211e19" stroke="none">
+        <ellipse cx="64.3" cy="67.9" rx="3.8" ry="9.1" />
+        <ellipse class="wink" cx="83.2" cy="67.6" rx="3.85" ry="9.1"/>
+        <ellipse fill="#f69783" cx="53" cy="81" rx="5.5" ry="2.7"/>
+        <ellipse fill="#f69783" cx="94" cy="81" rx="5.5" ry="2.7"/>
+      </g>
+      <path stroke-width="3" d="M60 82C66 95 82 94 88 81M57.5 83l5-2.5m23-1 5 2.5"/>
+    </g>
+  </g>
+</svg>

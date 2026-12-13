@@ -1,21 +1,30 @@
 :root {
   color-scheme: light;
-  --paper: #f8f7f2;
-  --ink: #181715;
-  --muted: #534f49;
-  --accent: #b0231a;
-  --line: #c9c7be;
+  --paper: #fbf7eb;
+  --ink: #211e1c;
+  --muted: #534c49;
+  --accent: #c72e1d;
+  --cherry: #ee4130;
+  --yellow: #ffce47;
+  --lilac: #d7cffb;
+  --line: #8e897c;
   --logo-filter: none;
+  --grain-opacity: 0.1;
+  --grain-blend: multiply;
 }
 
-:root.dark-mode {
+:root[data-theme="dark"], :root:has(#dark-mode:checked) {
   color-scheme: dark;
-  --paper: #151514;
-  --ink: #faf8ef;
-  --muted: #c3c1b9;
-  --accent: #ff9184;
-  --line: #494943;
+  --paper: #211f23;
+  --ink: #fff7e8;
+  --muted: #d4ccc3;
+  --accent: #ff9181;
+  --cherry: #ff725c;
+  --lilac: #39334c;
+  --line: #aaa09b;
   --logo-filter: invert(1) hue-rotate(180deg);
+  --grain-opacity: 0.045;
+  --grain-blend: screen;
 }
 
 ::selection {
@@ -23,28 +32,30 @@
   color: var(--paper);
 }
 
-/* Reveal the new palette over the old one, without filtering the photos. */
+/* The paper texture sits behind the content, leaving photographs unfiltered. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url('../icons/grain.svg');
+}
+
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root), ::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }
 
-  .dark-mode::view-transition-new(root) {
-    animation: wipe-in 0.6s ease;
+  ::view-transition-new(root) {
+    animation: wipe 0.5s cubic-bezier(.49, .04, .33, 1);
   }
 
-  :root:not(.dark-mode)::view-transition-new(root) {
-    animation: wipe-out 0.6s ease;
-  }
-
-  @keyframes wipe-in {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
-  }
-
-  @keyframes wipe-out {
-    from { clip-path: inset(0 0 0 100%); }
-    to { clip-path: inset(0); }
+  @keyframes wipe {
+    from { clip-path: circle(0 at var(--reveal, top right)); }
+    to { clip-path: circle(145vmax at var(--reveal, top right)); }
   }
 }

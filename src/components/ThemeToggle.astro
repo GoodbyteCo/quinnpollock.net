@@ -1,0 +1,79 @@
+---
+import Sun from '../icons/sun.svg';
+import Moon from '../icons/moon.svg';
+---
+
+<label class="mode switch">
+  <input type="checkbox" id="dark-mode" role="switch" aria-label="Dark mode" autocomplete="off" />
+  <Moon class="moon" />
+  <Sun class="sun" />
+</label>
+
+<script>
+  const toggle = document.querySelector<HTMLInputElement>('#dark-mode')!;
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+
+  function apply(dark: boolean) {
+    toggle.checked = dark;
+    delete root.dataset.theme;
+    color.content = getComputedStyle(root).getPropertyValue('--paper').trim();
+  }
+
+  function followSystem() {
+    apply(system.matches);
+  }
+
+  if (!root.hasAttribute('data-manual')) system.addEventListener('change', followSystem);
+
+  if (root.dataset.theme === 'reveal') document.startViewTransition(() => apply(true));
+  else apply(root.dataset.theme === 'dark');
+
+  toggle.addEventListener('click', event => {
+    const enabled = toggle.checked;
+    system.removeEventListener('change', followSystem);
+    try { localStorage.setItem('dark-mode', enabled ? '1' : '0'); } catch {}
+
+    if (!document.startViewTransition || reduced.matches) return apply(enabled);
+
+    // Delay the native check until the browser has captured the old palette.
+    event.preventDefault();
+    const { x, y, width, height } = toggle.getBoundingClientRect();
+    root.style.setProperty('--reveal', `${x + width / 2}px ${y + height / 2}px`);
+    document.startViewTransition(() => apply(enabled));
+  });
+</script>
+
+<style>
+  .mode {
+    display: flex;
+    align-items: center;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    margin-right: -6px;
+    color: #211e1c;
+  }
+
+  .mode:hover { background: var(--paper); }
+
+  .mode svg {
+    pointer-events: none;
+    width: 1.95rem;
+    transition: rotate 0.36s;
+  }
+
+  .mode:hover svg { rotate: -20deg; }
+
+  .mode .sun { display: none; }
+
+  input:checked ~ .sun {
+    display: block;
+    color: var(--ink);
+  }
+
+  input:checked ~ .moon { display: none; }
+</style>
