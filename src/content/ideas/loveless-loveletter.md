@@ -15,7 +15,7 @@ I finished reading the book Loveless, and then crying for like ten minutes after
 
 I listened to the audiobook partly because I couldn't actually find a hard copy online at the time of writing this. Also, because for fiction, I often enjoy audiobooks more, and it was well done if you're an audiobook person recommended it. {.text}
 
-If you want this book you should be able to find it [here](https://www.harpercollins.ca/9780008244125/loveless)[^2]. Anyways I'm gonna cry for another twenty minutes about this book now {.text}
+You can find [Loveless at HarperCollins Canada](https://www.harpercollins.ca/9780008244125/loveless)[^2]. Anyways I'm gonna cry for another twenty minutes about this book now {.text}
 
 PS.  
 To the author Alice Oseman. Thank you. {.text}

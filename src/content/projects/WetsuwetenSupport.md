@@ -49,21 +49,21 @@ I’m calling on the student government to publicly support the Wet’suwet’en
 
 ## Contacts
 
-Email Kingston Mayor and City Council [here][1]
+[Email Kingston Mayor and City Council][1]
 
-Email Queen's University Admin [here][2]
+[Email Queen's University Admin][2]
 
-Email Queen's University Student Government [here][3]
+[Email Queen's University Student Government][3]
 
-Email the Kingston Police [here](mailto:chief@kingstonpolice.ca)
+[Email the Kingston Police](mailto:chief@kingstonpolice.ca)
 
-Email Mark Gerretson MP of Kingston and The Island [here](mailto:mark.gerretsen@parl.gc.ca)
+[Email Mark Gerretsen, MP for Kingston and the Islands](mailto:mark.gerretsen@parl.gc.ca)
 
 ## Letters to the Editor
 
-Send a letter to the Queen's Journal [here](mailto:journal_editors@ams.queensu.ca?subject=Letter%20to%20the%20editors)
+[Send a letter to the Queen's Journal](mailto:journal_editors@ams.queensu.ca?subject=Letter%20to%20the%20editors)
 
-Send a letter to the Kingston Whig [here](mailto:whig.local@sunmedia.ca?subject=Letter%20to%20the%20editors)
+[Send a letter to the Kingston Whig](mailto:whig.local@sunmedia.ca?subject=Letter%20to%20the%20editors)
 
 [1]: mailto:mayor@cityofkingston.ca,goosterhof@cityofkingston.ca,schapelle@cityofkingston.ca,losanic@cityofkingston.ca,whill@cityofkingston.ca,bdoherty@cityofkingston.ca,rkiley@cityofkingston.ca,mrholland@cityofkingston.ca,jmclaren@cityofkingston.ca,jneill@cityofkingston.ca,pstroud@cityofkingston.ca,rhutchison@cityofkingston.ca,RNBoehme@cityofkingston.ca?subject=Wet'suwet'en
 

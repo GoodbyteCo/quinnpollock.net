@@ -16,7 +16,7 @@ The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron F
   <picture>
     <source srcset="/assets/images/IMG_3289.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3289.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3289.jpg" alt="Baron Fig Front View" style="width:100%; height: auto;">
+    <img src="/assets/images/IMG_3289.jpg" alt="A slim, rectangular rose-coloured backpack with rounded corners and a vertical front zip." style="width:100%; height: auto;">
   </picture>
   <figcaption>Front view</figcaption>
 </figure>
@@ -24,7 +24,7 @@ The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron F
   <picture>
     <source srcset="/assets/images/IMG_3287.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3287.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3287.jpg" alt="Baron Fig Bag Side View" style="width:100%; height: auto;">
+    <img src="/assets/images/IMG_3287.jpg" alt="The main zipper runs the full length of the narrow side, with a smaller zip pocket beside it." style="width:100%; height: auto;">
   </picture>
   <figcaption>Side view</figcaption>
 </figure>
@@ -32,7 +32,7 @@ The Baron Fig Slimline Backpack[^1] is a backpack originally released by Baron F
   <picture>
     <source srcset="/assets/images/IMG_3282.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3282.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3282.jpg" alt="Baron Fig Bag Back View" style="width:100%; height: auto;">
+    <img src="/assets/images/IMG_3282.jpg" alt="Two wide black straps with metal adjusters and a short black carry handle." style="width:100%; height: auto;">
   </picture>
   <figcaption>Back view</figcaption>
 </figure>
@@ -48,7 +48,7 @@ This captures how Baron Fig wants you to use the bag. It's a bag you fill with j
   <picture>
     <source srcset="/assets/images/IMG_3291.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3291.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3291.jpg" alt="Baron Fig Bag Open and Hanging" style="width:70%; height: auto;">
+    <img src="/assets/images/IMG_3291.jpg" alt="The front flap hangs straight down, leaving the laptop, tablet and cables in their pockets." style="width:70%; height: auto;">
   </picture>
   <figcaption>Baron Fig Bag Open and Hanging</figcaption>
 </figure>
@@ -56,7 +56,7 @@ This captures how Baron Fig wants you to use the bag. It's a bag you fill with j
   <picture>
     <source srcset="/assets/images/IMG_3280.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3280.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3280.jpg" alt="Baron Fig Bag Open Flat" style="width:90%; height: auto;">
+    <img src="/assets/images/IMG_3280.jpg" alt="The two halves lie side by side, with zipped mesh pockets on the left and device sleeves on the right." style="width:90%; height: auto;">
   </picture>
   <figcaption>Baron Fig Bag Open Flat</figcaption>
 </figure>
@@ -68,7 +68,7 @@ If it sounds perfect to you, maybe you should think about getting it. However, f
   <picture>
     <source srcset="/assets/images/IMG_3263.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3263.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3263.jpg" alt="Baron Fig Bag Empty" style="width:100%; height: auto;">
+    <img src="/assets/images/IMG_3263.jpg" alt="The back panel has two wide sleeves above two smaller pockets." style="width:100%; height: auto;">
   </picture>
   <figcaption>Baron Fig Bag Empty</figcaption>
 </figure>
@@ -76,7 +76,7 @@ If it sounds perfect to you, maybe you should think about getting it. However, f
   <picture>
     <source srcset="/assets/images/IMG_3274.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3274.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3274.jpg" alt="Baron Fig Bag Full" style="width:100%; height: auto;">
+    <img src="/assets/images/IMG_3274.jpg" alt="A laptop and tablet fit in the sleeves, with a coiled cable, charger and pen below." style="width:100%; height: auto;">
   </picture>
   <figcaption>Baron Fig Bag Full</figcaption>
 </figure>
@@ -88,16 +88,16 @@ So even though I've only really mentioned things that I don't like about this ba
   <picture>
     <source srcset="/assets/images/IMG_3257.webp" type="image/webp">
     <source srcset="/assets/images/IMG_3257.jp2" type="image/jp2">
-    <img src="/assets/images/IMG_3257.jpg" alt="Swing Pockets" style="width:70%; height: auto;">
+    <img src="/assets/images/IMG_3257.jpg" alt="The side pocket opens out from the edge of the bag, separate from the front zipper." style="width:70%; height: auto;">
   </picture>
   <figcaption>Swing Pockets</figcaption>
 </figure>
 
-Overall this is a bag that has a way it wants you to use it. It's a bag that knows what it is and doesn't try to be anything more, which is commendable. However, it is something you need to keep in mind. If that sounds great, and you think this is the backpack for you can buy it [here][bag][^3] at the time of writing its $85. Aswell Baron Fig recently added some really excellent colour variants for the bag I'm particularly a fan of the Glacier Blue/Yellowgold varient. But, what I learned after about a year of using this bag is that it wasn't for me, and that's ok. {.text}
+Overall this is a bag that has a way it wants you to use it. It's a bag that knows what it is and doesn't try to be anything more, which is commendable. However, it is something you need to keep in mind. If that sounds great, and you think this is the backpack for you, you can [buy the backpack from Baron Fig][bag][^3]. At the time of writing it’s $85. Aswell Baron Fig recently added some really excellent colour variants for the bag I'm particularly a fan of the Glacier Blue/Yellowgold varient. But, what I learned after about a year of using this bag is that it wasn't for me, and that's ok. {.text}
 
  [^1]: Now known as the Venture Slimline Backpack
  [^2]: One small note the straps are not padded so if that matters to you now you know
- [^3]: Also if you want $10 off you can use this [link](http://baronfig.refr.cc/quinnpollock4) it is a "referral" link so if that bothers you don't use it I don't care
+ [^3]: Also, if you want $10 off you can use my [Baron Fig referral link](http://baronfig.refr.cc/quinnpollock4). If that bothers you, don't use it. I don't care.
  [^stole]: A quick note is that Baron Fig's support is really nice. I had my bag stolen and they replaced it free of charge no questions asked
 
  [bag]: https://www.baronfig.com/products/backpack?variant=13549513408595

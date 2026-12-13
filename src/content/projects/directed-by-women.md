@@ -9,9 +9,9 @@ image: /assets/images/cards/directed-by-women.jpg
 imageAlt: A paper slip shows that women directed 79 of 660 films, about 12%, beside popcorn and a movie ticket.
 ---
 
-I made a little web-app that tells you how many of the films you've watched were directed by women. Try it for yourself [here](https://directed-by-women.vercel.app), and use [watchlistpicker.com/?u=thaizy/directed-by-women](https://watchlistpicker.com/?u=thaizy/directed-by-women) to get a random suggestion if you want to watch more women-directed movies. See [womenandhollywood.com](https://womenandhollywood.com/resources/statistics/) for more on gender inequality in the film industry.[^1] {.text}
+I made a little web-app that tells you how many of the films you've watched were directed by women. Try [Directed By Women](https://directed-by-women.vercel.app), and use [the women-directed films watchlist](https://watchlistpicker.com/?u=thaizy/directed-by-women) to get a random suggestion if you want to watch more women-directed movies. See [womenandhollywood.com](https://womenandhollywood.com/resources/statistics/) for more on gender inequality in the film industry.[^1] {.text}
 
-Try it [now][1] {.text}
+[Try Directed By Women][1] {.text}
 
 [1]: https://directed-by-women.vercel.app
 

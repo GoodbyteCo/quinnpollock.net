@@ -11,4 +11,4 @@ imageAlt: The teal Folks & Fables podcast cover with a microphone and a twenty-s
 
 I have started a podcast. Its an actual play D&D podcast and you should check it out {.text}
 
-It's avaible at [folksandfables.net](https://folksandfables.net) where you can find a link to you podcast app of choice or just add the RSS feed to your app with this url [https://folksandfables.net/rss](https://folksandfables.net/rss) {.text}
+Find your podcast app of choice at [folksandfables.net](https://folksandfables.net) or add the [Folks & Fables RSS feed](https://folksandfables.net/rss) to your app. {.text}

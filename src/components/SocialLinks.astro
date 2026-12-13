@@ -9,9 +9,9 @@ const links = [
 ];
 ---
 
-<div class="social">
-  {links.map(([url, name]) => <a href={url}>{name} <Arrow class="arrow" /></a>)}
-</div>
+<ul class="social" role="list">
+  {links.map(([url, name]) => <li><a href={url}>{name} <Arrow class="arrow" /></a></li>)}
+</ul>
 
 <style>
   .social,
@@ -29,6 +29,8 @@ const links = [
   .social a:hover { color: var(--accent); }
 
   .social {
+    list-style: none;
+    padding: 0;
     gap: 1.4rem;
     flex-wrap: wrap;
   }

@@ -5,7 +5,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 const footnotes = {
   // Astro hashes plugin names but not visitor functions when caching rendered posts.
   // Bump this version when the generated footnote markup changes.
-  name: 'footnotes-v2',
+  name: 'footnotes-v3',
   text(node, ctx) {
     if (!node.value.endsWith(' ')) return;
     const next = ctx.parent(node).children[ctx.indexOf(node) + 1];
@@ -21,6 +21,7 @@ const footnotes = {
       if (props.dataFootnotes) {
         ctx.setField(node, 'tagName', 'div');
         ctx.setProperty(node, 'role', 'doc-endnotes');
+        ctx.setProperty(node, 'ariaLabel', 'Footnotes');
         ctx.removeChildAt(node, 0); // Default heading
       } else if (props.dataFootnoteRef) {
         ctx.setProperty(ctx.parent(node), 'id', legacyId(props.id));

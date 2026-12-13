@@ -11,4 +11,4 @@ imageAlt: A skillet with the GitHub logo, a fried egg and a tomato surround the 
 
 Me and my friends have created a site where we publish our most used or just fun recipes we think of. The site was created with a goal of being fast, sharable, and enjoyable. {.text}
 
-The site can be found [here](https://git-cook.net)
+Visit [Git Cooking](https://git-cook.net)
