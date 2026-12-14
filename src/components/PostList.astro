@@ -1,5 +1,5 @@
 ---
-import Arrow from '../icons/arrow.svg';
+import Arrow from '../icons/arrow-ink.svg';
 import { formatDate, getPosts, type Category } from '../lib/posts';
 
 interface Props {
@@ -91,12 +91,11 @@ const Heading = archive ? 'h2' : 'h3';
   }
 
   .posts .arrow {
-    width: 1.45rem;
+    width: 1.65rem;
     height: 1.45rem;
     position: absolute;
     bottom: 1.6rem;
     right: 2px;
-    rotate: -42deg;
   }
 
   .posts li:has(a:is(:hover, :focus-visible)) .arrow {
