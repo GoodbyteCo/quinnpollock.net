@@ -2,35 +2,61 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
+	"net/url"
 	"os"
+	"strings"
 	"time"
 
+	"github.com/Goodbyteco/quinnpollock.net/go-src/internal/response"
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
 )
 
-func Handler(request events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
-	err, track := getMostRecentTrack()
-	if err != nil {
-		return &events.APIGatewayProxyResponse{
-			Body:       err.Error(),
-			StatusCode: http.StatusInternalServerError,
-		}, nil
-	}
-	resp := formatResults(track)
-	json, _ := json.Marshal(resp)
-	return &events.APIGatewayProxyResponse{
-		Body:       string(json),
-		StatusCode: http.StatusOK,
-	}, nil
+const endpoint = "https://ws.audioscrobbler.com/2.0/"
 
+var client = &http.Client{
+	Timeout: 8 * time.Second,
+	// The Last.fm GET URL contains the key. Never send it as a redirect Referer.
+	CheckRedirect: func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	},
+}
+
+func Handler(_ events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
+	apiKey := strings.TrimSpace(os.Getenv("LAST_FM_KEY"))
+	if apiKey == "" {
+		return response.Error(http.StatusInternalServerError)
+	}
+
+	query := url.Values{
+		"method":  {"user.getrecenttracks"},
+		"user":    {"holopollock"},
+		"api_key": {apiKey},
+		"format":  {"json"},
+		"limit":   {"1"},
+	}
+	resp, err := client.Get(endpoint + "?" + query.Encode())
+	if err != nil {
+		return response.Error(http.StatusBadGateway)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return response.Error(http.StatusBadGateway)
+	}
+
+	var results RecentTracksReturn
+	if err := json.NewDecoder(resp.Body).Decode(&results); err != nil || results.Error != 0 {
+		return response.Error(http.StatusBadGateway)
+	}
+	tracks := results.Results.RecentTracks
+	if len(tracks) == 0 || tracks[0].Name == "" || !strings.HasPrefix(tracks[0].Url, "https://") {
+		return response.Error(http.StatusBadGateway)
+	}
+	return response.JSON(http.StatusOK, formatResults(tracks[0]))
 }
 
 type Size string
-
-const url string = "http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=holopollock&api_key=%s&format=json"
 
 const (
 	Small  Size = "small"
@@ -40,30 +66,20 @@ const (
 )
 
 type RecentTracksReturn struct {
+	Error   int                `json:"error"`
 	Results RecentTrackResults `json:"recenttracks"`
 }
 
 type RecentTrackResults struct {
 	RecentTracks []Track `json:"track"`
-	Attributes   struct {
-		user       string
-		totalPages int
-		page       int
-		perPage    int
-		total      int
-	} `json:"@attr"`
 }
 
 type Track struct {
 	Artist struct {
-		Mbid string `json:"mbid"`
 		Name string `json:"#text"`
 	} `json:"artist"`
-	IsStreamable int           `json:"streamable"`
-	Image        []lastFMImage `json:"image"`
-	Mbid         string        `json:"mbid"`
-	Album        struct {
-		Mbid string `json:"mbid"`
+	Image []lastFMImage `json:"image"`
+	Album struct {
 		Name string `json:"#text"`
 	} `json:"album"`
 	Name       string `json:"name"`
@@ -94,7 +110,7 @@ func formatResults(track Track) RecentTrackResponse {
 		Album:     track.Album.Name,
 		AlbumArt:  getAlbumArtOfSizeFromTrack(track, Large),
 		Url:       track.Url,
-		IsPlaying: parseJsBool(track.Attributes.IsPlaying),
+		IsPlaying: track.Attributes.IsPlaying == "true",
 	}
 }
 
@@ -105,26 +121,6 @@ func getAlbumArtOfSizeFromTrack(track Track, size Size) string {
 		}
 	}
 	return ""
-}
-
-func getMostRecentTrack() (error, Track) {
-	myClient := &http.Client{Timeout: 30 * time.Second}
-	results := &RecentTracksReturn{}
-	apiKey := os.Getenv("LAST_FM_KEY")
-	resp, err := myClient.Get(fmt.Sprintf(url, apiKey))
-	if err != nil {
-		return err, Track{}
-	}
-	defer resp.Body.Close()
-	json.NewDecoder(resp.Body).Decode(results)
-	return nil, results.Results.RecentTracks[0]
-}
-
-func parseJsBool(jsBool string) bool {
-	if jsBool == "true" {
-		return true
-	}
-	return false
 }
 
 func main() {
