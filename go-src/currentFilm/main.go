@@ -1,62 +1,47 @@
 package main
 
 import (
-	"encoding/json"
+	"net/http"
 	"strings"
+	"time"
 
+	"github.com/Goodbyteco/quinnpollock.net/go-src/internal/response"
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
 	"github.com/mmcdole/gofeed"
 )
 
-func Handler(request events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
-	latestMovie := getLatestMovie(getRssFeed())
-	e, _ := json.Marshal(latestMovie)
-	return &events.APIGatewayProxyResponse{
-		Body:       string(e),
-		StatusCode: 200,
-	}, nil
+const feedURL = "https://letterboxd.com/holopollock/rss/"
 
-}
-
-const feed string = "https://letterboxd.com/holopollock/rss/"
+var client = &http.Client{Timeout: 8 * time.Second}
 
 type film struct {
 	Title string `json:"title"`
-	Link string `json:"link"`
+	Link  string `json:"link"`
 	Image string `json:"image"`
 }
 
-func getRssFeed() *gofeed.Feed {
-	fp := gofeed.NewParser()
-	feed, err := fp.ParseURL(feed)
-	if err != nil {
-		panic(err)
+func Handler(_ events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
+	parser := gofeed.NewParser()
+	parser.Client = client
+	feed, err := parser.ParseURL(feedURL)
+	if err != nil || feed == nil || len(feed.Items) == 0 {
+		return response.Error(http.StatusBadGateway)
 	}
-	return feed
-}
 
-func getLatestMovie(feed *gofeed.Feed) film {
-	return film{
-		Title: feed.Items[0].Title,
-		Link: linkTransformer(feed.Items[0].Link),
-		Image: getImageLink(feed.Items[0].Description),
+	item := feed.Items[0]
+	if item == nil || item.Title == "" || !strings.HasPrefix(item.Link, "https://letterboxd.com/") {
+		return response.Error(http.StatusBadGateway)
 	}
+	latest := film{
+		Title: item.Title,
+		Link:  strings.Replace(item.Link, "holopollock/", "", 1),
+	}
+	if item.Image != nil {
+		latest.Image = strings.Replace(item.Image.URL, "0-600-0-900", "0-150-0-225", 1)
+	}
+	return response.JSON(http.StatusOK, latest)
 }
-
-func linkTransformer(link string) string {
-	return strings.Replace(link, "holopollock/", "", 1)
-}
-
-func getImageLink(link string) string {
-	i := strings.Index(link, "src")
-	afterSrc := link[i+5:]
-	end := strings.Index(afterSrc, "/>")
-	fullLink := afterSrc[:end-1]
-	return strings.Replace(fullLink, "0-600-0-900", "0-150-0-225", 1)
-} 
-
-
 
 func main() {
 	lambda.Start(Handler)
