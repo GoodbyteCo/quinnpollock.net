@@ -1,7 +1,6 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import Arrow from '../icons/arrow.svg';
 import '../styles/global.css';
 import '../styles/theme.css';
 import { plainText } from '../lib/posts';
@@ -105,7 +104,7 @@ const schema = {
     {previewAlt && <meta name="twitter:image:alt" content={previewAlt} />}
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
-  <body id="top">
+  <body>
     <a class="skip" href="#main">Skip to content</a>
     <Sidebar />
     <main id="main" tabindex="-1">
@@ -113,7 +112,6 @@ const schema = {
     </main>
     <footer class="wrap colophon">
       <SocialLinks />
-      <a class="top" href="#top">Back to top <Arrow class="arrow" /></a>
     </footer>
     <script>
       // Keep Enter activation from the original buttons alongside native Space.
@@ -128,42 +126,17 @@ const schema = {
 </html>
 
 <style>
-  .top {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    gap: 0.62rem;
-    width: fit-content;
-  }
-
-  .top:hover { color: var(--accent); }
-
   .colophon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.7rem;
+    container-type: inline-size;
     border-top: var(--rule);
-    padding: 1.6rem 0;
+    padding-block: clamp(1rem, 3vw, 1.6rem);
     font-size: 0.94rem;
-  }
-
-  .top .arrow { rotate: -90deg; }
-
-  @media (width < 50rem) {
-    .colophon {
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-    }
   }
 
   @media (max-width: 40rem) {
     .colophon {
       max-width: 30rem;
       font-size: 0.86rem;
-      gap: 0.08rem;
-      align-items: flex-start;
     }
-    .colophon .top { margin-left: auto; }
   }
 </style>
