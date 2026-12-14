@@ -1,5 +1,6 @@
-<svg aria-hidden="true" viewBox="0 0 108 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<svg aria-hidden="true" overflow="visible" viewBox="0 0 108 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#211e19" stroke-width="2.6">
+    <path d="M23 74l-7 2 1-7 8-19 47-43Q77 2 83 9l8 8q5 5-1 10L44 68Z" fill="var(--diecut, transparent)" stroke="var(--diecut, transparent)" stroke-width="9"/>
     <path d="M23 74l-6-5 8-19 47-43Q77 2 83 9l8 8q5 5-1 10L44 68Z" fill="#ffda6b"/>
     <path d="M61 17 74 5Q77 3 83 9l8 8q5 5-1 10L78 38Z" fill="#ff93a2"/>
     <path d="m59 19 7-6 18 19-7 6Z" fill="#b2caff"/>

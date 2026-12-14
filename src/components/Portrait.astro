@@ -78,6 +78,7 @@ import Star from '../icons/star.svg';
     background: #fffdf7;
     color: #211e1c;
     box-shadow:
+      inset 0 0 0 1px #ffffffc4,
       0 0 0 1px #60462e1a,
       0 2px 2px #53351726,
       0 7px 11px #63422122,
@@ -99,9 +100,12 @@ import Star from '../icons/star.svg';
     left: 26%;
     width: 46%;
     height: 9.25%;
-    background: repeating-linear-gradient(91deg, #fff5 0 0.75px, transparent 0.75px 4px), #ffce5c;
+    background:
+      linear-gradient(180deg, #ffffff48 0%, transparent 45%),
+      repeating-linear-gradient(91deg, #fff5 0 0.75px, transparent 0.75px 4px),
+      #ffce5c;
     mix-blend-mode: normal;
-    opacity: 0.78;
+    opacity: 0.8;
     transform: rotate(-10deg);
     clip-path: polygon(
       0 0,
@@ -131,10 +135,10 @@ import Star from '../icons/star.svg';
   .gridpaper {
     position: absolute;
     inset: 7% 1% 1% -2%;
-    background-color: #bbd6f5;
+    background-color: var(--grid, #bbd6f5);
     background-image:
-      linear-gradient(90deg, #5584b972 1px, transparent 1px),
-      linear-gradient(#5584b972 1px, transparent 1px);
+      linear-gradient(90deg, var(--grid-line, #5584b972) 1px, transparent 1px),
+      linear-gradient(var(--grid-line, #5584b972) 1px, transparent 1px);
     background-size: 1.63cqw 1.63cqw;
     box-shadow: 0 2px 5px #49301f35;
     transform: rotate(-7deg);
@@ -149,13 +153,20 @@ import Star from '../icons/star.svg';
 
   .pronouns .arrow { width: 0.88em; }
 
-  .pronouns:hover {
+  .pronouns:is(:hover, :focus-visible) {
     color: #b82216;
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }
 
-  .pronouns:hover .arrow { transform: translateX(0.14em); }
+  /* Stay high-contrast against the always-white polaroid border in dark mode. */
+  .pronouns:focus-visible {
+    outline-color: #b82216;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pronouns:is(:hover, :focus-visible) .arrow { transform: translateX(0.14em); }
+  }
 
   .collage > .rays {
     width: 16%;
@@ -183,17 +194,19 @@ import Star from '../icons/star.svg';
     left: -19%;
     transform: rotate(-7deg);
     z-index: 3;
-    filter: drop-shadow(1px 3px 2px #4d341c44);
+    filter: var(--shadow-sticker);
     transition: transform 0.32s cubic-bezier(0.18, 0.8, 0.22, 1.45);
     border-radius: 46%;
   }
 
   .swap:disabled { pointer-events: none; }
 
-  .swap:hover,
-  .swap:focus-visible { transform: rotate(9deg) scale(1.07); }
+  @media (prefers-reduced-motion: no-preference) {
+    .swap:hover,
+    .swap:focus-visible { transform: rotate(9deg) scale(1.07); }
 
-  .swap:active { transform: rotate(-1deg) scale(0.95); }
+    .swap:active { transform: rotate(-1deg) scale(0.95); }
+  }
 
   .sticker {
     width: 100%;
@@ -206,7 +219,7 @@ import Star from '../icons/star.svg';
     transform-origin: center;
   }
 
-  .swap:hover :global(.wink) { transform: scale(1.6, 0.18) rotate(-5deg); }
+  .swap:is(:hover, :focus-visible) :global(.wink) { transform: scale(1.6, 0.18) rotate(-5deg); }
 
   @media (max-width: 61rem) {
     .pronouns { font-size: 1.55rem; }

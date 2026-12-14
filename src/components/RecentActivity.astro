@@ -161,7 +161,7 @@ import '../styles/record.css';
     margin: 0.2em 0 0.25em;
   }
 
-  .activity:hover h3 {
+  .activity:is(:hover, :focus-visible) h3 {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.16em;
@@ -170,6 +170,7 @@ import '../styles/record.css';
   .activity p {
     font-size: clamp(0.77rem, 1vw, 0.9rem);
     line-height: 1.5;
+    color: var(--muted);
     text-wrap: pretty;
   }
 
@@ -177,6 +178,22 @@ import '../styles/record.css';
     font-size: clamp(0.7rem, 0.91vw, 0.81rem);
     display: block;
     margin-bottom: 0.55rem;
+  }
+
+  .activity + .activity {
+    position: relative;
+  }
+
+  @media (min-width: 72.01rem) {
+    .activity + .activity::before {
+      content: '';
+      position: absolute;
+      left: -0.95rem;
+      top: 12%;
+      bottom: 12%;
+      border-left: 1px dashed color-mix(in srgb, var(--ink) 32%, transparent);
+      pointer-events: none;
+    }
   }
 
   .cover {
@@ -195,13 +212,30 @@ import '../styles/record.css';
     width: auto;
   }
 
+  .movie :global(img) {
+    max-width: clamp(3.6rem, 5.2vw, 5.4rem);
+    object-fit: cover;
+    padding: 2px;
+    background: #fffdf7;
+    outline: 1px solid #211e1c24;
+    outline-offset: -1px;
+  }
+
   .book { transform: rotate(6deg); }
+
+  .book :global(img) {
+    box-shadow:
+      2px 2px 0 #f3ebd7,
+      3px 3px 0 #211e1c2e,
+      0 4px 8px #1e123c35;
+  }
 
   .book:after {
     content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, #211e1c4a 0, transparent 6%, #211e1c29 7%, transparent 10%);
+    pointer-events: none;
   }
 
   .music {
@@ -209,11 +243,22 @@ import '../styles/record.css';
     margin-right: min(1.4vw, 1.3rem);
   }
 
-  .music :global(img) { height: clamp(4.7rem, 6.8vw, 6.9rem); }
+  .music :global(img) {
+    height: clamp(4.7rem, 6.8vw, 6.9rem);
+    outline: 1px solid #211e1c28;
+    outline-offset: -1px;
+  }
 
-  .activity:hover .cover { transform: translateY(-4px) rotate(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .activity:is(:hover, :focus-visible) .cover { transform: translateY(-4px) rotate(0); }
+    .activity:is(:hover, :focus-visible) .music::before { left: 43%; }
+  }
 
-  .activity:hover .music::before { left: 43%; }
+  #recent-song:has(#playing:not([hidden])) .music {
+    margin-right: clamp(1.3rem, 2vw, 1.85rem);
+  }
+
+  #recent-song:has(#playing:not([hidden])) .music::before { left: 43%; }
 
   @media (max-width: 72rem) {
     .shelf {
@@ -251,6 +296,8 @@ import '../styles/record.css';
     .cover :global(img) { height: 4.2rem; }
     .music :global(img) { height: 3.4rem; }
     .music { margin-right: 0.6rem; }
+    #recent-song:has(#playing:not([hidden])) .music { margin-right: 1rem; }
+    #recent-song:has(#playing:not([hidden])) .music::before { left: 36%; }
   }
 
   @media (width < 50rem) {
@@ -291,6 +338,8 @@ import '../styles/record.css';
     }
     .music { margin-right: 0; }
     .music :global(img) { height: 4.25rem; }
+    #recent-song:has(#playing:not([hidden])) .music { margin-right: 0.45rem; }
+    #recent-song:has(#playing:not([hidden])) .music::before { left: 36%; }
     .activity h3 { font-size: 1.5rem; }
     .activity .micro { font-size: 0.73rem; }
     .activity p { font-size: 0.89rem; }
@@ -329,14 +378,26 @@ import '../styles/record.css';
     width: min(5.4rem, 100%);
     height: auto;
     margin-inline-start: -0.125rem;
+    stroke: currentColor;
   }
 
-  #film-rating use { clip-path: inset(0 calc(100% - var(--fill)) 0 0); }
+  #film-rating use {
+    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+    fill: var(--star-fill, currentColor);
+    stroke: currentColor;
+  }
+
+  @media (forced-colors: active) {
+    #film-rating use { fill: currentColor; }
+  }
+
+  #playing { color: var(--accent-on-lilac); }
 
   #is-playing {
     display: inline-block;
     vertical-align: middle;
     width: 1.25rem;
+    margin-right: 0.35em;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-width: 3;

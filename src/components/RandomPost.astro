@@ -35,12 +35,14 @@ const choices = (await getPosts())
     box-shadow: 2px 3px 0 var(--ink);
     background: #ffb3c1;
     color: #211e1c;
-    transition: transform 0.22s;
+    transition: transform 0.22s, box-shadow 0.22s;
     max-width: 100%;
     overflow-wrap: anywhere;
   }
 
-  .lucky:hover { transform: translate(-2px, -2px) rotate(-2deg); }
+  .lucky:active {
+    box-shadow: 0 0 0 var(--ink);
+  }
 
   .dice {
     flex: none;
@@ -48,5 +50,9 @@ const choices = (await getPosts())
     transition: transform 0.4s;
   }
 
-  .lucky:hover .dice { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lucky:is(:hover, :focus-visible) { transform: translate(-2px, -2px) rotate(-2deg); }
+    .lucky:is(:hover, :focus-visible) .dice { transform: rotate(180deg); }
+    .lucky:active { transform: translate(2px, 3px) rotate(0deg); }
+  }
 </style>

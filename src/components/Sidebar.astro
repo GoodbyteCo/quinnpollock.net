@@ -87,7 +87,7 @@ function active(url: string) {
   .handwrite {
     font: 600 clamp(1.8rem, 3vw, 2.6rem)/1 var(--note);
     width: fit-content;
-    color: var(--accent);
+    color: var(--accent-on-lilac);
     position: relative;
     letter-spacing: -0.045em;
     transform: rotate(-4deg);
@@ -126,7 +126,10 @@ function active(url: string) {
     inset: 0 0 0 var(--sidebar-width);
     background: rgba(35, 25, 24, 0.36);
   }
-  dialog[open] { display: block; }
+  dialog[open] {
+    display: block;
+    box-shadow: 6px 0 28px #211e1c2b;
+  }
 
   #close-menu {
     position: absolute;
@@ -204,7 +207,24 @@ function active(url: string) {
     height: 0.56em;
   }
 
-  .page-link:is(:hover, :focus-visible, [aria-current]) { color: var(--accent); }
+  .page-link:is(:hover, :focus-visible, [aria-current]) { color: var(--accent-on-lilac); }
+
+  .page-link[aria-current] > span:first-child::after {
+    content: "";
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-inline-start: 0.08em;
+    vertical-align: 0.1em;
+    border-radius: 50%;
+    background: var(--accent-on-lilac);
+  }
+
+  @media (forced-colors: active) {
+    .page-link[aria-current] > span:first-child::after {
+      background: LinkText;
+    }
+  }
 
   @media (width < 50rem) {
     dialog {
@@ -212,6 +232,7 @@ function active(url: string) {
       border-right: none;
       padding-top: var(--bar-size);
     }
+    dialog[open] { box-shadow: none; }
     dialog::backdrop { inset: var(--bar-size) 0 0; }
     #close-menu { width: 100%; height: var(--bar-size); }
     .panel { padding: clamp(1.4rem, 6vw, 3.6rem) var(--gutter) 2rem; }
@@ -233,7 +254,7 @@ function active(url: string) {
         clip-path var(--menu-duration) ease-in-out;
     }
     dialog[open] {
-      clip-path: inset(0);
+      clip-path: inset(0 -2.5rem 0 0);
       transition-timing-function: cubic-bezier(0.18, 0.8, 0.23, 1);
     }
     dialog:not([open]),

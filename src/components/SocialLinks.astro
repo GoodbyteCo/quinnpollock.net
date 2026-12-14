@@ -36,7 +36,7 @@ const links = [
     justify-content: center;
   }
 
-  .social a:hover { color: var(--accent); }
+  .social a:is(:hover, :focus-visible) { color: var(--accent); }
 
   .social {
     list-style: none;
@@ -62,6 +62,11 @@ const links = [
   :global(dialog) .social {
     margin-top: auto;
     justify-content: space-between;
+  }
+
+  :global(dialog) .social a:is(:hover, :focus-visible),
+  :global(dialog) .social svg {
+    color: var(--accent-on-lilac);
   }
 
   @media (width < 50rem) {
