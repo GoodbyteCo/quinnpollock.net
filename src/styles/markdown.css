@@ -89,11 +89,25 @@
   font-size: 1.0625rem;
 }
 
-.reversefootnote {
-  display: inline-block;
-  min-width: 1.75rem;
-  text-align: center;
-  font: 1.25rem/1.5 Arial, sans-serif;
+@supports (mask: none) {
+  .reversefootnote {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 1.875rem;
+    vertical-align: middle;
+  }
+
+  .reversefootnote span { display: none; }
+
+  .reversefootnote::before {
+    content: "";
+    width: 1.65rem;
+    height: 1.2rem;
+    background: currentColor;
+    mask: url('../icons/arrow-return.svg') center / contain no-repeat;
+    forced-color-adjust: preserve-parent-color;
+  }
 }
 
 .prose sup, .footnotes li { scroll-margin-block-start: 2rem; }
