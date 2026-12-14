@@ -5,7 +5,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 const footnotes = {
   // Astro hashes plugin names but not visitor functions when caching rendered posts.
   // Bump this version when the generated footnote markup changes.
-  name: 'footnotes-v3',
+  name: 'footnotes-v4',
   text(node, ctx) {
     if (!node.value.endsWith(' ')) return;
     const next = ctx.parent(node).children[ctx.indexOf(node) + 1];
@@ -37,6 +37,11 @@ const footnotes = {
         ctx.setProperty(node, 'href', legacyId(props.href));
         ctx.setProperty(node, 'className', ['reversefootnote']);
         ctx.setProperty(node, 'role', 'doc-backlink');
+        // Feed readers get the label. The site draws the return arrow in CSS.
+        ctx.setField(node, 'children', [{
+          type: 'element', tagName: 'span', properties: {},
+          children: [{ type: 'text', value: props.ariaLabel }],
+        }]);
       }
     },
   },

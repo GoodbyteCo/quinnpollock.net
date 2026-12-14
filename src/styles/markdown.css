@@ -89,11 +89,28 @@
   font-size: 1.0625rem;
 }
 
-.reversefootnote {
-  display: inline-block;
-  min-width: 1.75rem;
-  text-align: center;
-  font: 1.25rem/1.5 Arial, sans-serif;
+@supports (mask: none) {
+  .reversefootnote {
+    display: inline-grid;
+    place-items: center start;
+    width: 2.25rem;
+    height: 1.875rem;
+    /* Keep the tap area without increasing the line spacing. */
+    margin-block: -0.125em;
+    padding-inline-start: 0.15em;
+    vertical-align: middle;
+  }
+
+  .reversefootnote span { display: none; }
+
+  .reversefootnote::before {
+    content: "";
+    width: 1.05em;
+    height: 0.85em;
+    background: currentColor;
+    mask: url('../icons/arrow-return.svg') center / contain no-repeat;
+    forced-color-adjust: preserve-parent-color;
+  }
 }
 
 .prose sup, .footnotes li { scroll-margin-block-start: 2rem; }
