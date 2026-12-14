@@ -95,12 +95,18 @@ const Heading = archive ? 'h2' : 'h3';
     height: 1.45rem;
     position: absolute;
     bottom: 1.6rem;
-    right: 2px;
+    /* Keep the tip inside the row's link throughout the slide. */
+    right: 4px;
+    transition: transform 160ms ease-out;
   }
 
-  .posts li:has(a:is(:hover, :focus-visible)) .arrow {
-    transform: translateX(0.35rem);
+  .posts li:is(:hover, :has(a:focus-visible)) .arrow {
     color: var(--accent);
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transform: translateX(3px);
+      transition: transform 240ms cubic-bezier(0.38, 0, 0.22, 1);
+    }
   }
 
   .archive li {
@@ -114,7 +120,8 @@ const Heading = archive ? 'h2' : 'h3';
 
   .archive .arrow {
     position: relative;
-    inset: auto;
+    bottom: auto;
+    justify-self: end;
     width: 2rem;
     height: 2rem;
   }
