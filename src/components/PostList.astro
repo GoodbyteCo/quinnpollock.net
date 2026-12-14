@@ -102,37 +102,28 @@ const Heading = archive ? 'h2' : 'h3';
     color: var(--accent);
   }
 
-  @property --arrow-reach {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
+  /* Interpolate the offset so the SVG stays sharp between pixels. */
+  @property --post-arrow-offset {
+    syntax: "<length>+";
+    inherits: false;
+    initial-value: 0px 0px;
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    /* Reserve 8 of the 40 viewBox units so the tip stays inside the link. */
+    /* Start inset so the arrow stays inside the clickable row. */
     .posts .arrow {
-      overflow: visible;
-      translate: -20% 0;
-      transition: --arrow-reach 520ms cubic-bezier(0.36, 0.04, 0.46, 1);
-    }
-
-    /* The shaft spans x=2 to x=37. Extend it without stretching the tip. */
-    .posts .arrow :global(.shaft) {
-      transform-origin: 2px 0;
-      transform: scaleX(calc(1 + var(--arrow-reach) / 35));
-    }
-
-    .posts .arrow :global(.tip) {
-      transform: translateX(calc(var(--arrow-reach) * 1px));
+      --post-arrow-offset: -0.25rem 0px;
+      translate: var(--post-arrow-offset);
+      transition: --post-arrow-offset 520ms cubic-bezier(0.36, 0.04, 0.46, 1);
     }
 
     .posts li:has(a:is(:hover, :focus-visible)) .arrow {
-      --arrow-reach: 8;
+      --post-arrow-offset: 0px -1px;
       transition-duration: 680ms;
     }
 
     @media (max-width: 72rem) {
-      .posts:not(.archive) li { padding-inline-end: 0.375rem; }
+      .posts:not(.archive) li { padding-inline-end: 0.25rem; }
     }
   }
 
