@@ -14,5 +14,6 @@
   background:
     radial-gradient(circle, #2b2828 3%, #ff9d85 4% 21%, #211e1c 22%, transparent 24%),
     repeating-radial-gradient(#222 0px 1px, #393638 1.5px 2px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
   transition: left 0.3s;
 }

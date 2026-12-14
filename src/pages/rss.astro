@@ -1,8 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Computer from '../icons/pc.svg';
-import Arrow from '../icons/arrow.svg';
+import Arrow from '../icons/arrow-ink.svg';
 import '../styles/article.css';
+
+const feeds = [
+  { name: 'Atom', path: '/feed.xml', format: 'XML' },
+  { name: 'JSON Feed', path: '/feed.json', format: 'JSON' },
+];
 ---
 
 <Layout title="RSS">
@@ -11,11 +16,55 @@ import '../styles/article.css';
       <h1>RSS<span>.</span></h1>
       <Computer />
     </header>
-    <p>Subscribe to the site in your feed reader using either format.</p>
-    <a class="go" href="/feed.xml">Atom <Arrow class="arrow" /></a>
-    <a class="go" href="/feed.json">JSON Feed <Arrow class="arrow" /></a>
+    <p class="lead">Subscribe to the site in your feed reader using either format.</p>
+    <ul class="feeds" role="list">
+      {feeds.map(({ name, path, format }) => {
+        const fullUrl = new URL(path, Astro.site).toString();
+        const displayUrl = fullUrl.replace(/^https?:\/\//, '');
+        return (
+          <li>
+            <div class="feed-info">
+              <a class="go" href={path}>
+                <span>{name}</span>
+                <Arrow class="arrow" />
+              </a>
+              <code class="feed-url">{displayUrl}</code>
+            </div>
+            <button type="button" class="copy" data-url={fullUrl} data-label={name} hidden>
+              Copy {format} URL
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+    <span class="sr-only" aria-live="polite" aria-atomic="true" id="copy-status"></span>
   </article>
 </Layout>
+
+<script>
+  const status = document.querySelector('#copy-status')!;
+  if (navigator.clipboard) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.copy')) {
+      button.hidden = false;
+      const initial = button.textContent!;
+      let resetTimer: number | undefined;
+      button.addEventListener('click', async () => {
+        clearTimeout(resetTimer);
+        try {
+          await navigator.clipboard.writeText(button.dataset.url!);
+          button.textContent = 'Copied!';
+          status.textContent = `${button.dataset.label} feed URL copied to clipboard.`;
+        } catch {
+          button.textContent = 'Copy failed';
+          status.textContent = `Could not copy automatically. Copy ${button.dataset.url} from the link instead.`;
+        }
+        resetTimer = window.setTimeout(() => {
+          button.textContent = initial;
+        }, 2400);
+      });
+    }
+  }
+</script>
 
 <style>
   header {
@@ -23,10 +72,89 @@ import '../styles/article.css';
     align-items: center;
     justify-content: space-between;
     border-bottom: var(--rule);
+    padding-bottom: 1.5rem;
     margin-bottom: 2rem;
   }
 
-  svg:not(.arrow) { width: 5rem; }
-  p { margin-bottom: 1rem; }
-  a { font: 1rem/1.5 var(--mono); }
+  header h1 { margin-bottom: 0; }
+
+  header svg {
+    width: clamp(4.2rem, 8vw, 5.5rem);
+    flex: none;
+  }
+
+  .lead { margin-bottom: 1.8rem; }
+
+  .feeds {
+    list-style: none;
+    padding: 0;
+    border-top: var(--rule);
+  }
+
+  .feeds li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .feed-info { min-width: 0; }
+
+  .feeds .go {
+    font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--heading-font);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .feeds .go:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
+  }
+
+  .feeds .arrow {
+    color: var(--accent);
+    width: 1.45rem;
+    height: 1.2rem;
+  }
+
+  .feed-url {
+    display: block;
+    margin-top: 0.2rem;
+    font: clamp(0.78rem, 2.8vw, 0.86rem)/1.45 var(--mono);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .copy {
+    min-width: 10.25rem;
+    padding: 0.5rem 1rem;
+    border: var(--rule);
+    border-radius: 3em;
+    background: var(--lilac);
+    color: var(--ink);
+    box-shadow: 2px 3px 0 var(--ink);
+    font: 0.85rem/1 var(--mono);
+    text-align: center;
+    white-space: nowrap;
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
+  .copy:hover { color: var(--accent-on-lilac); }
+
+  .copy:active {
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .copy:active { transform: translate(2px, 3px); }
+  }
+
+  @media print {
+    .copy { display: none !important; }
+  }
 </style>

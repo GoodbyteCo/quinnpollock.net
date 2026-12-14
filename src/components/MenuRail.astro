@@ -117,9 +117,12 @@ import Burst from '../icons/burst.svg';
 
   .mobileTitle { display: none; }
 
-  .rail:hover { background: var(--lilac); }
-  .rail:hover .bars i:nth-child(2) { transform: translateX(4px); }
-  :global(body:has(#menu-btn:hover, #close-menu:hover)) .burst { transform: rotate(100deg); }
+  .rail:is(:hover, :focus-visible) { background: var(--lilac); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rail:is(:hover, :focus-visible) .bars i:nth-child(2) { transform: translateX(4px); }
+    :global(body:has(#menu-btn:is(:hover, :focus-visible), #close-menu:is(:hover, :focus-visible))) .burst { transform: rotate(100deg); }
+  }
 
   /* The same three lines stay on screen, even if the dialog disappears mid-transition. */
   :global(body:has(#menu[open])) .rail {
@@ -136,7 +139,11 @@ import Burst from '../icons/burst.svg';
     }
   }
 
-  :global(body:has(#close-menu:hover)) .rail { background: var(--paper); }
+  :global(body:has(#close-menu:is(:hover, :focus-visible))) .rail { background: var(--paper); }
+
+  @media (forced-colors: active) {
+    .bars i { background: ButtonText; }
+  }
 
   @media (max-width: 72rem) {
     .sphere { width: 57%; }

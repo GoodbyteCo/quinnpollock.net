@@ -58,7 +58,7 @@ import Moon from '../icons/moon.svg';
     color: #211e1c;
   }
 
-  .mode:hover { background: var(--paper); }
+  .mode:is(:hover, :focus-within) { background: var(--paper); }
 
   .mode svg {
     pointer-events: none;
@@ -66,7 +66,9 @@ import Moon from '../icons/moon.svg';
     transition: rotate 0.36s;
   }
 
-  .mode:hover svg { rotate: -20deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mode:is(:hover, :focus-within) svg { rotate: -20deg; }
+  }
 
   .mode .sun { display: none; }
 

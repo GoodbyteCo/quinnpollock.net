@@ -1,46 +1,101 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import RandomPost from '../components/RandomPost.astro';
+import Arrow from '../icons/arrow-ink.svg';
+import Flower from '../icons/flower.svg';
+import Rays from '../icons/rays.svg';
 ---
 
 <Layout title="404 · Page not found">
   <div class="error">
-    <h1>4<span>0</span>4</h1>
+    <p class="whoops">Whoops!<Rays class="rays" /></p>
+    <h1>
+      <span class="sr-only">404</span>
+      <span class="digits" aria-hidden="true">4<Flower class="zero" />4</span>
+    </h1>
     <h2>Page not found</h2>
-    <p>The page you’re looking for may have moved.</p>
-    <a href="/">Go home <span aria-hidden="true">→</span></a>
-    <a href="/ideas/">Browse ideas <span aria-hidden="true">→</span></a>
+    <p class="note">The page you’re looking for may have moved or gone missing.</p>
+    <div class="actions">
+      <a class="go" href="/">Go home <Arrow class="arrow" /></a>
+      <a class="go" href="/ideas/">Browse ideas <Arrow class="arrow" /></a>
+      <RandomPost />
+    </div>
   </div>
 </Layout>
 
 <style>
   .error {
-    padding: 12vh var(--gutter) 2rem;
+    padding: clamp(4rem, 11vh, 7.5rem) var(--gutter) 4rem;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .whoops {
+    font: 600 clamp(1.75rem, 4vw, 2.5rem)/1 var(--note);
+    color: var(--accent);
+    transform: rotate(-6deg);
+    position: relative;
+    width: fit-content;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+  }
+
+  .whoops .rays {
+    position: absolute;
+    width: 0.72em;
+    right: -0.9em;
+    top: -0.15em;
+    color: var(--cherry);
   }
 
   h1 {
-    font-size: min(30vw, 8.5rem);
-    letter-spacing: -0.05em;
-    margin-bottom: 1.125rem;
+    font-size: clamp(4.8rem, 22vw, 9.5rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 1.1rem;
   }
 
-  h1 span { color: var(--accent); }
-  h2 { font-size: 2.25rem; }
+  .digits {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.04em;
+    color: var(--ink);
+  }
 
-  p {
-    font-size: 1.125rem;
-    max-width: 18rem;
-    margin: 1.125rem auto 2.1875rem;
+  .zero {
+    width: 0.9em;
+    height: auto;
+    filter: var(--shadow-sticker);
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 5vw, 2.5rem);
+    letter-spacing: -0.025em;
+  }
+
+  .note {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 24rem;
+    margin: 1rem auto 2.2rem;
     text-wrap: balance;
   }
 
-  a {
-    color: var(--accent);
-    text-decoration: underline;
-    display: block;
-    padding: 0.625rem;
-    font: 1rem/1.6 var(--mono);
-    width: fit-content;
-    margin: 0.75rem auto;
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .actions .go {
+    font: 1rem/1.5 var(--mono);
+  }
+
+  .actions :global(.lucky) {
+    margin-top: 0.85rem;
   }
 </style>

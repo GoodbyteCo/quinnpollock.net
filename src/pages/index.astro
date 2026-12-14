@@ -4,7 +4,7 @@ import Portrait from '../components/Portrait.astro';
 import RecentActivity from '../components/RecentActivity.astro';
 import PostList from '../components/PostList.astro';
 import RandomPost from '../components/RandomPost.astro';
-import Arrow from '../icons/arrow.svg';
+import Arrow from '../icons/arrow-ink.svg';
 import Cassette from '../icons/cassette.svg';
 import Computer from '../icons/pc.svg';
 import Pencil from '../icons/pencil.svg';
@@ -169,9 +169,18 @@ import { categories } from '../lib/posts';
     letter-spacing: -0.035em;
   }
 
-  .section-heading a:hover { color: var(--accent); }
+  .section-heading a:is(:hover, :focus-visible) { color: var(--accent); }
 
-  .section-heading svg { width: clamp(3.6rem, 6.3vw, 6rem); }
+  .section-heading svg {
+    width: clamp(3.6rem, 6.3vw, 6rem);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .section-heading:has(a:is(:hover, :focus-visible)) svg {
+      transform: rotate(-4deg) translateY(-2px);
+    }
+  }
 
   .thought {
     display: flex;
@@ -188,7 +197,8 @@ import { categories } from '../lib/posts';
   .thought > div {
     background: var(--paper);
     border: var(--rule);
-    border-radius: 1.25rem;
+    border-radius: 1.35rem 1.25rem 1.45rem 1.1rem;
+    box-shadow: 3px 4px 0 var(--lilac);
     max-width: 26rem;
     padding: 1rem 1.3rem;
     position: relative;
