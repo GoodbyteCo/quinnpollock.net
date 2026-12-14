@@ -1,5 +1,6 @@
 ---
 import Arrow from '../icons/arrow-ink.svg';
+import Rays from '../icons/rays.svg';
 import { formatDate, getPosts, type Category } from '../lib/posts';
 
 interface Props {
@@ -21,7 +22,10 @@ const Heading = archive ? 'h2' : 'h3';
         <p set:html={data.short} />
       </div>
       <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
-      <Arrow class="arrow" />
+      <svg class="arrow" viewBox="0 0 40 24" overflow="visible" aria-hidden="true">
+        <Arrow />
+        <Rays class="rays" width="21" height="20" transform="translate(-5 2) rotate(-62)" />
+      </svg>
     </li>
   ))}
 </ul>
@@ -102,28 +106,40 @@ const Heading = archive ? 'h2' : 'h3';
     color: var(--accent);
   }
 
-  /* Interpolate the offset so the SVG stays sharp between pixels. */
-  @property --post-arrow-offset {
-    syntax: "<length>+";
+  .rays { display: none; }
+
+  /* Animate the angle so the browser redraws the small SVG sharply as it turns. */
+  @property --post-arrow-tilt {
+    syntax: "<angle>";
     inherits: false;
-    initial-value: 0px 0px;
+    initial-value: 0deg;
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    /* Start inset so the arrow stays inside the clickable row. */
+    /* Pivot at the tail, then sketch the rays over the curve. */
     .posts .arrow {
-      --post-arrow-offset: -0.25rem 0px;
-      translate: var(--post-arrow-offset);
-      transition: --post-arrow-offset 520ms cubic-bezier(0.36, 0.04, 0.46, 1);
+      transform-origin: 5% 64%;
+      rotate: var(--post-arrow-tilt);
+      transition: --post-arrow-tilt 240ms ease-out, color 160ms ease-out;
     }
+
+    .rays {
+      display: block;
+      stroke-dasharray: 36;
+      stroke-dashoffset: 36;
+      transition: stroke-dashoffset 140ms ease-out;
+    }
+
+    .rays :global(path) { stroke-width: 6.8; }
 
     .posts li:has(a:is(:hover, :focus-visible)) .arrow {
-      --post-arrow-offset: 0px -1px;
-      transition-duration: 680ms;
+      --post-arrow-tilt: -11deg;
+      transition: --post-arrow-tilt 400ms cubic-bezier(0.32, 0.27, 0.24, 1.48);
     }
 
-    @media (max-width: 72rem) {
-      .posts:not(.archive) li { padding-inline-end: 0.25rem; }
+    .posts li:has(a:is(:hover, :focus-visible)) .rays {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 210ms ease-out 80ms;
     }
   }
 
