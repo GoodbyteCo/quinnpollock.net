@@ -35,7 +35,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1 span:not(.strike) { color: var(--cherry); }
+h1 span:not(.strike, .nowrap) { color: var(--cherry); }
 
 svg, img { display: block; }
 img { max-width: 100%; height: auto; }
@@ -157,6 +157,7 @@ main:focus { outline: none; }
 
 /* Inline formatting in Markdown titles and summaries. */
 .strike { text-decoration: line-through; }
+.nowrap { white-space: nowrap; }
 
 @media (max-width: 61rem) {
   :root { --gutter: 4vw; --bar-size: 4.25rem; }

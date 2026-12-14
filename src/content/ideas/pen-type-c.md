@@ -1,6 +1,6 @@
 ---
 date: 2020-05-21
-title: Why I Love the Pen Type-C
+title: Why I Love the Pen <span class="nowrap">Type-C</span>
 author: Quinn Pollock
 sticker: ../../assets/stickers/pocket-notebook.webp
 short: My thoughts on why I love the CW&T Pen Type-C
