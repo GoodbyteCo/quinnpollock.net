@@ -27,6 +27,10 @@ const Heading = archive ? 'h2' : 'h3';
 </ul>
 
 <style>
+  @media (hover: hover) {
+    .posts a, .posts .arrow { transition: color 160ms ease-out; }
+  }
+
   .posts a:is(:hover, :focus-visible) {
     color: var(--accent);
     text-decoration: underline;
@@ -99,7 +103,6 @@ const Heading = archive ? 'h2' : 'h3';
   }
 
   .posts li:has(a:is(:hover, :focus-visible)) .arrow {
-    transform: translateX(0.35rem);
     color: var(--accent);
   }
 
