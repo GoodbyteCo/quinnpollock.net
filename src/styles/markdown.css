@@ -92,9 +92,12 @@
 @supports (mask: none) {
   .reversefootnote {
     display: inline-grid;
-    place-items: center;
+    place-items: center start;
     width: 2.25rem;
     height: 1.875rem;
+    /* Keep the tap area without increasing the line spacing. */
+    margin-block: -0.125em;
+    padding-inline-start: 0.15em;
     vertical-align: middle;
   }
 
@@ -102,8 +105,8 @@
 
   .reversefootnote::before {
     content: "";
-    width: 1.65rem;
-    height: 1.2rem;
+    width: 1.05em;
+    height: 0.85em;
     background: currentColor;
     mask: url('../icons/arrow-return.svg') center / contain no-repeat;
     forced-color-adjust: preserve-parent-color;
