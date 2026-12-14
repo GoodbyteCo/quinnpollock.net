@@ -27,10 +27,6 @@ const Heading = archive ? 'h2' : 'h3';
 </ul>
 
 <style>
-  @media (hover: hover) {
-    .posts a, .posts .arrow { transition: color 160ms ease-out; }
-  }
-
   .posts a:is(:hover, :focus-visible) {
     color: var(--accent);
     text-decoration: underline;
@@ -106,6 +102,23 @@ const Heading = archive ? 'h2' : 'h3';
     color: var(--accent);
   }
 
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Start inset so the tip stays inside the link throughout the slide. */
+    .posts .arrow {
+      transform: translateX(-0.375rem);
+      transition: transform 150ms ease-out;
+    }
+
+    .posts li:has(a:is(:hover, :focus-visible)) .arrow {
+      transform: none;
+      transition: transform 180ms cubic-bezier(0.22, 0.68, 0.28, 1);
+    }
+
+    @media (max-width: 72rem) {
+      .posts:not(.archive) li { padding-inline-end: 0.375rem; }
+    }
+  }
+
   .archive li {
     grid-template-columns: minmax(0, 1fr) 8rem 2.5rem;
     gap: 1.875rem;
@@ -145,7 +158,7 @@ const Heading = archive ? 'h2' : 'h3';
   @media (max-width: 61rem) {
     .posts li { padding-block: 1.3rem; }
     .archive li {
-      grid-template-columns: 1fr 6.75rem 1.35rem;
+      grid-template-columns: 1fr 6.75rem 1.4rem;
       gap: 1rem;
     }
     .archive time { font-size: 0.85rem; }
