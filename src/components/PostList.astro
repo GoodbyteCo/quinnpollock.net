@@ -66,7 +66,6 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
     content: "";
     position: absolute;
     inset: 2px -0.75rem;
-    border-radius: 0.65rem;
     z-index: 1;
   }
 
@@ -86,22 +85,6 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
     position: relative;
     align-items: start;
     isolation: isolate;
-  }
-
-  .posts li::before {
-    content: "";
-    position: absolute;
-    inset: 2px -0.75rem;
-    border-radius: 0.65rem;
-    background: color-mix(in srgb, var(--lilac) 42%, transparent);
-    opacity: 0;
-    pointer-events: none;
-    z-index: -1;
-    transition: opacity 180ms ease-out;
-  }
-
-  @media (forced-colors: none) {
-    .posts li:is(:hover, :has(a:focus-visible))::before { opacity: 1; }
   }
 
   .posts :is(h2, h3) {
@@ -225,7 +208,6 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
   }
 
   @media (width < 50rem) {
-    .posts li::before,
     .posts a::after { inset: 2px -0.5rem; }
     .posts:not(.archive) p { font-size: 1rem; }
     .posts:not(.archive) :is(h2, h3) { font-size: 1.95rem; }
