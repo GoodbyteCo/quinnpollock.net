@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "devCommand": "astro dev --ignore-lock --port $PORT",
+  "bunVersion": "1.4.x",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build",
+  "devCommand": "bun run dev --ignore-lock --port $PORT",
   "redirects": [
     { "source": "/gnds335", "destination": "/projects/gnds335/", "statusCode": 301 }
   ],

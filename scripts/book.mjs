@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
-const usage = 'Usage: npm run book -- "Title or ISBN" ["Author"] [--editors] [--url https://…]';
+const usage = 'Usage: bun run book "Title or ISBN" ["Author"] [--editors] [--url https://…]';
 
 async function get(url) {
   const response = await fetch(url, {

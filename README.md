@@ -4,12 +4,13 @@ Quinn Pollock’s website, built with Astro by Goodbyte.
 
 ## Development
 
-Use Node.js 24 and run `npm ci`, then `npm run dev`. Run `npm run build` to
-generate the static site in `dist/` and `npm run preview` to serve that build.
-Run `npm test` for the function tests. They use sample responses and need
-neither a key nor network access.
+Use [Bun](https://bun.sh/) 1.4.x. Run `bun install --frozen-lockfile`, then
+`bun run dev`. Run `bun run build` to generate the static site in `dist/` and
+`bun run preview` to serve that build. The Astro scripts use `--bun` to run
+Astro itself on Bun. Run `bun test` for the function tests. They use sample
+responses and need neither a key nor network access.
 
-The npm override for SVGO 4 uses the patched `css-what` parser. Remove it
+The override for SVGO 4 uses the patched `css-what` parser. Remove it
 when SVGO's dependency tree resolves to `css-what` 8.1.0 or later on its own.
 
 ## Styling
@@ -62,9 +63,9 @@ Run one of these commands from the repository root. Start with the title,
 add the author to narrow the search, or use an ISBN for a specific cover.
 
 ```sh
-npm run book -- "Meanwhile Elsewhere"
-npm run book -- "Loveless" "Alice Oseman"
-npm run book -- 9781736716809 --editors --url https://www.littlepuss.net/shop/p/meanwhile-elsewhere
+bun run book "Meanwhile Elsewhere"
+bun run book "Loveless" "Alice Oseman"
+bun run book 9781736716809 --editors --url https://www.littlepuss.net/shop/p/meanwhile-elsewhere
 ```
 
 The command gets the title, author names and cover from Open Library.
@@ -72,7 +73,7 @@ The command gets the title, author names and cover from Open Library.
 Open Library link with a publisher or shop link. The last example restores
 the LittlePuss edition of *Meanwhile, Elsewhere*.
 
-Check the result with `npm run dev`, then commit `src/data/book.json` and
+Check the result with `bun run dev`, then commit `src/data/book.json` and
 `src/data/book.jpg` together. The site builds and serves both files locally.
 If a lookup fails or finds multiple authors for the same title, the command
 leaves the previous book in place. You can also edit the JSON and replace
@@ -80,19 +81,18 @@ the JPEG by hand if Open Library doesn't have your edition.
 
 ## Vercel and the Lately shelf
 
-Use the Astro preset with Node.js 24, `npm run build`, and output directory
-`dist/`. Vercel runs the TypeScript files in `api/` separately from the static
-site. The homepage requests `/api/currentFilm` for Letterboxd and `/api/lastFm`
+Use the Astro preset with output directory `dist/`. `vercel.json` sets the
+install and build commands and selects Bun 1.4.x for the TypeScript functions
+in `api/`. The homepage requests `/api/currentFilm` for Letterboxd and `/api/lastFm`
 for Last.fm. Set `LAST_FM_KEY` as a server-side environment variable in each
 Vercel environment that should show the latest track. Keep it out of client code.
 
 To try both functions locally, set `LAST_FM_KEY` in your shell and run
-`npx vercel dev --local` from the repository root. This runs Astro and the
-functions together without linking a project. Behind an HTTP proxy, set
-`NODE_USE_ENV_PROXY=1` as well. The Astro-only commands above show the
+`bunx vercel dev --local` from the repository root. This runs Astro and the
+functions together without linking a project. The Astro-only commands show the
 fallback profile links, which also work when a provider is unavailable.
 
 `vercel.json` keeps the `/gnds335` redirect and rewrites the old
-`/.netlify/functions/` URLs for cached pages. During the transition,
-`netlify.toml` lets Netlify serve the same handlers under `/api/` using
-its existing Functions environment.
+`/.netlify/functions/` URLs for cached pages. Vercel handles pull request
+previews. During the transition, `netlify.toml` skips preview builds and
+keeps the same handlers available under `/api/` in production.
