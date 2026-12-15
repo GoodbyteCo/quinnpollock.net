@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "devCommand": "astro dev --ignore-lock --port $PORT",
+  "redirects": [
+    { "source": "/gnds335", "destination": "/projects/gnds335/", "statusCode": 301 }
+  ],
+  "rewrites": [
+    { "source": "/.netlify/functions/currentFilm", "destination": "/api/currentFilm" },
+    { "source": "/.netlify/functions/lastFm", "destination": "/api/lastFm" }
+  ]
+}
