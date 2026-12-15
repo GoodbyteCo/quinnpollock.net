@@ -93,6 +93,6 @@ functions together without linking a project. The Astro-only commands show the
 fallback profile links, which also work when a provider is unavailable.
 
 `vercel.json` keeps the `/gnds335` redirect and rewrites the old
-`/.netlify/functions/` URLs for cached pages. During the transition,
-`netlify.toml` lets Netlify serve the same handlers under `/api/` using
-its existing Functions environment.
+`/.netlify/functions/` URLs for cached pages. Vercel handles pull request
+previews. During the transition, `netlify.toml` skips preview builds and
+keeps the same handlers available under `/api/` in production.
