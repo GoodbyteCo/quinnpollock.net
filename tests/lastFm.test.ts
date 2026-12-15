@@ -33,7 +33,7 @@ test('Last.fm requests one track and returns the playing song with large artwork
   assert.equal(options?.redirect, 'error');
   assert.ok(options?.signal instanceof AbortSignal);
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get('content-type'), 'application/json');
+  assert.equal(response.headers.get('content-type')?.split(';')[0], 'application/json');
   assert.deepEqual(await response.json(), {
     ...song, artist: 'Artist', album: 'Album', albumArt: 'large.jpg', isPlaying: true,
   });

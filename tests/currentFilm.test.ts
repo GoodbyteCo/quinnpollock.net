@@ -24,7 +24,7 @@ for (const [name, description, image] of [
     assert.equal(String(url), 'https://letterboxd.com/holopollock/rss/');
     assert.ok(options?.signal instanceof AbortSignal);
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get('content-type'), 'application/json');
+    assert.equal(response.headers.get('content-type')?.split(';')[0], 'application/json');
     assert.deepEqual(await response.json(), {
       title: 'Film & Co, 2025 - ★★★½', link: 'https://letterboxd.com/film/example/', image,
     });

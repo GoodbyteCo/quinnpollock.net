@@ -1,11 +1,12 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "npm run build"
+  command = "bun run build"
   publish = "dist"
   functions = "api"
 
 [build.environment]
+  BUN_VERSION = "1.4.5"
   NODE_VERSION = "24"
 
 # Serve the same TypeScript handlers while the live site is on Netlify.
