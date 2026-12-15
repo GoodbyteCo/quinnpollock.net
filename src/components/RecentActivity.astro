@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import ticket from '../assets/stickers/movie-ticket.webp';
+import cassette from '../assets/stickers/cassette.webp';
 import book from '../data/book.json';
 import cover from '../data/book.jpg';
 import Curl from '../icons/arrow-curl.svg';
@@ -9,10 +12,12 @@ import '../styles/record.css';
   <div id="shelf" class="wrap shelf" tabindex="-1">
     <h2 id="lately-title">Lately<Curl class="curl" /></h2>
     <a class="activity" id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
-      <div class="cover movie"></div>
+      <div class="cover movie">
+        <Image class="sticker" src={ticket} alt="" width={88} densities={[1, 2]} />
+      </div>
       <div>
-        <span class="micro">Watched</span>
-        <h3 id="film-name">My Letterboxd</h3>
+        <span class="micro" id="film-label">Film diary</span>
+        <h3 id="film-name">Letterboxd</h3>
         <p id="film-meta"></p>
         <span id="film-rating" role="img" hidden>
           <svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
@@ -28,7 +33,9 @@ import '../styles/record.css';
       </div>
     </a>
     <a class="activity" id="recent-song" href="https://www.last.fm/user/holopollock">
-    <div class="cover music record-sleeve"></div>
+      <div class="cover music record-sleeve">
+        <Image class="sticker" src={cassette} alt="" width={88} densities={[1, 2]} />
+      </div>
       <div>
         <span class="micro">
           <span id="playing" hidden>
@@ -37,9 +44,9 @@ import '../styles/record.css';
             </svg>
             Playing now
           </span>
-          <span>Listened to</span>
+          <span id="song-label">Listening history</span>
         </span>
-        <h3 id="song-name">My Last.fm</h3>
+        <h3 id="song-name">Last.fm</h3>
         <p id="artist-name"></p>
       </div>
     </a>
@@ -66,12 +73,19 @@ import '../styles/record.css';
 
   function artwork(link: HTMLAnchorElement, src: string) {
     const cover = link.querySelector<HTMLElement>('.cover')!;
-    if (src && cover.querySelector('img')?.src === src) return;
-    if (!src) return cover.replaceChildren();
+    const current = cover.querySelector<HTMLImageElement>('.artwork');
+    if (src && current?.src === src) return;
+    current?.remove();
+    if (!src) return;
+
+    // Keep the sticker visible until the new cover has loaded.
     const image = new Image();
+    image.className = 'artwork';
     image.alt = ''; // The title is already part of the link.
-    cover.replaceChildren(image);
+    image.hidden = true;
+    image.addEventListener('load', () => { image.hidden = false; });
     image.addEventListener('error', () => image.remove());
+    cover.append(image);
     image.src = src;
   }
 
@@ -80,6 +94,7 @@ import '../styles/record.css';
     const song = document.querySelector<HTMLAnchorElement>('#recent-song')!;
     if (!data.url || !data.name) return;
     song.href = data.url;
+    song.querySelector('#song-label')!.textContent = 'Listened to';
     song.querySelector('#song-name')!.textContent = data.name;
     song.querySelector('#artist-name')!.textContent = data.artist;
     song.querySelector<HTMLElement>('#playing')!.hidden = !data.isPlaying;
@@ -91,6 +106,7 @@ import '../styles/record.css';
     const film = document.querySelector<HTMLAnchorElement>('#recent-film')!;
     if (!data.link || !data.title) return;
     film.href = data.link.replace('https://letterboxd.com/', 'https://letterboxd.com/holopollock/');
+    film.querySelector('#film-label')!.textContent = 'Watched';
     // Letterboxd appends ", YEAR - ★★½". The title itself can contain commas.
     const match = data.title.match(/^(.+), (\d{4})(?: - (★{1,5}|★{0,4}½))?$/);
     const [, title, year, stars] = match ?? [];
@@ -205,15 +221,30 @@ import '../styles/record.css';
 
   .cover :global(img) {
     height: clamp(5.2rem, 7.25vw, 7.5rem);
-    box-shadow:
-      0 1px 2px #251e1e45,
-      0 4px 8px #1e123c35;
     position: relative;
     width: auto;
   }
 
+  .cover :global(img:not(.sticker)) {
+    box-shadow:
+      0 1px 2px #251e1e45,
+      0 4px 8px #1e123c35;
+  }
+
+  .cover .sticker {
+    object-fit: contain;
+    filter: var(--shadow-sticker);
+  }
+
+  .cover:has(:global(.artwork:not([hidden]))) .sticker,
+  .music:not(:has(:global(.artwork:not([hidden]))))::before { display: none; }
+
   .movie :global(img) {
+    aspect-ratio: 2 / 3;
     max-width: clamp(3.6rem, 5.2vw, 5.4rem);
+  }
+
+  .movie :global(.artwork) {
     object-fit: cover;
     padding: 2px;
     background: #fffdf7;
@@ -247,6 +278,11 @@ import '../styles/record.css';
 
   .music :global(img) {
     height: clamp(4.7rem, 6.8vw, 6.9rem);
+    aspect-ratio: 1;
+  }
+
+  .music :global(.artwork) {
+    object-fit: cover;
     outline: 1px solid #211e1c28;
     outline-offset: -1px;
   }
@@ -326,6 +362,9 @@ import '../styles/record.css';
       gap: 1.5rem;
       padding: 1.24rem 0.5rem;
     }
+    /* Reserve room for a film rating and a track credit while the feeds load. */
+    #recent-film { min-height: 8.5rem; }
+    #recent-song { min-height: 7.4rem; }
     .activity + .activity { border-top: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); }
     .cover {
       width: 5rem;
@@ -334,13 +373,14 @@ import '../styles/record.css';
       justify-content: center;
     }
     .cover :global(img) { height: 5.6rem; }
+    .cover .sticker { width: 100%; max-width: none; }
     .book:after {
       left: 10%;
       right: 9%;
     }
-    .music { margin-right: 0; }
+    .music,
+    #recent-song:has(#playing:not([hidden])) .music { margin-right: 0; }
     .music :global(img) { height: 4.25rem; }
-    #recent-song:has(#playing:not([hidden])) .music { margin-right: 0.45rem; }
     #recent-song:has(#playing:not([hidden])) .music::before { left: 36%; }
     .activity h3 { font-size: 1.5rem; }
     .activity .micro { font-size: 0.73rem; }
@@ -371,7 +411,7 @@ import '../styles/record.css';
     }
   }
 
-  .cover:empty, #film-meta:empty, #playing:not([hidden]) + span { display: none; }
+  #film-meta:empty, #playing:not([hidden]) + span { display: none; }
 
   #film-meta { margin-bottom: 0.35rem; }
 

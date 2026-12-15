@@ -226,6 +226,10 @@ function active(url: string) {
     }
   }
 
+  @media (min-width: 50rem) and (max-height: 42rem) {
+    .panel { padding-block: max(1.5rem, 4dvh); }
+  }
+
   @media (width < 50rem) {
     dialog {
       width: 100%;

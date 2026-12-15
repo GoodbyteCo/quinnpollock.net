@@ -1,9 +1,10 @@
 ---
-title: Genders Audio Projects
+title: Science-Fiction & Fantasy Scrapbook
 date: 2019-12-02
-short: Auxiliary audio content made for my 3rd Year genders course.
-description: Auxiliary audio content made for my 3rd Year genders course.
+short: Two audio dramas I made for my third-year gender studies course.
+description: Two audio dramas I made for my third-year gender studies course.
 author: Quinn Pollock
+sticker: ../../assets/stickers/cassette.webp
 standalone: true
 ---
 
