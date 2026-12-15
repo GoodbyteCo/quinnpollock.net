@@ -59,7 +59,7 @@ import '../styles/record.css';
 <script>
   // The fallback links remain usable if the services are unavailable.
   async function activity(endpoint: string) {
-    const response = await fetch('/.netlify/functions/' + endpoint);
+    const response = await fetch('/api/' + endpoint);
     if (!response.ok) throw new Error(response.statusText);
     return response.json();
   }

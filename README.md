@@ -1,13 +1,13 @@
 # quinnpollock.net
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/77bf0856-4f88-45b9-9baf-1b56c74dac63/deploy-status)](https://app.netlify.com/sites/quinnpollocksite/deploys)
-
 Quinn Pollock’s website, built with Astro by Goodbyte.
 
 ## Development
 
 Use Node.js 24 and run `npm ci`, then `npm run dev`. Run `npm run build` to
 generate the static site in `dist/` and `npm run preview` to serve that build.
+Run `npm test` for the function tests. They use sample responses and need
+neither a key nor network access.
 
 The npm override for SVGO 4 uses the patched `css-what` parser. Remove it
 when SVGO's dependency tree resolves to `css-what` 8.1.0 or later on its own.
@@ -78,14 +78,21 @@ If a lookup fails or finds multiple authors for the same title, the command
 leaves the previous book in place. You can also edit the JSON and replace
 the JPEG by hand if Open Library doesn't have your edition.
 
-## Netlify
+## Vercel and the Lately shelf
 
-`netlify.toml` sets the build command, publish directory, and Node and Go versions.
-The build also runs `npm run build:functions` to compile the Go handlers
-from `go-src/` into Linux binaries in `functions/`. To run this step locally,
-use Go 1.26 or newer. Netlify uses Go 1.27. The Last.fm
-function reads `LAST_FM_KEY` from the Netlify environment at runtime.
-Keep the key scoped to Functions in the desired deploy contexts.
+Use the Astro preset with Node.js 24, `npm run build`, and output directory
+`dist/`. Vercel runs the TypeScript files in `api/` separately from the static
+site. The homepage requests `/api/currentFilm` for Letterboxd and `/api/lastFm`
+for Last.fm. Set `LAST_FM_KEY` as a server-side environment variable in each
+Vercel environment that should show the latest track. Keep it out of client code.
 
-Astro’s local servers show the Letterboxd and Last.fm fallback links.
-Use a Netlify Deploy Preview to check the live widgets and redirects.
+To try both functions locally, set `LAST_FM_KEY` in your shell and run
+`npx vercel dev --local` from the repository root. This runs Astro and the
+functions together without linking a project. Behind an HTTP proxy, set
+`NODE_USE_ENV_PROXY=1` as well. The Astro-only commands above show the
+fallback profile links, which also work when a provider is unavailable.
+
+`vercel.json` keeps the `/gnds335` redirect and rewrites the old
+`/.netlify/functions/` URLs for cached pages. During the transition,
+`netlify.toml` lets Netlify serve the same handlers under `/api/` using
+its existing Functions environment.

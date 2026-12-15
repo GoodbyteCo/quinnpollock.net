@@ -3,12 +3,13 @@
 node_modules/
 .astro/
 dist/
-functions/
 .netlify/
+.vercel/
 .env
 .env.*
 
 # Legacy local builds
+functions/
 _site/
 Gemfile.lock
 .jekyll-cache/
