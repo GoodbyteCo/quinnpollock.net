@@ -33,10 +33,10 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
           <Fallback class="sticker fallback" />
         )
       )}
-      <div>
+      <section>
         <Heading><a href={`/${id}/`} set:html={data.title} /></Heading>
         <p set:html={data.short} />
-      </div>
+      </section>
       <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
       <Arrow class="arrow" />
     </li>

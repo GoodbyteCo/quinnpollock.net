@@ -23,13 +23,13 @@ const feeds = [
         const displayUrl = fullUrl.replace(/^https?:\/\//, '');
         return (
           <li>
-            <div class="feed-info">
+            <p class="feed-info">
               <a class="go" href={path}>
                 <span>{name}</span>
                 <Arrow class="arrow" />
               </a>
               <code class="feed-url">{displayUrl}</code>
-            </div>
+            </p>
             <button type="button" class="copy" data-url={fullUrl} data-label={name} hidden>
               Copy {format} URL
             </button>
