@@ -5,7 +5,7 @@ import { categories, getPosts } from '../lib/posts';
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getPosts();
   const pages = [
-    '/', '/404/', '/rss/',
+    '/', '/rss/',
     ...Object.keys(categories).map(category => `/${category}/`),
     '/assets/PDFS/GNDS 335 Layout.pdf', '/assets/PDFS/Khilh.pdf',
   ];
