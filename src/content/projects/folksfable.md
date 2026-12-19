@@ -2,7 +2,7 @@
 date: 2020-11-03
 title: Folks & Fables
 author: Quinn Pollock
-sticker: ../../assets/stickers/die.webp
+sticker: ../../assets/stickers/die.svg
 short: My new actual play D&D podcast
 description: My new actual play D&D podcast
 image: /assets/images/cards/folksfable.jpg

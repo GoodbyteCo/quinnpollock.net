@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cassette from '../icons/cassette.svg';
+import Pencil from './Pencil.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  class: string;
+}
+
+const { post, class: className, ...attrs } = Astro.props;
+const { sticker } = post.data;
+// Astro resolves a local SVG in image() frontmatter to a renderable component.
+if (sticker && typeof sticker !== 'function') {
+  throw new Error(`Expected a local SVG sticker for ${post.id}`);
+}
+const Art = sticker ?? (post.id.startsWith('ideas/') ? Pencil : Cassette);
+---
+
+<Art {...attrs} class:list={[className, { fallback: !sticker }]} aria-hidden="true" />

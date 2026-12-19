@@ -2,7 +2,7 @@
 date: 2020-07-27
 title: Git Cooking
 author: Quinn Pollock
-sticker: ../../assets/stickers/tomato.webp
+sticker: ../../assets/stickers/tomato.svg
 short: A Fun and Collaborative Recipe Site
 description: A Fun and collaborative Recipe Site
 image: /assets/images/cards/git-cooking.jpg

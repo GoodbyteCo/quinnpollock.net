@@ -2,7 +2,7 @@
 date: 2020-02-10
 title: Backpacks
 author: Quinn Pollock
-sticker: ../../assets/stickers/backpack.webp
+sticker: ../../assets/stickers/backpack.svg
 short: Thoughts and concerns on the current trend of backpack designs, and what I am looking for in a perfect bag.
 description: Thoughts and concerns on the current trend of backpack designs, and what I am looking for in a perfect bag.
 ---
