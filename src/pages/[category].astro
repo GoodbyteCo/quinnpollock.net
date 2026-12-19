@@ -3,9 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import PostList from '../components/PostList.astro';
 import RandomPost from '../components/RandomPost.astro';
 import Arrow from '../icons/arrow-ink.svg';
-import Cassette from '../icons/cassette.svg';
+import ArchiveArt from '../components/ArchiveArt.astro';
 import Cat from '../icons/cat.svg';
-import Pencil from '../icons/pencil.svg';
 import { categories, getPosts, type Category } from '../lib/posts';
 
 export function getStaticPaths() {
@@ -21,7 +20,7 @@ const total = (await getPosts(category)).length;
 <Layout title={title}>
   <section class="wrap page">
     <div class="archive-heading">
-      {category === 'projects' ? <Cassette /> : <Pencil />}
+      <ArchiveArt category={category} />
       <div>
         <h1>{title}<span>.</span></h1>
         <p class="tally micro">{total} {category}</p>
@@ -116,11 +115,7 @@ const total = (await getPosts(category)).length;
     gap: clamp(1rem, 2vw, 2rem);
   }
 
-  .archive-heading svg {
-    width: clamp(5rem, 10.5vw, 10rem);
-    flex: none;
-    transform: rotate(-3deg);
-  }
+  .archive-heading:has(+ .tools .oldest-first) { --rewind: 1; }
 
   .archive-heading h1 {
     font-size: clamp(3.2rem, 10.5vw, 10rem);
@@ -275,7 +270,6 @@ const total = (await getPosts(category)).length;
       gap: 0.5rem;
     }
     .order { gap: 0.45rem; }
-    .archive-heading svg { width: clamp(4.5rem, 15vw, 6rem); }
   }
 
   @media (max-width: 40rem) {
@@ -301,7 +295,6 @@ const total = (await getPosts(category)).length;
 
   @container content (width < 18rem) {
     .archive-heading { gap: 0.5rem; }
-    .archive-heading svg { width: 2.8rem; }
     .archive-heading h1 { font-size: 2rem; }
     search { width: 100%; }
   }

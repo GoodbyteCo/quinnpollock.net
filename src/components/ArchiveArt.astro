@@ -1,0 +1,49 @@
+---
+import Cassette from '../icons/cassette.svg';
+import Pencil from './Pencil.astro';
+import type { Category } from '../lib/posts';
+
+interface Props { category: Category }
+const { category, ...attrs } = Astro.props;
+---
+
+{category === 'projects' ? (
+  <Cassette {...attrs} class="art cassette" />
+) : (
+  <Pencil {...attrs} class="art" animated />
+)}
+
+<style>
+  .art {
+    width: clamp(5rem, 10.5vw, 10rem);
+    flex: none;
+  }
+
+  .cassette {
+    --wind: var(--rewind, 0);
+    rotate: calc(12deg * var(--rewind, 0));
+  }
+
+  .cassette :global(.direction) {
+    transform-origin: 33.5px 26px;
+    transform: scaleX(calc(1 - 2 * var(--wind)));
+  }
+
+  .cassette :global(.spool) { transform: rotate(calc(-520deg * var(--wind))); }
+  .cassette :global(.tape.left) { transform: scale(calc(.6 + .4 * var(--wind))); }
+  .cassette :global(.tape.right) { transform: scale(calc(1 - .4 * var(--wind))); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cassette { transition: rotate 560ms cubic-bezier(.2, 1.5, .4, 1); }
+    .cassette :global(.spool),
+    .cassette :global(.tape) { transition: transform 700ms cubic-bezier(.25, 0, .25, 1); }
+  }
+
+  @media (width < 50rem) {
+    .art { width: clamp(4.5rem, 15vw, 6rem); }
+  }
+
+  @container content (width < 18rem) {
+    .art { width: 2.8rem; }
+  }
+</style>

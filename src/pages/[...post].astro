@@ -5,28 +5,48 @@ import Layout from '../layouts/Layout.astro';
 import Arrow from '../icons/arrow-ink.svg';
 import Burst from '../icons/burst.svg';
 import Cassette from '../icons/cassette.svg';
-import Pencil from '../icons/pencil.svg';
+import Pencil from '../components/Pencil.astro';
 import '../styles/article.css';
 import '../styles/markdown.css';
 import '../styles/podcast.css';
 import { categories, formatDate, getPosts, type Category } from '../lib/posts';
 
 export async function getStaticPaths() {
-  const paths = [];
-  for (const category of Object.keys(categories) as Category[]) {
-    const posts = await getPosts(category);
-    paths.push(...posts.map((post, index) => ({
-      params: { post: post.id },
-      props: { post, category, next: posts[(index + 1) % posts.length] },
-    })));
-  }
-  return paths;
+  // A single reading order across both archives. Only published posts are
+  // included, and new ones join in date order until given a place here.
+  const order = [
+    'ideas/my-pronouns',
+    'ideas/loveless-loveletter',
+    'projects/technicallyqueer',
+    'projects/folksfable',
+    'projects/khilh',
+    'projects/WetsuwetenSupport',
+    'projects/gnds335',
+    'ideas/limetown-retrospective',
+    'projects/directed-by-women',
+    'projects/random-watchlist',
+    'projects/git-cooking',
+    'ideas/pen-type-c',
+    'ideas/backpack',
+    'ideas/slimline-backpack-review',
+  ];
+  const position = new Map(order.map((id, index) => [id, index]));
+  const posts = await getPosts();
+  posts.sort((a, b) => (position.get(a.id) ?? -1) - (position.get(b.id) ?? -1));
+
+  return posts.map((post, index) => ({
+    params: { post: post.id },
+    props: { post, next: posts[(index + 1) % posts.length] },
+  }));
 }
 
-const { post, category, next } = Astro.props;
+const { post, next } = Astro.props;
 const { Content } = await render(post);
 const pronouns = post.id === 'ideas/my-pronouns';
-const Fallback = category === 'ideas' ? Pencil : Cassette;
+const category = post.id.split('/')[0] as Category;
+const art = { ideas: Pencil, projects: Cassette };
+const Fallback = art[category];
+const NextFallback = art[next.id.split('/')[0] as Category];
 ---
 
 <Layout {...post.data}>
@@ -67,7 +87,7 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
     <Burst class="endmark" />
     {next.id !== post.id && (
       <nav class="more" aria-labelledby="keep-reading">
-        <p id="keep-reading" class="micro">Keep reading</p>
+        <p id="keep-reading">Keep reading</p>
         <div class="next-card">
           {next.data.sticker ? (
             <Image
@@ -78,7 +98,7 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
               densities={[1, 2]}
             />
           ) : (
-            <Fallback class="next-sticker fallback" />
+            <NextFallback class="next-sticker fallback" />
           )}
           <div class="next-copy">
             <a class="next-link" href={`/${next.id}/`} set:html={next.data.title} />
@@ -176,13 +196,20 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
     border-top: var(--rule);
   }
 
+  #keep-reading {
+    font: 600 1.8rem/1 var(--note);
+    width: fit-content;
+    rotate: -3deg;
+    color: var(--accent);
+  }
+
   .next-card {
     position: relative;
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
     gap: 1rem 1.45rem;
     align-items: center;
-    margin-top: 0.75rem;
+    margin-top: 0.4rem;
     padding: 1.15rem 1.25rem;
     margin-inline: -1.25rem;
     isolation: isolate;
@@ -254,7 +281,7 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
   }
 
   .next-sticker {
-    width: 4.5rem;
+    width: 100%;
     height: auto;
     rotate: -5deg;
     filter: var(--shadow-sticker);
@@ -299,12 +326,20 @@ const Fallback = category === 'ideas' ? Pencil : Cassette;
     }
     .next-card {
       grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: 1fr auto;
       gap: 0.75rem 1rem;
       margin-inline: -0.65rem;
       padding: 0.85rem 0.65rem;
     }
-    .next-sticker { display: none; }
+    .next-copy { grid-area: 1 / 1 / 3; }
+    .next-sticker {
+      grid-area: 1 / 2;
+      width: clamp(3rem, 14vw, 3.75rem);
+      align-self: start;
+    }
     .more .arrow {
+      grid-area: 2 / 2;
+      justify-self: center;
       width: 1.55rem;
       height: 1.3rem;
     }

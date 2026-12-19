@@ -3,9 +3,7 @@ import Arrow from '../icons/arrow-ink.svg';
 import HeartLine from '../icons/heart-line.svg';
 import Rays from '../icons/rays.svg';
 import Sparks from '../icons/sparks.svg';
-import Flower from '../icons/flower.svg';
-import Cat from '../icons/cat.svg';
-import Star from '../icons/star.svg';
+import VisitSticker from './VisitSticker.astro';
 ---
 
 <div class="collage">
@@ -23,25 +21,9 @@ import Star from '../icons/star.svg';
     </a>
   </div>
   <Sparks class="sparks" />
-  <button class="swap" disabled type="button" title="Swap the sticker" aria-label="Swap the sticker">
-    <Flower class="sticker" data-name="Smiling flower" />
-    <Cat class="sticker" data-name="Purple cat" />
-    <Star class="sticker" data-name="Pink star" />
-  </button>
-  <span class="sr-only" aria-live="polite" aria-atomic="true"></span>
+  <VisitSticker class="swap" place="portrait" />
   <Rays class="rays" />
 </div>
-
-<script>
-  const swap = document.querySelector<HTMLButtonElement>('.swap')!;
-  swap.disabled = false;
-  swap.addEventListener('click', () => {
-    swap.classList.add('changed');
-    swap.append(swap.firstElementChild!);
-    const name = swap.firstElementChild!.getAttribute('data-name');
-    swap.nextElementSibling!.textContent = name + ' sticker';
-  });
-</script>
 
 <style>
   .pronouns {
@@ -208,19 +190,6 @@ import Star from '../icons/star.svg';
     .swap:active { transform: rotate(-1deg) scale(0.95); }
   }
 
-  .sticker {
-    width: 100%;
-    overflow: visible;
-    display: none;
-  }
-
-  :global(.wink) {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .swap:is(:hover, :focus-visible) :global(.wink) { transform: scale(1.6, 0.18) rotate(-5deg); }
-
   @media (max-width: 61rem) {
     .pronouns { font-size: 1.55rem; }
   }
@@ -284,20 +253,6 @@ import Star from '../icons/star.svg';
     .snap img {
       aspect-ratio: 5/4;
       object-position: center 30%;
-    }
-  }
-
-  .sticker:first-child { display: block; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .swap.changed .sticker:first-child { animation: pop 0.32s ease-out; }
-    @keyframes pop {
-      0% {
-        scale: 0.6;
-        rotate: -12deg;
-      }
-      65% { scale: 1.16; }
-      100% { scale: 1; }
     }
   }
 </style>

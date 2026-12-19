@@ -57,6 +57,19 @@ and describe it in `imageAlt`. Files in `public/assets/` are served under `/asse
 The homepage lists the three newest posts in each category. The Atom and
 JSON feeds include the ten newest posts across both categories.
 
+## Browsing the site
+
+The **Keep reading** link follows a single reading order across projects and
+ideas. To place a new post between two others, add its case-sensitive ID
+(for example, `projects/khilh`) to `order` in `src/pages/[...post].astro`.
+Unlisted posts join the beginning in newest-first order. Removed posts
+automatically drop out of the sequence.
+
+**Surprise me** shuffles the published posts. The remaining choices and any
+sticker picked on the homepage live in the current tab's session storage.
+The site still works with storage disabled, though those choices won't carry
+over between pages.
+
 ## Updating the book on the Lately shelf
 
 Run one of these commands from the repository root. Start with the title,
