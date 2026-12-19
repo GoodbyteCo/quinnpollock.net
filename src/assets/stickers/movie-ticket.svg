@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="#18130f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
   <g transform="rotate(-16 128 128)">
-    <path stroke="#fae7cc" stroke-width="26" d="M51 80H211Q211 96 229 102Q215 125 231 151Q214 159 212 180H47Q45 162 29 161Q50 132 29 110L32 102Q48 100 51 80Z"/>
-    <path fill="#ffadbe" d="M51 80H211Q211 96 229 102Q215 125 231 151Q214 159 212 180H47Q45 162 29 161Q50 132 29 110L32 102Q48 100 51 80Z"/>
-    <path stroke-dasharray="7 13" d="M155 81V179"/>
+    <path stroke="#fae7cc" stroke-width="26" d="M49 80H209A19 19 0 0 0 228 99V161A19 19 0 0 0 209 180H49A19 19 0 0 0 30 161V99A19 19 0 0 0 49 80Z"/>
+    <path fill="#ffadbe" d="M49 80H209A19 19 0 0 0 228 99V161A19 19 0 0 0 209 180H49A19 19 0 0 0 30 161V99A19 19 0 0 0 49 80Z"/>
+    <path stroke-dasharray="8 10" d="M155 90V170"/>
     <path fill="#ffcc25" stroke-width="4.5" d="M194 110L201 125L215 129L203 139L205 154L191 147L176 154L180 138L169 126L186 125Z"/>
     <g stroke="none" fill="#18130f">
       <ellipse cx="85" cy="117" rx="5" ry="10.5"/><ellipse cx="111" cy="117" rx="5" ry="10.5"/>
