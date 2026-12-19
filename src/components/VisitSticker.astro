@@ -1,0 +1,80 @@
+---
+import Flower from '../icons/flower.svg';
+import Cat from '../icons/cat.svg';
+import Star from '../icons/star.svg';
+
+interface Props {
+  place: 'portrait' | 'footer' | 'zero';
+  class: string;
+}
+
+const { place, ...attrs } = Astro.props;
+const picker = place === 'portrait';
+const Tag = picker ? 'button' : 'span';
+---
+
+<Tag
+  {...attrs}
+  data-stickers={place}
+  hidden={place === 'footer'}
+  {...(picker
+    ? { type: 'button' as const, disabled: true, title: 'Swap the sticker', 'aria-label': 'Swap the sticker' }
+    : { 'aria-hidden': 'true' as const })}
+>
+  <Flower data-name="Smiling flower" />
+  <Cat data-name="Purple cat" />
+  <Star data-name="Pink star" />
+</Tag>
+{picker && <span class="sr-only" aria-live="polite" aria-atomic="true"></span>}
+
+<script>
+  // Only a deliberate swap brings a sticker along for this tab's visit.
+  const key = 'portrait-sticker';
+  const holder = document.querySelector<HTMLElement>('[data-stickers]')!;
+
+  function restore() {
+    try {
+      const selected = sessionStorage.getItem(key);
+      const sticker = Array.from(holder.children).find(el => el.getAttribute('data-name') === selected);
+      if (sticker) {
+        while (holder.firstElementChild !== sticker) holder.append(holder.firstElementChild!);
+        holder.hidden = false;
+      }
+    } catch {}
+  }
+
+  restore();
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+
+  if (holder instanceof HTMLButtonElement) {
+    holder.disabled = false;
+    holder.addEventListener('click', () => {
+      holder.classList.add('changed');
+      holder.append(holder.firstElementChild!);
+      const name = holder.firstElementChild!.getAttribute('data-name')!;
+      holder.nextElementSibling!.textContent = name + ' sticker';
+      try { sessionStorage.setItem(key, name); } catch {}
+    });
+  }
+</script>
+
+<style>
+  svg { width: 100%; overflow: visible; }
+  svg:not(:first-child) { display: none; }
+
+  :global(.wink) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  button:is(:hover, :focus-visible) :global(.wink) { transform: scale(1.6, 0.18) rotate(-5deg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .changed svg:first-child { animation: pop 0.32s ease-out; }
+    @keyframes pop {
+      0% { scale: 0.6; rotate: -12deg; }
+      65% { scale: 1.16; }
+      100% { scale: 1; }
+    }
+  }
+</style>

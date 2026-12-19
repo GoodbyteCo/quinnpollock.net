@@ -2,16 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import RandomPost from '../components/RandomPost.astro';
 import Arrow from '../icons/arrow-ink.svg';
-import Flower from '../icons/flower.svg';
+import VisitSticker from '../components/VisitSticker.astro';
 import Rays from '../icons/rays.svg';
 ---
 
-<Layout title="404 · Page not found">
+<Layout title="404 · Page not found" hasSticker>
   <div class="error">
     <p class="whoops">Whoops!<Rays class="rays" /></p>
     <h1>
       <span class="sr-only">404</span>
-      <span class="digits" aria-hidden="true">4<Flower class="zero" />4</span>
+      <span class="digits" aria-hidden="true">4<VisitSticker class="zero" place="zero" />4</span>
     </h1>
     <h2>Page not found</h2>
     <p class="note">The page you’re looking for may have moved or gone missing.</p>

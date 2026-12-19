@@ -2,24 +2,62 @@
 import { getPosts } from '../lib/posts';
 import Dice from '../icons/dice.svg';
 
-const choices = (await getPosts())
-  .map(({ id }) => `/${id}/`)
-  .filter(url => url !== Astro.url.pathname);
+const posts = (await getPosts()).map(({ id }) => `/${id}/`);
+const choices = posts.filter(url => url !== Astro.url.pathname);
 ---
 
 {choices.length > 0 && (
-  <a class="lucky" href={choices[Math.floor(Math.random() * choices.length)]} data-posts={choices.join(' ')}>
+  <a class="lucky" href={choices[Math.floor(Math.random() * choices.length)]} data-posts={posts.join(' ')}>
     <Dice class="dice" /> Surprise me
   </a>
 )}
 
 <script>
-  // Astro picks a working link at build time. Reroll on activation, keeping normal link behavior.
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.lucky')) {
-    const posts = link.dataset.posts!.split(' ');
-    link.addEventListener('click', () => {
-      link.href = posts[Math.floor(Math.random() * posts.length)];
-    });
+  // The menu and page share one draw. Keep the native link stable through activation.
+  const links = document.querySelectorAll<HTMLAnchorElement>('.lucky');
+  const posts = links[0]?.dataset.posts?.split(' ') ?? [];
+  const here = location.pathname.replace(/\/?$/, '/');
+  const options = posts.filter(url => url !== here);
+  const key = 'surprise-draw';
+  let remaining = posts;
+  let last = '';
+
+  function roll() {
+    try {
+      const saved = sessionStorage.getItem(key)?.split(' ');
+      if (saved) {
+        last = saved.shift()!;
+        remaining = posts.filter(url => saved.includes(url));
+      }
+    } catch {}
+    // Visiting a post normally only rules it out while you're on that page.
+    let choices = options.filter(url => remaining.includes(url));
+    if (!choices.length) {
+      remaining = posts;
+      choices = options.filter(url => url !== last);
+      if (!choices.length) choices = options;
+    }
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    for (const link of links) link.href = next;
+  }
+
+  function take(this: HTMLAnchorElement, event: MouseEvent) {
+    if (event.defaultPrevented || event.button > 1) return;
+    last = this.pathname;
+    remaining = remaining.filter(url => url !== last);
+    try { sessionStorage.setItem(key, [last, ...remaining].join(' ')); } catch {}
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) {
+      requestAnimationFrame(roll);
+    }
+  }
+
+  roll();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) roll();
+  });
+  for (const link of links) {
+    link.addEventListener('click', take);
+    link.addEventListener('auxclick', take);
   }
 </script>
 
@@ -47,12 +85,24 @@ const choices = (await getPosts())
   .dice {
     flex: none;
     width: 2rem;
-    transition: transform 0.4s;
   }
+
+  .lucky:is(:hover, :focus-visible, :active) .dice :global(.smile) { opacity: 1; }
 
   @media (prefers-reduced-motion: no-preference) {
     .lucky:is(:hover, :focus-visible) { transform: translate(-2px, -2px) rotate(-2deg); }
-    .lucky:is(:hover, :focus-visible) .dice { transform: rotate(180deg); }
+    .lucky:is(:hover, :focus-visible) .dice { animation: toss 440ms ease-out; }
+    .lucky:is(:hover, :focus-visible):not(:active) .dice :global(.smile) {
+      transition: opacity 0s 160ms;
+    }
     .lucky:active { transform: translate(2px, 3px) rotate(0deg); }
+
+    @keyframes toss {
+      0% { transform: none; }
+      40% { transform: translateY(-0.42rem) rotate(165deg); }
+      72% { transform: translateY(0.08rem) rotate(368deg); }
+      88% { transform: translateY(-0.12rem) rotate(356deg); }
+      100% { transform: rotate(360deg); }
+    }
   }
 </style>

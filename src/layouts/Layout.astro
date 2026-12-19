@@ -1,6 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import VisitSticker from '../components/VisitSticker.astro';
 import '../styles/global.css';
 import '../styles/theme.css';
 import { plainText } from '../lib/posts';
@@ -13,6 +14,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
   date?: Date;
+  hasSticker?: boolean;
 }
 
 const { description = siteDescription, author, image, date } = Astro.props;
@@ -111,6 +113,7 @@ const schema = {
       <slot />
     </main>
     <footer class="wrap colophon">
+      {!Astro.props.hasSticker && <VisitSticker class="visitor" place="footer" />}
       <SocialLinks />
     </footer>
     <script>
@@ -127,10 +130,21 @@ const schema = {
 
 <style>
   .colophon {
+    position: relative;
     container-type: inline-size;
     border-top: var(--rule);
     padding-block: clamp(1rem, 3vw, 1.6rem);
     font-size: 0.94rem;
+  }
+
+  .visitor {
+    position: absolute;
+    right: 3%;
+    top: 0;
+    width: clamp(2.75rem, 5vw, 3.85rem);
+    transform: translateY(-72%) rotate(9deg);
+    filter: var(--shadow-sticker);
+    pointer-events: none;
   }
 
   @media (max-width: 40rem) {
