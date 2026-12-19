@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { archiveArt } from '../lib/archiveArt';
+import type { Category } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  class: string;
+}
+
+const { post, class: className, ...attrs } = Astro.props;
+const { sticker } = post.data;
+// Astro resolves a local SVG in image() frontmatter to a renderable component.
+if (sticker && typeof sticker !== 'function') {
+  throw new Error(`Expected a local SVG sticker for ${post.id}`);
+}
+const category = post.id.split('/')[0] as Category;
+const Art = sticker ?? archiveArt[category];
+---
+
+<Art {...attrs} class:list={[className, { fallback: !sticker }]} aria-hidden="true" />

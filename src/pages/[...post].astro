@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Arrow from '../icons/arrow-ink.svg';
 import Burst from '../icons/burst.svg';
-import Cassette from '../icons/cassette.svg';
-import Pencil from '../components/Pencil.astro';
+import PostSticker from '../components/PostSticker.astro';
 import '../styles/article.css';
 import '../styles/markdown.css';
 import '../styles/podcast.css';
@@ -44,9 +42,6 @@ const { post, next } = Astro.props;
 const { Content } = await render(post);
 const pronouns = post.id === 'ideas/my-pronouns';
 const category = post.id.split('/')[0] as Category;
-const art = { ideas: Pencil, projects: Cassette };
-const Fallback = art[category];
-const NextFallback = art[next.id.split('/')[0] as Category];
 ---
 
 <Layout {...post.data}>
@@ -68,18 +63,7 @@ const NextFallback = art[next.id.split('/')[0] as Category];
           </div>
           <h1 set:html={post.data.title} />
           <div class="by">By {post.data.author}</div>
-          {post.data.sticker ? (
-            <Image
-              class="art sticker"
-              src={post.data.sticker}
-              alt=""
-              width={144}
-              densities={[1, 2]}
-              loading="eager"
-            />
-          ) : (
-            <Fallback class="art" />
-          )}
+          <PostSticker post={post} class="art" />
         </header>
         <div class:list={['prose', { examples: pronouns }]}><Content /></div>
       </article>
@@ -89,17 +73,7 @@ const NextFallback = art[next.id.split('/')[0] as Category];
       <nav class="more" aria-labelledby="keep-reading">
         <p id="keep-reading">Keep reading</p>
         <div class="next-card">
-          {next.data.sticker ? (
-            <Image
-              class="next-sticker"
-              src={next.data.sticker}
-              alt=""
-              width={88}
-              densities={[1, 2]}
-            />
-          ) : (
-            <NextFallback class="next-sticker fallback" />
-          )}
+          <PostSticker post={next} class="next-sticker" />
           <div class="next-copy">
             <a class="next-link" href={`/${next.id}/`} set:html={next.data.title} />
             <p class="next-short" set:html={next.data.short} />
@@ -176,9 +150,9 @@ const NextFallback = art[next.id.split('/')[0] as Category];
     pointer-events: none;
   }
 
-  svg.art { transform: rotate(8deg); }
+  .art.fallback { transform: rotate(8deg); }
 
-  .sticker { filter: var(--shadow-sticker); }
+  .art:not(.fallback) { filter: var(--shadow-sticker); }
 
   .by {
     color: var(--muted);
@@ -320,7 +294,7 @@ const NextFallback = art[next.id.split('/')[0] as Category];
       right: 0.45rem;
       bottom: -1.6rem;
     }
-    .sticker {
+    .art:not(.fallback) {
       width: 4.5rem;
       bottom: -1.9rem;
     }

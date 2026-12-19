@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" overflow="visible" viewBox="0 0 108 86"
+  fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Keep the ink above the sticker edge and under the graphite point. -->
+  <g class="pen">
+    <path transform="translate(16 76) rotate(-45)" d="M0 0 25-13H90Q97-13 97-6V6Q97 13 90 13H25Z"
+      stroke="var(--diecut, transparent)" stroke-width="9"/>
+  </g>
+  <path d="M16 76C40 81 69 69 52 78S79 80 94 76" stroke="currentColor" stroke-width="3"/>
+  <path class="trace" d="M16 76C40 81 69 69 52 78S79 80 94 76" pathLength="1" stroke-width="3"/>
+  <g class="pen">
+    <g transform="translate(16 76) rotate(-45)" stroke="#211e19" stroke-width="2.6">
+      <path d="M25-13H70V13H25Z" fill="#ffda6b"/>
+      <path d="M25-6H70M25 6H70"/>
+      <path d="M79-13H90Q97-13 97-6V6Q97 13 90 13H79Z" fill="#ff93a2"/>
+      <path d="M70-13H79V13H70Z" fill="#b2caff"/>
+      <path d="M0 0 25-13V13Z" fill="#fff3dd"/>
+      <path d="M0 0 8-4.16V4.16Z" fill="#211e19"/>
+    </g>
+  </g>
+</svg>

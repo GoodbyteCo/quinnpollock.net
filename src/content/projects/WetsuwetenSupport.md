@@ -2,7 +2,7 @@
 title: Wet’suwet’en Solidarity and Support
 date: 2020-02-23
 author: Sam Connoly, Quinn Pollock
-sticker: ../../assets/stickers/mail-pigeon.webp
+sticker: ../../assets/stickers/mail-pigeon.svg
 short: Information and list of emails to send support for Wet’suwet’en
 description: Information and list of emails to send support for Wet’suwet’en
 ---

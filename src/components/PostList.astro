@@ -1,8 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import Arrow from '../icons/arrow-ink.svg';
-import Cassette from '../icons/cassette.svg';
-import Pencil from './Pencil.astro';
+import PostSticker from './PostSticker.astro';
 import { formatDate, getPosts, type Category } from '../lib/posts';
 
 interface Props {
@@ -14,28 +12,17 @@ const { category, limit } = Astro.props;
 const posts = await getPosts(category);
 const archive = limit === undefined;
 const Heading = archive ? 'h2' : 'h3';
-const Fallback = category === 'ideas' ? Pencil : Cassette;
 ---
 
 <ul class:list={['posts', { archive }]} role="list">
-  {posts.slice(0, limit).map(({ id, data }) => (
+  {posts.slice(0, limit).map(post => (
     <li>
-      {data.sticker ? (
-        <Image
-          class="sticker"
-          src={data.sticker}
-          alt=""
-          width={64}
-          densities={[1, 2]}
-        />
-      ) : (
-        <Fallback class="sticker fallback" />
-      )}
+      <PostSticker post={post} class="sticker" />
       <section>
-        <Heading><a href={`/${id}/`} set:html={data.title} /></Heading>
-        <p set:html={data.short} />
+        <Heading><a href={`/${post.id}/`} set:html={post.data.title} /></Heading>
+        <p set:html={post.data.short} />
       </section>
-      <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
       <Arrow class="arrow" />
     </li>
   ))}

@@ -1,17 +1,13 @@
 ---
-import Cassette from '../icons/cassette.svg';
-import Pencil from './Pencil.astro';
+import { archiveArt } from '../lib/archiveArt';
 import type { Category } from '../lib/posts';
 
 interface Props { category: Category }
 const { category, ...attrs } = Astro.props;
+const Art = archiveArt[category];
 ---
 
-{category === 'projects' ? (
-  <Cassette {...attrs} class="art cassette" />
-) : (
-  <Pencil {...attrs} class="art" animated />
-)}
+<Art {...attrs} class:list={['art', category]} />
 
 <style>
   .art {
@@ -19,24 +15,40 @@ const { category, ...attrs } = Astro.props;
     flex: none;
   }
 
-  .cassette {
+  .projects {
     --wind: var(--rewind, 0);
     rotate: calc(12deg * var(--rewind, 0));
   }
 
-  .cassette :global(.direction) {
+  .projects :global(.direction) {
     transform-origin: 33.5px 26px;
     transform: scaleX(calc(1 - 2 * var(--wind)));
   }
 
-  .cassette :global(.spool) { transform: rotate(calc(-520deg * var(--wind))); }
-  .cassette :global(.tape.left) { transform: scale(calc(.6 + .4 * var(--wind))); }
-  .cassette :global(.tape.right) { transform: scale(calc(1 - .4 * var(--wind))); }
+  .projects :global(.spool) { transform: rotate(calc(-520deg * var(--wind))); }
+  .projects :global(.tape.left) { transform: scale(calc(.6 + .4 * var(--wind))); }
+  .projects :global(.tape.right) { transform: scale(calc(1 - .4 * var(--wind))); }
+
+  .ideas :global(.pen) {
+    /* Follow the ink in pencil.svg without sharing an ID with fallback stickers. */
+    offset-path: path('M16 76C40 81 69 69 52 78S79 80 94 76');
+    offset-anchor: 16px 76px;
+    offset-rotate: calc(-90deg * var(--rewind, 0));
+    offset-distance: calc(100% * var(--rewind, 0));
+  }
+
+  .ideas :global(.trace) {
+    stroke: var(--cherry);
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: calc(1 - var(--rewind, 0));
+  }
 
   @media (prefers-reduced-motion: no-preference) {
-    .cassette { transition: rotate 560ms cubic-bezier(.2, 1.5, .4, 1); }
-    .cassette :global(.spool),
-    .cassette :global(.tape) { transition: transform 700ms cubic-bezier(.25, 0, .25, 1); }
+    .projects { transition: rotate 560ms cubic-bezier(.2, 1.5, .4, 1); }
+    .projects :global(.spool),
+    .projects :global(.tape) { transition: transform 700ms cubic-bezier(.25, 0, .25, 1); }
+    .ideas :global(.pen) { transition: offset-distance 700ms ease-in-out, offset-rotate 700ms ease-in-out; }
+    .ideas :global(.trace) { transition: stroke-dashoffset 700ms ease-in-out; }
   }
 
   @media (width < 50rem) {

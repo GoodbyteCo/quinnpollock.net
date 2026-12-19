@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import ticket from '../assets/stickers/movie-ticket.webp';
-import cassette from '../assets/stickers/cassette.webp';
+import Ticket from '../assets/stickers/movie-ticket.svg';
+import Cassette from '../assets/stickers/cassette.svg';
 import book from '../data/book.json';
 import cover from '../data/book.jpg';
 import Curl from '../icons/arrow-curl.svg';
@@ -13,7 +12,7 @@ import '../styles/record.css';
     <h2 id="lately-title">Lately<Curl class="curl" /></h2>
     <a class="activity" id="recent-film" href="https://letterboxd.com/holopollock/films/diary/">
       <div class="cover movie">
-        <Image class="sticker" src={ticket} alt="" width={88} densities={[1, 2]} />
+        <Ticket class="sticker" />
       </div>
       <div>
         <span class="micro" id="film-label">Film diary</span>
@@ -34,7 +33,7 @@ import '../styles/record.css';
     </a>
     <a class="activity" id="recent-song" href="https://www.last.fm/user/holopollock">
       <div class="cover music record-sleeve">
-        <Image class="sticker" src={cassette} alt="" width={88} densities={[1, 2]} />
+        <Cassette class="sticker" />
       </div>
       <div>
         <span class="micro">
@@ -219,27 +218,26 @@ import '../styles/record.css';
     transition: transform 0.3s;
   }
 
-  .cover :global(img) {
+  .cover :global(:is(img, svg)) {
     height: clamp(5.2rem, 7.25vw, 7.5rem);
     position: relative;
     width: auto;
   }
 
-  .cover :global(img:not(.sticker)) {
+  .cover :global(img) {
     box-shadow:
       0 1px 2px #251e1e45,
       0 4px 8px #1e123c35;
   }
 
   .cover .sticker {
-    object-fit: contain;
     filter: var(--shadow-sticker);
   }
 
   .cover:has(:global(.artwork:not([hidden]))) .sticker,
   .music:not(:has(:global(.artwork:not([hidden]))))::before { display: none; }
 
-  .movie :global(img) {
+  .movie :global(:is(img, svg)) {
     aspect-ratio: 2 / 3;
     max-width: clamp(3.6rem, 5.2vw, 5.4rem);
   }
@@ -276,7 +274,7 @@ import '../styles/record.css';
     margin-right: min(1.4vw, 1.3rem);
   }
 
-  .music :global(img) {
+  .music :global(:is(img, svg)) {
     height: clamp(4.7rem, 6.8vw, 6.9rem);
     aspect-ratio: 1;
   }
@@ -315,8 +313,8 @@ import '../styles/record.css';
       width: 1.55em;
     }
     .activity { gap: 0.8rem; }
-    .cover :global(img) { height: 5.25rem; }
-    .music :global(img) { height: 4.35rem; }
+    .cover :global(:is(img, svg)) { height: 5.25rem; }
+    .music :global(:is(img, svg)) { height: 4.35rem; }
     .music { margin-right: 1.05rem; }
   }
 
@@ -331,8 +329,8 @@ import '../styles/record.css';
     }
     .activity .micro { margin: 0 0 0.4rem; }
     .activity h3 { font-size: 1.22rem; }
-    .cover :global(img) { height: 4.2rem; }
-    .music :global(img) { height: 3.4rem; }
+    .cover :global(:is(img, svg)) { height: 4.2rem; }
+    .music :global(:is(img, svg)) { height: 3.4rem; }
     .music { margin-right: 0.6rem; }
     #recent-song:has(#playing:not([hidden])) .music { margin-right: 1rem; }
     #recent-song:has(#playing:not([hidden])) .music::before { left: 36%; }
@@ -372,7 +370,7 @@ import '../styles/record.css';
       align-items: center;
       justify-content: center;
     }
-    .cover :global(img) { height: 5.6rem; }
+    .cover :global(:is(img, svg)) { height: 5.6rem; }
     .cover .sticker { width: 100%; max-width: none; }
     .book:after {
       left: 10%;
@@ -380,7 +378,7 @@ import '../styles/record.css';
     }
     .music,
     #recent-song:has(#playing:not([hidden])) .music { margin-right: 0; }
-    .music :global(img) { height: 4.25rem; }
+    .music :global(:is(img, svg)) { height: 4.25rem; }
     #recent-song:has(#playing:not([hidden])) .music::before { left: 36%; }
     .activity h3 { font-size: 1.5rem; }
     .activity .micro { font-size: 0.73rem; }

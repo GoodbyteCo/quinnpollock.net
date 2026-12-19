@@ -2,7 +2,7 @@
 date: 2020-05-25
 title: Baron Fig Slimline Backpack Review
 author: Quinn Pollock
-sticker: ../../assets/stickers/backpack.webp
+sticker: ../../assets/stickers/backpack.svg
 short: A quick review of the Baron Fig Slimline backpack
 description: A quick review of the Baron Fig Slimline backpack
 image: /assets/images/cards/slimline-backpack-review.jpg

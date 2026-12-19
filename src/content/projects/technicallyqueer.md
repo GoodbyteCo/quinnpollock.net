@@ -2,7 +2,7 @@
 date: 2022-08-03
 title: Technically Queer
 author: Quinn Pollock
-sticker: ../../assets/stickers/rainbow.webp
+sticker: ../../assets/stickers/rainbow.svg
 short: A new podcast about tech and queerness
 description: A new podcast about tech and queerness
 image: /assets/images/cards/technicallyqueer.jpg

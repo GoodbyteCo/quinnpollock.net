@@ -4,7 +4,7 @@ date: 2019-12-02
 short: Two audio dramas I made for my third-year gender studies course.
 description: Two audio dramas I made for my third-year gender studies course.
 author: Quinn Pollock
-sticker: ../../assets/stickers/cassette.webp
+sticker: ../../assets/stickers/cassette.svg
 standalone: true
 ---
 
