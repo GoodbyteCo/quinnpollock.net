@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Cassette from '../icons/cassette.svg';
-import Pencil from './Pencil.astro';
+import { archiveArt } from '../lib/archiveArt';
+import type { Category } from '../lib/posts';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -14,7 +14,8 @@ const { sticker } = post.data;
 if (sticker && typeof sticker !== 'function') {
   throw new Error(`Expected a local SVG sticker for ${post.id}`);
 }
-const Art = sticker ?? (post.id.startsWith('ideas/') ? Pencil : Cassette);
+const category = post.id.split('/')[0] as Category;
+const Art = sticker ?? archiveArt[category];
 ---
 
 <Art {...attrs} class:list={[className, { fallback: !sticker }]} aria-hidden="true" />
