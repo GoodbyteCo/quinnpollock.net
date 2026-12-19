@@ -5,9 +5,8 @@ import RecentActivity from '../components/RecentActivity.astro';
 import PostList from '../components/PostList.astro';
 import RandomPost from '../components/RandomPost.astro';
 import Arrow from '../icons/arrow-ink.svg';
-import Cassette from '../icons/cassette.svg';
+import ArchiveArt from '../components/ArchiveArt.astro';
 import Computer from '../icons/pc.svg';
-import Pencil from '../icons/pencil.svg';
 import Rays from '../icons/rays.svg';
 import Scribble from '../icons/scribble.svg';
 import { categories } from '../lib/posts';
@@ -32,7 +31,7 @@ import { categories } from '../lib/posts';
     {(['projects', 'ideas'] as const).map(category => (
       <section class="column">
         <div class="section-heading">
-          {category === 'projects' ? <Cassette /> : <Pencil />}
+          <ArchiveArt category={category} />
           <h2><a href={`/${category}/`}>{categories[category]}</a></h2>
         </div>
         <PostList category={category} limit={3} />
@@ -178,6 +177,7 @@ import { categories } from '../lib/posts';
 
   @media (prefers-reduced-motion: no-preference) {
     .section-heading:has(a:is(:hover, :focus-visible)) svg {
+      --wind: 1;
       transform: rotate(-4deg) translateY(-2px);
     }
   }

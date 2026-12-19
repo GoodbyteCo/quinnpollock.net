@@ -1,25 +1,24 @@
 <svg aria-hidden="true" overflow="visible" viewBox="0 0 110 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-  <g stroke="#211e19" stroke-width="2.6" transform="rotate(-11 55 43)">
+  <g stroke="#211e19" stroke-width="2.6" transform="rotate(-14 55 43)">
     <rect x="8" y="12" width="94" height="64" rx="6" fill="var(--diecut, transparent)" stroke="var(--diecut, transparent)" stroke-width="9"/>
     <rect x="8" y="12" width="94" height="64" rx="6" fill="#f7a4b4"/>
-    <rect x="16" y="19" width="78" height="40" rx="4" fill="#fff6df"/>
-    <path d="M16 40H94V53H16Z" fill="#8771e8" stroke="none"/>
-    <path d="M26 28H84"/>
-    <rect x="28" y="37" width="56" height="18" rx="9" fill="#292522"/>
-    <g fill="#fff3dd">
-      <circle cx="38" cy="46" r="7"/>
-      <circle cx="74" cy="46" r="7"/>
-      <rect x="49" y="42" width="14" height="8"/>
+    <rect x="16" y="18" width="78" height="43" rx="4" fill="#fff6df"/>
+    <path d="M17.3 39H92.7V52H17.3Z" fill="#8771e8" stroke="none"/>
+    <path class="direction" d="M24 21.5v9l9-4.5Zm10 0v9l9-4.5Z" fill="#211e19" stroke="none"/>
+    <path d="M48 26H84"/>
+    <rect x="28" y="36" width="56" height="18" rx="9" fill="#211e19"/>
+    <g transform="translate(38 45)" stroke="none">
+      <circle class="tape left" r="13" fill="#211e19" transform="scale(.6)"/>
+      <circle r="6" fill="#fff3dd"/>
+      <path class="spool" d="M0-6v3M5.2 3l-2.6-1.5M-5.2 3l2.6-1.5" stroke="#211e19"/>
     </g>
-    <g stroke-width="1.9">
-      <g transform="translate(38 46)">
-        <path class="spool" d="M0-6v2.5M5.2 3 3 1.75M-5.2 3-3 1.75"/>
-      </g>
-      <g transform="translate(74 46)">
-        <path class="spool" d="M0-6v2.5M5.2 3 3 1.75M-5.2 3-3 1.75"/>
-      </g>
+    <g transform="translate(74 45)" stroke="none">
+      <circle class="tape right" r="13" fill="#211e19"/>
+      <circle r="6" fill="#fff3dd"/>
+      <path class="spool" d="M0-6v3M5.2 3l-2.6-1.5M-5.2 3l2.6-1.5" stroke="#211e19"/>
     </g>
-    <path d="M28 76 34 64H77L83 76Z" fill="#ef869e"/>
+    <rect x="50" y="41" width="12" height="8" rx="1" fill="#fff3dd"/>
+    <path d="M28 76 34 65H77L83 76Z" fill="#ef869e"/>
     <path d="M16 69h1M93 69h1M42 70h1M69 70h1"/>
   </g>
 </svg>

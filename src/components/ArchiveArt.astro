@@ -1,53 +1,42 @@
 ---
 import Cassette from '../icons/cassette.svg';
-import Pencil from '../icons/pencil.svg';
+import Pencil from './Pencil.astro';
 import type { Category } from '../lib/posts';
 
 interface Props { category: Category }
-const { category } = Astro.props;
+const { category, ...attrs } = Astro.props;
 ---
 
 {category === 'projects' ? (
-  <Cassette class="art cassette" />
+  <Cassette {...attrs} class="art cassette" />
 ) : (
-  <svg class="art" aria-hidden="true" viewBox="0 0 108 86" overflow="visible"
-    fill="none" stroke-width="3" stroke-linecap="round">
-    <path id="pencil-line" d="M16 76Q68 67 51 75T94 73" pathLength="1" stroke="currentColor" />
-    <use href="#pencil-line" class="trace" color="var(--cherry)" />
-    <g class="pen"><Pencil /></g>
-  </svg>
+  <Pencil {...attrs} class="art" animated />
 )}
 
 <style>
   .art {
-    --progress: var(--rewind, 0);
     width: clamp(5rem, 10.5vw, 10rem);
     flex: none;
   }
 
-  .cassette { rotate: calc(12deg * var(--progress)); }
-  .cassette :global(.spool) { transform: rotate(calc(-520deg * var(--progress))); }
-
-  /* The archive line stays on the page while the pencil travels over it. */
-  .pen :global(svg > path) { display: none; }
-  .pen {
-    offset-path: url(#pencil-line);
-    offset-anchor: 16px 76px;
-    offset-rotate: calc(-94deg * var(--progress));
-    offset-distance: calc(100% * var(--progress));
+  .cassette {
+    --wind: var(--rewind, 0);
+    rotate: calc(12deg * var(--rewind, 0));
   }
 
-  .trace {
-    /* A longer gap keeps the next round dash cap off the end of the line. */
-    stroke-dasharray: 1 2;
-    stroke-dashoffset: calc(1 - var(--progress));
+  .cassette :global(.direction) {
+    transform-origin: 33.5px 26px;
+    transform: scaleX(calc(1 - 2 * var(--wind)));
   }
+
+  .cassette :global(.spool) { transform: rotate(calc(-520deg * var(--wind))); }
+  .cassette :global(.tape.left) { transform: scale(calc(.6 + .4 * var(--wind))); }
+  .cassette :global(.tape.right) { transform: scale(calc(1 - .4 * var(--wind))); }
 
   @media (prefers-reduced-motion: no-preference) {
     .cassette { transition: rotate 560ms cubic-bezier(.2, 1.5, .4, 1); }
-    .cassette :global(.spool) { transition: transform 700ms cubic-bezier(.25, 0, .25, 1); }
-    .pen { transition: offset-distance 700ms ease-in-out, offset-rotate 700ms ease-in-out; }
-    .trace { transition: stroke-dashoffset 700ms ease-in-out; }
+    .cassette :global(.spool),
+    .cassette :global(.tape) { transition: transform 700ms cubic-bezier(.25, 0, .25, 1); }
   }
 
   @media (width < 50rem) {
